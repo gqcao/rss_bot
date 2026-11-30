@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org</link>
 	<description></description>
-	<lastBuildDate>Mon, 30 Nov 2026 19:03:44 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 30 Nov 2026 20:41:11 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,148 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>Move Fast and Fix Things: The Cobra Analyzer</title>
+		<link>https://cacm.acm.org/practice/move-fast-and-fix-things-the-cobra-analyzer/</link>
+					<comments>https://cacm.acm.org/practice/move-fast-and-fix-things-the-cobra-analyzer/#respond</comments>
+		
+		<dc:creator><![CDATA[Gerard Holzmann]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 20:41:11 +0000</pubDate>
+				<category><![CDATA[Security and Privacy]]></category>
+		<category><![CDATA[Software Engineering and Programming Languages]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=816036</guid>
+
+					<description><![CDATA[<p>Lightweight, interactive program analyzers such as tgrep and cobra offer a powerful platform for analyzing code, detecting defects, and verifying compliance with safety guidelines.</p>]]></description>
+										<content:encoded><![CDATA[<article>
+<div class="body" lang="en">
+<section id="sec1" class="sec">
+<p id="p-1">Most current static analyzers check only for a specific set of predefined vulnerabilities. It can require considerable skill to define additional types of queries, so most users never attempt to do so. This leaves a capability gap, with a lack of tools that can be used to quickly scan a large code base for flaws that are outside the predefined sets.</p>
+<p id="p-2"><i>Grep</i> is a popular Unix tool for locating patterns in source code that can be expressed as regular expressions. But the standard <i>grep</i> tool is text-based and processes strictly one line of text at a time, which puts it at a disadvantage in the analysis of program code, where a code fragment of interest may span multiple lines with unpredictable use of white-space.</p>
+<p id="p-3">The <i>cobra</i> analyzer<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a><sup>,</sup><a class="footnote-link xref xref-fn" href="#FN1" data-jats-rid="FN1" data-jats-ref-type="fn"><sup>a</sup></a> uses a different approach by treating its input as a sequence of lexical tokens, marking identifiers, strings, numbers, and so on as units. This allows us to write regular expressions over lexical tokens and ignore comments and all white space. This method can be applied to any type of textual input and not just program code. When analyzing code, though, the tool can recognize and label relevant token categories that are specific to a programming language, such as keywords, type names, and modifiers. This allows us to match on either the literal text of lexical tokens, their type, or any other predefined token attribute, such as filenames, nesting level, and so on. The tool comes with an extensive library of predefined checks, covering the most important coding standards and security vulnerabilities.</p>
+<p id="p-4">We first discuss a simpler tool called <i>tgrep</i> that can provide a quick alternative to grep. Both cobra and tgrep are token-based instead of text-based. They both support a powerful pattern matching capability for arbitrary textual input, including HTML, French poetry, or Latin texts. It’s primary use, though, is for scanning code source archives for suspicious code fragments and known coding flaws. The tgrep tool is implemented as a front-end to cobra, that is discussed next.</p>
+</section>
+<section id="sec2" class="sec">
+<h2 class="heading">TGREP</h2>
+<p id="p-5">Consider that we want to find all uses of a variable named <i>i</i> in a source file. That is, not lines containing the letter <code class="monospace">i</code>, but the one-letter variable name. A <i>tgrep</i> query, using the <code class="monospace">-n</code> flag to include line numbers and <code class="monospace">-e</code> to define the pattern, looks as you would expect, with a count added in the first column for the number of matches found. User-typed input is in bold:</p>
+<pre><code>$ <b>tgrep -n -e i cobra_lib.c</b>
+1: 287  int i, n = atoi(s) + 1;
+2: 342  for (i = 5; i &lt; strlen(src); i++)
+3: 342  for (i = 5; i &lt; strlen(src); i++)
+...
+186: 4048    for (i = 0; i &lt; m; i++)</code></pre>
+<p id="p-6">In the file we scanned, from the cobra sources, the tool finds 186 occurrences of the variable <code class="monospace">i</code>, with many occurring on the same line, which are counted and reported as separate matches. It gets more interesting if we try to match longer patterns and use bound variables. We can, for instance, look for unchecked uses of the return value of a call to <code class="monospace">fopen</code> in C code in a subsequent call to <code class="monospace">fprintf</code>. The call to <code class="monospace">fopen</code> can return NULL when it fails, and the code should check for this possibility. We can express this in a pattern by using a bound variable <code class="monospace">x</code> to remember the name of the variable that is used to store the return value and then check if the value is used (ideally in a check for NULL) before it is put to use in <code class="monospace">fprintf</code>. This can be captured in a pattern expression as follows:</p>
+<pre><code>$ <b>tgrep -n -e ‘x:@ident = fopen ( .* ) ^:x* fprintf ( :x .*</b>
+<b> )’ *.c</b></code></pre>
+<p id="p-7">We use spaces to separate individual tokens and symbols in the pattern. The first token matches any identifier, using a type match with the <code class="monospace">@</code> prefix. The identifier is bound to a variable named <code class="monospace">x</code>, by using the prefix <code class="monospace">x:</code>.</p>
+<p id="p-8">The next three tokens to be matched are specified as literals. Next, the familiar symbol pair <code class="monospace">.*</code> is used to define a <i>don’t care sequence</i> of zero or more tokens. As in standard regular expressions, the dot is used to match any token, and the Kleene star suffix <code class="monospace">*</code> defines a repetition of zero or more times. The tool makes sure that the following closing round brace in the pattern expression matches the nesting level of the opening round brace before it, even if there are other round brace pairs in the don’t care sequence between these two braces.</p>
+<p id="p-9">After the closing round brace, the pattern then matches any sequence of zero or more tokens that differ from the identifier that was bound to meta-variable <code class="monospace">x</code>, using the negation operator <code class="monospace">^</code> used as a prefix. The bound variable reference is written by using a single colon prefix, as in <code class="monospace">:x</code>.</p>
+<p id="p-10">The next token in the pattern is again a literal matching the name <code class="monospace">fprintf</code> followed by an open round brace and then a repeat of the bound variable <i>x</i>, again referred to as <code class="monospace">:x</code>, but this time without the negation operator.</p>
+<p id="p-11">If we run this check on the 26,634 C files of the Linux 5.0.9 distribution, with about 18 million lines of code, <i>tgrep</i> reports a single match in a driver file. That match disappeared in later Linux releases.</p>
+<p id="p-12">On a 3GHz Linux desktop using eight cores, it takes about 14.5s to read and tokenize all 26K files, which is followed by just 3.4s to run the pattern match itself. Clearly, the time is dominated by the time to read and tokenize the files, which, as we shall see shortly, can be avoided.</p>
+<p id="p-13">The <i>tgrep</i> tool is implemented as a front end to the <i>cobra</i> tool, which can also be used standalone, in which case it can offer a richer set of code-analysis capabilities and can be used interactively to run a larger sequence of code analyses, after reading and tokenizing the input once at the start, rather than once for each query.</p>
+</section>
+<section id="sec3" class="sec">
+<h2 class="heading">COBRA</h2>
+<p id="p-14">Patterns such as the examples we discussed with <i>tgrep</i> can be run in interactive sessions with the <i>cobra</i> tool, using the <i>pe</i> command. Matches are stored in named sets that can later be combined with set operations and analyzed in more detail with small inline programs.</p>
+<p id="p-15">If we start the tool with the <i>cobra</i> sources as input and use the same pattern again, storing the results in a pattern set called <code class="monospace">Check</code>, we find four matches. The first of these, a false positive, is shown in <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">Figure 1</a>.</p>
+<figure id="F1" class="fig" data-jats-position="float">
+<div class="image-container"><img fetchpriority="high" decoding="async" class="graphic" title="Figure 1. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3843849_fig01.jpg" alt="" width="819" height="566" data-image-id="F1" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure 1. </span> <span class="p">Interactive session, checking the use of the return value of <code class="monospace">fopen()</code> with a pattern expression.</span></p>
+<div class="figcaption-footer"> </div>
+</figcaption></figure>
+<p id="p-17">The style of checking the return value of a function call inside a condition that was used in this case is not uncommon, so we may want to eliminate this from the results we obtained. We can do so by using a few simple set operations.</p>
+<p id="p-18">We start by creating a subset of patterns where the file descriptor returned by <code class="monospace">fopen</code> is tested inside the condition. We name that new set <i>OK</i>.</p>
+<pre><code>: <b>pe OK: x:@ident = fopen ( .* ) ) == NULL</b>
+4 bound variables
+4 patterns stored in set OK</code></pre>
+<p id="p-19">Next, we can omit all patterns from set <code class="monospace">Check</code> that include a match in set <code class="monospace">OK</code>. We can do precisely that with the set operator <i>during</i> from Allen’s interval algebra.<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a> The <code class="monospace">ps</code> command supports all standard, and a few non-standard, operations on pattern sets:</p>
+<pre><code>: <b>ps Good = Check * OK</b>   # during
+4 patterns stored in set Good
+: <b>ps Bad = Check – Good</b>  # subtract
+: # no matches</code></pre>
+<p id="p-20">Here, we first defined set <code class="monospace">Good</code> to store all patterns in set <code class="monospace">Check</code> that contain at least any pattern from set <code class="monospace">OK</code>. The matching patterns are then subtracted from set <code class="monospace">Check</code> to create the set of real interest. We named that set <code class="monospace">Bad</code> here, which turns out to be empty. The <code class="monospace">ps</code> command supports set operations such as union, intersection, and difference, as well as selected operators from Allen’s algebra for reasoning about intervals or ranges of text (<i>during</i>, <i>meets</i>, <i>precedes</i>, and <i>follows</i>).<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a></p>
+<p id="p-21"><b>Algorithm</b>. <i>Cobra’s</i> implementation uses Thompson’s classic algorithm<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a> for converting regular expressions into non-deterministic finite state automata (NDFA). Instead of matching on characters, though, we now match on lexical tokens. We extended the basic algorithm with support for variable bindings and positional constraints.</p>
+<p id="p-22">Given that the input sequence itself is stored sequentially in memory as a linked list of annotated lexical tokens (and not as an abstract syntax tree), the algorithm can execute very fast, even for large input. An example of a pattern that can be used for matching the start of function definitions is shown in <a class="xref xref-fig" href="#F2" data-jats-ref-type="fig" data-jats-rid="F2">Figure 2</a>. The figure itself was generated in <i>dot</i> format<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a> by <i>cobra</i> with command-line option <i>-view</i>.</p>
+<figure id="F2" class="fig" data-jats-position="float">
+<div class="image-container"><img decoding="async" class="graphic" title="Figure 2. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3843849_fig02.jpg" alt="" width="448" height="1011" data-image-id="F2" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure 2. </span> <span class="p">NDFA for the pattern <code class="monospace">‘@type ** @ident ( .* )’</code></span></p>
+<div class="figcaption-footer"> </div>
+</figcaption></figure>
+<p id="p-24">The pattern starts by matching on a type-name, with <code class="monospace">@type</code>, followed by zero or more <code class="monospace">*</code> dereference symbols, with <code class="monospace">**</code>, followed by an identifier, <code class="monospace">@ident</code>, for the function name and a possibly empty list of formal parameters.</p>
+<p id="p-25"><b>Simple patterns</b>. A pattern match is checked by visiting each token in the input stream in turn, optionally looking at neighboring tokens for context. A very simple example is to use a pattern for finding all occurrences of the keyword <code class="monospace">else</code> followed immediately by a semicolon. For the 18 million lines of code from the Linux 5.0.9 distribution, this search locates four matches in 0.9s, or in 0.05s per million lines of input. To avoid the semicolon from being interpreted as a command-separator, we have to escape it in the pattern expression with a backslash character:</p>
+<pre><code>: <b>pe NE: else ;</b>
+4 patterns stored in set NE
+: <b>dp NE 2</b>    # display match 2
+2: ./drivers/s390/net/lcs.c:1820..1822 (2 lines)
+  1820       else
+  1821          /* Unknown frame type. */
+  1822           ; // FIXME: error message ?</code></pre>
+<p id="p-26">Two of the four matches found have a <code class="monospace">FIXME</code> comment attached. This can now prompt us to look for other unresolved code fragments that are marked in a similar way. Internally, comments are stored by <i>cobra</i> separately from the code. We can scan them by switching to the comments stream and then using a regular expression on the comment texts. In this case, our pattern expression consists of a match on a single token (a comment) with an embedded standard regular expression:</p>
+<pre><code>: <b>comments</b> # switch to comments 
+: <b>pe FX: /FIXME</b>	# match regex
+3,514 patterns stored in set FX
+: <b>sources</b>                 # return to code</code></pre>
+<p id="p-27">Separating comments from code (with links to navigate between them when needed) significantly simplifies the formulation of pattern expressions, without having to worry where comments could be interspaced. Note, for instance, that the keyword <code class="monospace">else</code> in the earlier pattern was followed by a comment first and only then by a semicolon. In the pattern, we could ignore the comment and focus on just the code sequence.</p>
+<p id="p-28">By storing token sequences in simple sequential lists, the parallelization of pattern searches is also simplified. The tool can do this by dividing the token stream into as many segments as there are available cores. Each core then scans part of the input sequence in parallel, while allowing each core to straddle the segment boundaries if needed to complete a pattern match. Any pattern sets created are then built jointly by all cores, using locking to prevent race conditions. One further benefit of using multiple cores is that the startup phase is shortened, as the cores can read and tokenize the input files in parallel.</p>
+<p id="p-29"><b>Pattern constraints</b>. Positional constraints can be added to pattern expressions by marking the desired position and adding the constraint to be satisfied at that position as a Boolean condition at the end. To check, for example, for the use of negative array indices of each least two digits, we can add a constraint on the text of the constant used, as follows:</p>
+<pre><code>: <b>pe NI: [ - @const &lt;1&gt; ] @1 (.len &gt; 1)</b>
+34 patterns stored in set NI
+: <b>dp NI 1</b>	     # display first match
+1: ./crypto/serpent_generic.c:402
+   402       keyiter(k[-10], r3, r2, …
+1 pattern</code></pre>
+<p id="p-30">Although we have only used one constraint here, multiple constraints can be defined at different locations in the pattern. The position where the n-th constraint is to be applied is marked with notation <code class="monospace">&lt;n&gt;</code>. The constraint itself follows at the end of the pattern using reference <code class="monospace">@n</code>. Here, <code class="monospace">.len</code> is a predefined token attribute that gives the length of its text field in characters. For the Linux 5.0.9 code, using eight cores, this search completes in 1.8s and locates 34 matches.</p>
+<p id="p-31"><b>Coding standards.</b> The token-based pattern checking method is well suited for checking compliance with coding standards, with checkers for many standards included in the <i>cobra</i> libraries. As one example, a rule in the AUTOSAR guidelines for C++<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> requires that “Each operand of a logical &amp;&amp;, || shall be a postfix expression.” A check for one possible deviation from this rule can be written as follows:</p>
+<pre><code>: <b>pe M5_2_1: [if while] ( .* || ^[( )]* &amp;&amp; .* )</b>
+4 patterns matched</code></pre>
+<p id="p-32">In this case, a logical <i>or</i> and logical <i>and</i> operator are used in a conditional expression without the use of round braces to indicate the correct evaluation order. Most software developers are confident that they know the precedence rules for C-based languages, but that confidence is rarely justified. Here, the <i>and</i> operator has higher precedence than the <i>or</i>, which can lead to surprises if the <i>or</i> clause was meant to be evaluated first. The matches of this pattern in the Linux 5.0.9 sources are reported in 2.5s, or in 0.13s per million lines of code scanned.</p>
+<p id="p-33"><b>Language neutrality.</b> Cobra and tgrep were designed to be language neutral, which means they can be retargeted for a range of different programming languages by defining the appropriate token categorizations to be used. Lexical analyzers for commonly used languages such as C, C++, Java, Ada, Python, and HTML are predefined and can be invoked with command-line flags. C is currently the default, which can be disabled when scanning plain text with command-line argument -text.</p>
+<p id="p-34">In text mode, without any token categorization, the tool can scan prose written in any ASCII-based language, for instance to do simple grammar checks or even to check for duplicate text fragments. A checker for detecting duplicate text (or code) and patch sequences is part of the <i>cobra</i> distribution. A patch sequence is defined here as a sequence of two adjacent duplicate code fragments with a small span of differences in between. It can indicate a copy-and-paste operation, where one version of the code was updated but the other left unchanged.</p>
+<p id="p-35"><b>Security vulnerabilities.</b> As an example of a pattern expression that can be used to find a security vulnerability, consider the danger of using the return value of a call to <code class="monospace">snprintf()</code> as an offset into the target buffer in subsequent calls. This vulnerability was documented as CVE-2018-19475,<a class="footnote-link xref xref-fn" href="#FN2" data-jats-rid="FN2" data-jats-ref-type="fn"><sup>b</sup></a></p>
+<p id="p-36">Using variable binding, we can express the pattern with a one-liner. We again use the Linux 5.0.9 code base as an example here:</p>
+<pre><code>: <b>pe CEV: x:@ident += snprintf ( .* :x .* ) </b>
+987 patterns stored in set CEV </code></pre>
+<p id="p-37"><i>Cobra</i> finds 987 matches of the pattern in this code base. The issue here is that <code class="monospace">snprintf</code> does not always return the number of characters that were written into the target buffer, but the number of characters that its unsafe counterpart <code class="monospace">sprintf</code> would have written, which creates a security hole that can be exploited. Checkers for important subsets of CVE vulnerabilities, relevant especially to the development of safety and mission-critical flight code at NASA, are part of the <i>cobra</i> distribution.</p>
+<p id="p-38"><b>Dividing by zero.</b> It is relatively easy to define a pattern that matches complete function definitions, using <i>don’t care</i> sequences for parameter lists and the body of the function. Here we use a version to match functions that can return the constant zero:</p>
+<pre><code>: <b>pe ZR: @type ** @ident ( .* ) { .*  return 0 ; .* }</b></code></pre>
+<p id="p-39">As we have noted, braces of any type that are used in patterns are matched by <i>cobra</i> at the correct level of nesting, even if the code in between contains nested occurrences. We can check if a function captured in pattern set <code class="monospace">ZR</code> can be called directly later in the same code in the denominator of a fraction, without further checks on the return value. A first check could be formulated as follows. We again use bound variable <i>x</i> to remember the function name and define a new set named <code class="monospace">ZU</code>:</p>
+<pre><code>: <b>pe ZU: @type ** x:@ident ( .* ) { .* return 0 ; .* }</b>
+<b>.* / :x ( .* )</b></code></pre>
+<p id="p-40">There are several problems with this approach though. The first is that by default, the pattern matcher does not cross file boundaries, so it would only find matches within the same file. We can avoid this by giving <i>cobra</i> the command line option <i>-global</i>, which then lets us find matches also across file boundaries, but that can then lead to very long matches, with the part between the function definition and the function call being of little interest.</p>
+<p id="p-41">A second problem is that with the pattern as given, we would only find calls that follow the function definition in the set of files we are scanning, where it could just as easily precede it in the code, or even occur within the body of the function itself, if it can be called recursively.</p>
+<p id="p-42">We can avoid both problems by breaking the search into two parts, and then use a small inline program to connect them. The first of these two searches is the one we showed at the start of this section, with the results available in pattern set <code class="monospace">ZR</code>.</p>
+<p id="p-43">The second search is now to find all places in the code where a function call is used directly as a divisor. A very simple pattern will do here, matching just the part we are interested in:</p>
+<pre><code>: <b>pe ZD: / @ident ( .* )</b></code></pre>
+<p id="p-44">Next, we can check if any of the function names in <code class="monospace">ZR</code> appear as the second token in any pattern from set <code class="monospace">ZD</code>. We can do so with a small inline program.</p>
+<p id="p-45"><b>Inline programs</b>. We can use an inline cobra program to collect the function names from set <code class="monospace">ZR</code> in an associative array named <code class="monospace">ZeroResult</code>, and then use that array to check the patterns collected in set <code class="monospace">ZD</code>. The program is shown in <a class="xref xref-fig" href="#F3" data-jats-ref-type="fig" data-jats-rid="F3">Figure 3</a>.</p>
+<figure id="F3" class="fig" data-jats-position="float">
+<div class="image-container"><img decoding="async" class="graphic" title="Figure 3. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3843849_fig03.jpg" alt="" width="674" height="594" data-image-id="F3" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure 3. </span> <span class="p">Inline program to look for potential divide-by-zero errors.</span></p>
+<div class="figcaption-footer"> </div>
+</figcaption></figure>
+<p id="p-47">The program starts with the character pair <code class="monospace">%{ </code>and ends with <code class="monospace">%}</code>. By default, each inline program is executed once for every token in the input. This is not needed here, since we are just using the previously created pattern sets, so we end the code with a <code class="monospace">Stop</code> statement.</p>
+<p id="p-48">We first use a <code class="monospace">foreach</code> statement to iterate over all the patterns in set <code class="monospace">ZR</code>, and another to iterate over all tokens within each pattern. The loop is stopped when the first token of type <code class="monospace"><i>“ident”</i></code> is seen, which is necessarily the function name. We then use that function name to index an associative array <code class="monospace">ZeroResult</code> and store the token location at that index. The token location contains the file name, the line number, and a series of other useful attributes we can use later.</p>
+<p id="p-49">The next part of the program checks if any of the function names in set <code class="monospace">ZD</code> appear in <code class="monospace">ZeroResult</code> and reports all cases where they do as potential zero divide hazards. In about 2.5s, this program produces a list of 26 locations in the Linux 5.0.9 code where one of the functions on our list is used in a division. Most of these matches (24) appear in a single file and point to a function that is defined elsewhere within the same module. The remaining reports are for unchecked calls to functions <code class="monospace">recs_per_track()</code>and <code class="monospace">fan_from_reg()</code>, which can return zero values.</p>
+<p id="p-50"><b>Language</b>. <i>Cobra</i> inline programs support the usual control-flow keywords from C-based language, such as <i>if, else, while, break, continue</i>, and <i>goto</i>, and a range of built-in functions. Inline programs can use associative arrays as well as user-defined functions. An inline program is normally executed once for every token in the input running to completion, or until stopped with a Stop command.</p>
+<p id="p-51">Inline programs can be executed in parallel if multiple cores are used, with built-in support functions for locking, synchronization, and communication between cores.<a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a> Each core then maintains its own copy of all data objects, such as associative arrays and variables, which means that at the end of a parallel run the data may have to be combined to produce a final result.</p>
+</section>
+<section id="sec4" class="sec">
+<h2 class="heading">Conclusion</h2>
+<p id="p-52">The <i>tgrep</i> tool, and the <i>cobra</i> analyzer on which it is based, provide a powerful platform for analyzing code, detecting defects, enforcing coding standards, and verifying compliance with safety guidelines. Their interactive performance, even for very large code archives, encourages frequent use during code development, allowing developers to catch defects before they can propagate into more costly development stages. The performance also encourages the quick iterations of patterns, to refine searches, allowing the user to home in on code fragments of most interest.</p>
+<p id="p-53">The design of <i>cobra</i> was originally motivated by an effort to create a more efficient the code review process for mission-critical software development at NASA.<a class="reference-link xref xref-bibr" href="#B4" data-jats-ref-type="bibr" data-jats-rid="B4"><sup>4</sup></a> The code was released as open source in 2016 and significantly extended since then.</p>
+<p id="p-54">For anyone familiar with the Unix tool <i>grep</i>, the use of <i>tgrep</i> requires very little explanation. A short manual page can be found online.<sup>a</sup> A direct use of the background <i>cobra</i> tool gives more options for performing different types of analysis and comes with a library of checkers that can be modified or extended by the end-user to match the specific needs of individual projects. It also comes with comprehensive documentation in the form of tutorials, a user’s guide, and a book describing its use. The tool is open source and available on GitHub.<a class="footnote-link xref xref-fn" href="#FN3" data-jats-rid="FN3" data-jats-ref-type="fn"><sup>c</sup></a></p>
+<p id="p-55">The design of <i>cobra</i> is language neutral. By default, the lexical analyzer uses standard C to categorize tokens, which can be modified with a command-line option to recognize Ada, C++, Java, Python, or HTML instead. Categorization can also be completely turned off to allow for fast processing of basic prose, in any language.</p>
+<p id="p-56"><i>Cobra</i>’s inline programming language can be used independent of a token sequence as input for writing parallel programs that can read and write files or call external commands with the built-in <i>exec()</i> function. The tool can also handle streaming input, as a runtime verification tool, maintaining only a sliding window of tokens in core for analysis. In this mode, the tool has proven to match or exceed the performance of many of the leading tools that were developed and optimized specifically for runtime verification.<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a></p>
+<p id="p-57">Indirectly, both <i>cobra</i> and <i>tgrep</i> illustrate that it is not necessary for powerful software grow to hundreds of thousands of lines of code with numerous critical dependencies on external tools, often requiring a significant effort to install and use. The <i>tgrep</i> tool, for instance, is implemented as a shell script of 165 lines of text that calls the <i>cobra</i> tool to perform searches. The main <i>cobra</i> tool is about 25K lines of standard C code. It compiles quickly and has no essential external dependencies.</p>
+</section>
+<section id="sec5" class="sec"></section>
+</div>
+<footer class="back"></footer>
+</article>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/practice/move-fast-and-fix-things-the-cobra-analyzer/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">816036</post-id>	</item>
+		<item>
 		<title>Connecting Corporate Social Responsibility to National Crisis Needs</title>
 		<link>https://cacm.acm.org/blogcacm/connecting-corporate-social-responsibility-to-national-crisis-needs/</link>
 					<comments>https://cacm.acm.org/blogcacm/connecting-corporate-social-responsibility-to-national-crisis-needs/#respond</comments>
@@ -169,7 +311,7 @@
 
 
 
-<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg?w=350" alt="" class="wp-image-774362" srcset="https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg 350w, https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg?w=350" alt="" class="wp-image-774362" srcset="https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg 350w, https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2025/11/Zafit-Lukach-1.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
 
 
 
@@ -177,7 +319,7 @@
 
 
 
-<figure class="wp-block-image size-large"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?w=350" alt="Orit Hazzan" class="wp-image-760168" srcset="https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?w=350" alt="Orit Hazzan" class="wp-image-760168" srcset="https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
 
 
 
@@ -217,7 +359,7 @@
 
 
 
-<figure class="wp-block-image"><img decoding="async" width="1700" height="649" src="https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg" alt="KSingh. Figure 1" class="wp-image-815774" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=300,115 300w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=768,293 768w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1024,391 1024w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1536,586 1536w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1600,611 1600w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=620,237 620w" sizes="(max-width: 1700px) 100vw, 1700px" /><figcaption class="wp-element-caption">Figure 1. The M×N integration problem. Left: Four heterogeneous agents need six pairwise adapters, each encoding one framework&#8217;s assumptions about another; integration cost grows with the product of clients and servers. Right: Once every agent implements the A2A contract once, cost grows with the sum, and the framework becomes an implementation detail.</figcaption></figure>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="1700" height="649" src="https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg" alt="KSingh. Figure 1" class="wp-image-815774" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=300,115 300w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=768,293 768w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1024,391 1024w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1536,586 1536w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1600,611 1600w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=620,237 620w" sizes="auto, (max-width: 1700px) 100vw, 1700px" /><figcaption class="wp-element-caption">Figure 1. The M×N integration problem. Left: Four heterogeneous agents need six pairwise adapters, each encoding one framework&#8217;s assumptions about another; integration cost grows with the product of clients and servers. Right: Once every agent implements the A2A contract once, cost grows with the sum, and the framework becomes an implementation detail.</figcaption></figure>
 
 
 
@@ -1527,154 +1669,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">815185</post-id>	</item>
-		<item>
-		<title>Teaching Students to Build with Agents</title>
-		<link>https://cacm.acm.org/blogcacm/teaching-students-to-build-with-agents/</link>
-					<comments>https://cacm.acm.org/blogcacm/teaching-students-to-build-with-agents/#respond</comments>
-		
-		<dc:creator><![CDATA[Michal Gordon]]></dc:creator>
-		<pubDate>Mon, 23 Nov 2026 21:56:48 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Computing Profession]]></category>
-		<category><![CDATA[Education]]></category>
-		<category><![CDATA[HCI]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?p=814980</guid>
-
-					<description><![CDATA[<p>Students need to keep improving their knowledge as they work with agents. Growing knowledge helps them ask better questions and recognize weak explanations.</p>]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">I teach students to build software with AI agents, and the vocabulary keeps changing. First it was vibe coding. Now we hear agentic engineering, and perhaps agentic development engineering. Each term shifts attention away from typing every line and toward directing a system that can produce, test, and revise software, but what remains is the need to empower students to feel on top of things when they are vibe coding, and to help them understand debugging, testing, and being responsible for information and for LLM costs.</p>
-
-
-
-<p class="wp-block-paragraph">Andrej Karpathy used “vibe coding” for a deliberately loose style of working: describe a change, accept what the model produces, run it, and keep going. A year later, he contrasted its accessibility with agentic engineering’s aim of preserving professional quality while working with agents.<sup><a href="#one">1</a></sup> The labels leave a teaching question open: What must students understand when agents do much of the construction?</p>
-
-
-
-<p class="wp-block-paragraph">I use agentic development engineering as a possible course framing, not as an established term since the ideas keep changing. It emphasizes the full development cycle around the agent’s code: understanding the goal, directing the work, checking behavior, and taking responsibility for the result.</p>
-
-
-
-<h3 class="wp-block-heading">Build on Conceptual Fluency</h3>
-
-
-
-<p class="wp-block-paragraph">In “How Can Vibe Coding Transform Programming Education?,” Yael Erez and Orit Hazzan argue that these tools can shift attention from syntax toward conceptual thinking: problem formulation, decomposition, and iteration.<sup><a href="#two">2</a></sup> I agree. Platforms such as Lovable and Base44 let learners move quickly from an idea to an interactive application.</p>
-
-
-
-<p class="wp-block-paragraph">But a working interface can hide a lot. Where does the data go after a form is submitted? Which part of the application changed? How can a student tell whether an agent’s test checks the intended behavior? A recent <em>CACM </em>Opinion article calls for verification and interpretability in AI-generated software.<sup><a href="#three">3</a></sup> Another recent <em>CACM </em>viewpoint argues that introductory courses should teach students to take responsibility for AI-produced work.<sup><a href="#four">4</a></sup> My contribution is to ask how that responsibility can be practiced while students are building.</p>
-
-
-
-<p class="wp-block-paragraph">I also want them to understand the rapid changes, and we discuss those. For example, Antigravity, an IDE tool used with an agent,<sup><a href="#six">6</a></sup> updated to an agentic development platform that hides the code from the developer.</p>
-
-
-
-<h3 class="wp-block-heading">Abstraction Needs a Map</h3>
-
-
-
-<p class="wp-block-paragraph">Computer science depends on abstraction. A high-level language hides machine instructions; a framework hides common implementation details; a database lets us work with structured information without handling each disk operation. Hiding detail is useful when learners still have a model of what the abstraction does and a way to investigate its boundaries.</p>
-
-
-
-<p class="wp-block-paragraph">Students do not need to implement an entire database, web framework, or deployment service. They do need a map of the system at the level their task requires: how a user action travels through the application, where data persists, how tests check behavior, how changes are tracked, and how a version reaches users. They should be able to inspect or recreate a small, representative part when that would deepen understanding.</p>
-
-
-
-<p class="wp-block-paragraph">For HCI, the abstraction boundary is also a design boundary. A save button that appears to work but loses state after refresh breaks the user’s mental model and trust. A validation message, permission rule, or slow deployment changes the interaction people experience. Students need enough system understanding to connect those visible effects to what the software is doing.</p>
-
-
-
-<p class="wp-block-paragraph">This matters even in a “vibe coding” workflow. In a controlled study of 100 tertiary students, computer science achievement predicted vibe-coding performance, including after accounting for general cognitive skills.<sup><a href="#five">5</a></sup> The finding does not prescribe a curriculum, but it cautions against treating code generation as a substitute for learning the concepts that make software understandable.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img loading="lazy" decoding="async" width="922" height="370" src="https://cacm.acm.org/wp-content/uploads/2026/11/image_89a055.png" alt="" class="wp-image-814981" style="aspect-ratio:2.4887640449438204;width:764px;height:auto" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/image_89a055.png 922w, https://cacm.acm.org/wp-content/uploads/2026/11/image_89a055.png?resize=300,120 300w, https://cacm.acm.org/wp-content/uploads/2026/11/image_89a055.png?resize=768,308 768w, https://cacm.acm.org/wp-content/uploads/2026/11/image_89a055.png?resize=620,249 620w" sizes="auto, (max-width: 922px) 100vw, 922px" /><figcaption class="wp-element-caption"><em>Figure 1. A guided learning loop: Students build, verify, choose one unfamiliar term, study it, and apply the idea in the next development step. Image original generated with AI assistance of ChatGPT.</em></figcaption></figure>
-
-
-
-<h3 class="wp-block-heading">Make Learning Part of the Cycle</h3>
-
-
-
-<p class="wp-block-paragraph">In my course, students submit evidence of their intent, testing, and verification. They explain what they asked the agent to do, how they checked the result, and what the evidence shows. For a website feature, that may mean checking both the visible behavior and whether the expected record exists in the database. They may ask an agent to propose tests and edge cases, but they still need to judge whether those tests cover what they intended.</p>
-
-
-
-<p class="wp-block-paragraph">I summarize the course rule this way: be lazy about writing code, but precise about verification standards. Students use AI tools to program and test, and they also build features that use LLMs and retrieval-augmented generation (RAG). The course also covers tool use and the Model Context Protocol (MCP), so students encounter both agents that help build software and AI capabilities that become part of the software. “Lazy” means letting tools draft code when that is useful; precision belongs in the intent, acceptance criteria, edge cases, and evidence students use to decide whether the result works.</p>
-
-
-
-<p class="wp-block-paragraph">What does not change is the learning curve. An agent may produce code quickly, but understanding the development cycle still takes time for beginners. Human verification remains necessary. The amount depends on the task, but students need enough knowledge to explain what the software does, test it, and consider ethical risks.</p>
-
-
-
-<p class="wp-block-paragraph">I use a guided-learning step. At the end of each development step, students have the agent run a custom instruction and ask for a summary of the technical terms and concepts that came up. They choose one term they want to understand better, read about it, and write a short explanation in their own words, connected to the feature they just built. This is due to the fact that they explicitly know they have a gap of knowledge that they can work with, but also need to close.</p>
-
-
-
-<p class="wp-block-paragraph">For example, after a feature that saves an item, an agent might list “API route,” “schema,” and “persistence.” A student chooses “API route,” reads about it, explains how a request carries information from the interface to the server. They do not have to study every unfamiliar term at once. That may work for an agent, but not for a student. They learn what black boxes are, and they know they use them. The agent helps surface possible knowledge gaps; each student chooses one to pursue. I discuss explicitly that they need to keep improving their knowledge as they work with agents. Growing knowledge helps them ask better questions, recognize weak explanations, and decide what evidence would be convincing. Their summaries also let me see where understanding is developing and where the agent’s account needs checking.</p>
-
-
-
-<h3 class="wp-block-heading">What Should Endure</h3>
-
-
-
-<p class="wp-block-paragraph">The vocabulary will continue to change. Vibe coding may name quick experimentation; agentic engineering may name a more disciplined way to coordinate agents; agentic development engineering may keep the whole lifecycle in view. A course organized around one label or platform will age quickly.</p>
-
-
-
-<p class="wp-block-paragraph">A more durable objective is to help students work with abstractions without surrendering their judgment. They should be able to express intent, direct an agent, understand the system as far as the task requires, and verify what it does. They should also feel capable of opening a knowledge gap and closing it with guided study.</p>
-
-
-
-<p class="wp-block-paragraph">The question is not only whether students can get an application to work. It is whether they can understand enough to steer the tools, investigate the system they change, and take responsibility for what they deliver. That is what I want to teach.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Disclosure</strong>: I edited this post with the assistance of ChatGPT, yet it describes my intent and experience.</p>
-
-
-<p><strong>References</strong></p>
-
-
-<p class="wp-block-paragraph"><a id="one"></a>1. Andrej Karpathy: From Vibe Coding to Agentic Engineering w/ Stephanie Zhan. Sequoia Capital; <a href="https://www.youtube.com/watch?v=96jN2OCOfLs">https://www.youtube.com/watch?v=96jN2OCOfLs</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="two"></a>2. Erez, Y. and Hazzan, O. How Can Vibe Coding Transform Programming Education? <em>BLOG</em>@<em>CACM</em>; <a href="https://cacm.acm.org/blogcacm/how-can-vibe-coding-transform-programming-education/">https://cacm.acm.org/blogcacm/how-can-vibe-coding-transform-programming-education/</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="three"></a>3. Mukhopadhyay, M. Can VIBE Drive Development? Threats and Opportunities, <em>Communications</em>; <a href="https://cacm.acm.org/opinion/can-vibe-drive-development-threats-and-opportunities/">https://cacm.acm.org/opinion/can-vibe-drive-development-threats-and-opportunities/</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="four"></a>4. Fisler, K., Krishnamurthi, S., and Littman, M. Teaching Novice Computing and Programming in the Agentic AI Era, <em>Communications</em>; <a href="https://doi.org/10.1145/3838277">https://doi.org/10.1145/3838277</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="five"></a>5. Thorgeirsson, S., Weidmann, T.B., and Su, Z. Computer Science Achievement and Writing Skills Predict Vibe Coding Proficiency, <em>Proceedings of CHI 2026</em>; <a href="https://doi.org/10.1145/3772318.3791666">https://doi.org/10.1145/3772318.3791666</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="six"></a>6. Google Antigravity Team. Build with Google Antigravity, our new agentic development platform, <em>Google</em> <em>Developers</em> <em>Blog</em>; <a href="https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/">https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/</a></p>
-
-
-
-<figure class="wp-block-image"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/11/Michal-Gordon.111326.BLOG-350.jpg" alt="Michal Gordon" class="wp-image-815743" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/Michal-Gordon.111326.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/11/Michal-Gordon.111326.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/11/Michal-Gordon.111326.BLOG-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><em><strong>Michal Gordon</strong> holds a Ph.D. in computer science and applied mathematics from the Weizmann Institute of Science. Gordon teaches a new course on vibe AI programming at Indiana University Bloomington’s Luddy School of Informatics, Computing, and Engineering. Her interests include computing education and human AI interaction.</em></p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/blogcacm/teaching-students-to-build-with-agents/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">814980</post-id>	</item>
 	</channel>
 </rss>
