@@ -4,7 +4,31 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Wed, 02 Dec 2026 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 03:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Omni-modal Compression can be Surprisingly Simple</title>
+      <link>https://arxiv.org/abs/2611.39519</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.39519</guid>
+      <description>Omni-modal large language models (OLLMs) convert audio-visual clips into thousands of tokens, inducing substantial inference overhead. Existing compression methods rely on heuristics such as key-frame selection, cross-modal token pairing, and additional scoring passes within the model. However, these procedures also introduce non-negligible bottlenecks that can hinder or even erase acceleration. We revisit if these techniques are necessary through a series of controlled experiments, finding that handcrafted metrics offer no consistent advantage over simple selection guided by the model's intrinsic attention saliency. These observations motivate Simple Omni Compression (SOC), a training-free framework that allocates token budgets uniformly across time, retains salient and diverse tokens within each frame, and uses attention from question tokens to refine the visual context at the middle layer. We implement SOC with custom Triton kernels and integrate it with vLLM. Across audio-visual question answering, long-form generation, and multi-turn dialogue, SOC outperforms or matches six state-of-the-art compression methods across token retention ratios from 15% to 45%, with particularly strong performance under aggressive compression. SOC also translates reduced computation into practical acceleration, achieving a 1.66x inference speedup on LongShOT with 30B-A3B model at 35% retention, while more elaborate methods can run slower than the uncompressed model. Our code is available at https://github.com/jerryliang24/Simple-Omni-Compression.
+
+Authors: Zhiyuan Liang, Pengcheng Wang, Jianyu Zhang, Jiashu Yang, Wangbo Zhao, Yang You
+
+Tasks: Image Understanding, Omni models, Question Answering, Video Question Answering, Video Understanding
+
+Code: https://github.com/jerryliang24/Simple-Omni-Compression</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments</title>
+      <link>https://huggingface.co/blog/allenai/dr-tulu2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/dr-tulu2</guid>
+      <description>Today we’re releasing DR Tulu 2, a state-of-the-art truly open deep research (DR) agent, and DR-Anything, the framework we developed to automatically build and scale its simulated training environments. With just 4B parameters without any distillation, DR-Tulu2-4B – our model – sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks.
+
+Tasks: Deep Research Agents
+
+Code: https://github.com/allenai/dr-tulu2</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Olmicro: Scaling Down to Accelerate the Science of Language Models</title>
       <link>https://allenai.org/papers/olmicro</link>
@@ -30,110 +54,6 @@ Code: https://github.com/nmjfry/active-vision-transformers</description>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model</title>
-      <link>https://arxiv.org/abs/2611.41771</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.41771</guid>
-      <description>Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagination, and cutting the gradient at terrain edges reduces falls. Compared to training in simulation with proximal policy optimization (PPO), TGI policies match or exceed its success rate, with more falls for the humanoid. Training for the same number of iterations takes 6.1x less time for humanoid locomotion on 2.5D terrain and 4.9x less time for contact-rich quadruped locomotion, for which PPO uses default settings.
-
-Authors: Matthias Heyrman, Marco Hutter
-
-Tasks: Classic Reinforcement Learning, Continuous Control, Humanoid Robotics, Reinforcement Learning, Robotics, World Models
-
-Code: https://github.com/leggedrobotics/terrain-grounded-imagination</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Mundo: Towards Customizable World Models</title>
-      <link>https://arxiv.org/abs/2611.37932</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37932</guid>
-      <description>World models simulate how environments evolve under actions and physical conditions. Existing video models capture rich appearance and motion priors, but implicit scene states limit direct control over the objects and physical properties that determine an interaction. We present Mundo, a customizable world model that represents objects and their physical properties in an editable, executable scene program. Given context views of a scene, a vision-language agent recovers the object layout and refines it through automatic visual verification and numerical fitting. The program separates spatial layout and physical properties from appearance, allowing a coarse geometric proxy to support interaction while the images retain scene detail. Executing the program computes motion and contact under specified actions, forces, and physical settings. The resulting states are rendered as proxy frames that guide a video model, with the context views providing appearance references. Mundo supports spatial exploration and controllable physical simulation, while outperforming existing methods in 3D proxy reconstruction and camera-controlled video generation.
-
-Authors: Yihang Luo, Zunnan Xu, Shangchen Zhou, Yushi Lan, Kang Liao, Zerui Gong, Xiao-Ming Wu, Qingyi Tao, Zhonghua Wu, Bixuan Jin, Fei Wang, Zhi Hou, Xiaogang Wang, Xingang Pan, Chen Change Loy
-
-Tasks: 3D object detection, 3D Reconstruction, Novel View Synthesis, Video generation, World Models
-
-Code: https://github.com/Luo-Yihang/Mundo</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Vision in the Era of Agents: Toward Recursive Self-Improvement</title>
-      <link>https://arxiv.org/abs/2611.41879</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.41879</guid>
-      <description>Large language model (LLM) agents have emerged as a paradigm for goal-directed problem solving, leveraging reasoning, planning, and tool use to accomplish complex tasks. Beyond text-based applications, these capabilities are increasingly being extended to visual domains, where visual agents ground their decisions and actions in images, videos, and interactive feedback. This paper provides a systematic overview of recent advances in these visual agents. We first conceptualize visual agents as systems in which one or more models operate within an associated agent harness. We then categorize mechanisms for improving agent capabilities by the depth of experience-driven change in these systems, distinguishing within-task adaptation, self-evolution, and recursive self-improvement (RSI). For each level, we review representative methods across visual understanding, generation, computer use, and embodied interaction, examining their sources of experience, targets of change, and underlying mechanisms. Relevant benchmarks and evaluation protocols are also summarized, providing a reference for evaluating visual agents across diverse tasks and settings. To support further research, resources are available at http://visual-agent-survey.github.io
-
-Authors: Dong Chen, Shuai Ge, Yu Fu, Xiangyu Ren, Zhihao Zhang, Hao Wang, Changshuo Wang, Jiayi Ji, Henghui Ding, Shuting He
-
-Tasks: Computer Use Agents, Harness Engineering, Image generation, Image Understanding, Robotics, Video generation
-
-Code: https://github.com/heshuting555/Awesome-Visual-Agent</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Native Scalable Memory Models with Transformers</title>
-      <link>https://arxiv.org/abs/2611.37432</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37432</guid>
-      <description>We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers. Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts, making persistent context an intrinsic part of the representation hierarchy. A separate hidden-state width controls memory capacity independently of backbone width and depth, while the retained state remains bounded as the input sequence grows. MeT reveals two complementary scaling trends: increasing memory capacity consistently improves accuracy at a fixed spatial backbone, and larger models deliver further gains at matched memory widths. Studies spanning three model sizes and fifteen capacity configurations demonstrate these gains with compact states and low computational overhead relative to same-size ViTs; per-frame latency remains nearly unchanged during memory scaling. On THUMOS14 and SSv2, MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts, GFLOPs, and GPU peak. Compared with TRecViT-Large, MeT-Large uses 92.7% less persistent state and provides approximately 3.0times faster causal framewise inference. MeT establishes native visual memory as an independently scalable architectural resource, opening a direct route to stronger visual models. Project page at https://hustvl.github.io/MeT.
-
-Authors: Ziyang Xu, Lucia Cascone, Aniello Castiglione, Michele Nappi, Wenyu Liu, Xinggang Wang
-
-Tasks: Action Recognition, Video classification
-
-Code: https://github.com/hustvl/MeT</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Learning to Persist in Visual Search</title>
-      <link>https://arxiv.org/abs/2611.36436</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.36436</guid>
-      <description>When learning to search for target objects in cluttered environments, vision-language models trained with standard reinforcement learning often make progress on easy problems but plateau on harder ones. We find that this plateau is due to models giving up or stopping prematurely after failed exploration, resulting in rollouts with no learning signal. We propose Persistent Exploration, a reinforcement learning method which guides models to continue exploring after unsuccessful attempts, using prior context to inform subsequent exploration. We update the policy to learn from the failed and recovered attempts, and to evaluate when further exploration is needed at test time. On a suite of challenging visual search tasks, encouraging persistent exploration leads to significant gains over standard reinforcement learning and methods that allocate additional independent rollouts to hard tasks. Persistent exploration training improves accuracy on hard VisualProbe problems from 50.0% to 66.0% over standard RL, and outperforms open general reasoners and specialized visual search models of similar size. Our trained models recover more often from failure and are less likely to give confident but incorrect answers prematurely. Our results demonstrate that persistence after failure is itself a powerful learning signal.
-
-Authors: Gabriel Sarch, Haoyang Wu, Yipeng Zhang, Linrong Cai, Katerina Fragkiadaki, Danqi Chen, Zhuang Liu
-
-Tasks: Image Understanding, Reinforcement Learning
-
-Code: https://github.com/Gabesarch/persistent-exploration</description>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair</title>
-      <link>https://arxiv.org/abs/2611.37640</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37640</guid>
-      <description>Outpainting models decide what to paint, but the sides to extend and the amount on each side are still set by the user. We present ANON (Asymmetric and Narrated Outward-expansion Network), a fine-tuned vision-language model that predicts four outward expansion percentages and a short rationale from a badly framed photo. It decides the asymmetric expansion in one step, and an interchangeable outpainter fills the new area. On 300 test crops, it reaches a canvas mIoU of 0.797, against 0.748 for the strongest closed-source frontier VLM with in-context examples and 0.691 for a constant expansion; its numbers-only variant reaches 0.789. In a user study, 74 participants prefer its frames to the frontier VLM's in 59% of trials. The numbers follow directional edits to the rationale on 82-91% of crops, while rewording leaves them unchanged; 90.6% of its verifiable claims are judged correct.
-
-Authors: Kuan-Lin Chen, Yuan-Kang Lee, Chia-Che Chang, Chih-Heng Chang, Yu-Lun Liu
-
-Tasks: Image editing
-
-Code: https://github.com/BrianChen1120/ANON</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Ref-Renderer: Beyond Geometric Proxies for Appearance-Aware Video Worlds</title>
-      <link>https://arxiv.org/abs/2611.41277</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.41277</guid>
-      <description>Code world models, where coding agents or 3D programs construct a scene and explore it along a camera path, require specifying both how a world evolves across views and what each instance looks like. Existing renderers guide layout and camera motion with geometric proxies (such as depth maps, 3D boxes, or coarse meshes), assuming that the opening frame and text suffice to define appearance. This assumption breaks once exploration uncovers regions outside the initial view: newly emerging objects are absent from the opening frame, and neither coarse geometry nor text can specify exact visual identities, especially across multiple same-category instances. We present Ref-Renderer, which unifies time-varying structural proxies into a geometry flow and couples it with an independent bank of cached appearance assets. Because the continuous geometry flow already governs cross-frame motion and occlusion, we avoid warping references into a per-frame video canvas that ties encoding to one trajectory, scales tokens with duration, and limits viewpoint adaptation. Instead, each asset claims its proxy via a single-frame anchor, mapping continuous coordinates into the target box in the backbone's native 3D RoPE space via unmodified joint self-attention. Decoupling appearance tokens from clip length enables modular asset editing and elastic latent readout across inference-time token budgets. On 266 real clips, Ref-Renderer matches a dense per-frame canvas in reference fidelity with 38times fewer appearance tokens, while achieving accurate camera control from coarse geometry alone. Project Page: https://aawangas.github.io/ref-renderer/.
-
-Authors: Anbang Wang, Jiahao Lu, Yongsen Mao, Hongli Xu, Weilong Yan, Chunyu Zou, Siyu Hong, Zhiyuan Zhang, Jingwei Huang, Yuan Liu
-
-Tasks: Coding Agents, Video generation, World Models
-
-Code: https://github.com/aawangas/ref-renderer</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>DMTP: A Better First Token for Block Drafting via MTP</title>
-      <link>https://arxiv.org/abs/2611.37561</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37561</guid>
-      <description>Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a single pass, yet strict left-to-right verification discards the entire block whenever the first candidate is rejected. Conversely, native Multi-Token Prediction (MTP) modules trained alongside the target model offer strong first-token accuracy and out-of-distribution generalization, but incur serial latency when extended across multiple steps. To address these limitations, we introduce DMTP, a cooperative speculative decoding framework where native MTP initiates each block and DFlash generates the remaining continuation in parallel. Specifically, MTP proposes the first token and injects its hidden state into DFlash via a lightweight residual on that token's embedding to leverage extra predictive information from MTP. Conditioning parallel drafting on a concrete first token both inherits MTP's first-token accuracy and shifts the remaining block one step forward, making subsequent tokens easier to predict. Across short- and long-context benchmarks on Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B, DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on nearly all workloads. It improves accepted length by up to 35.64\% over DFlash2 on long-context workloads and boosts workload-serving throughput over DFlash by 17.10\%--23.75\%. Moreover, DMTP is orthogonal to existing MTP and DFlash optimizations, with further gains from checkpoint adaptation and joint fine-tuning.
-
-Authors: Yuhao Shen, Jianuo Huang, Yi Zhang, Yang Xu, Hao Yu, Xin Wang, Yucheng Li, Huiqiang Jiang, Xi Lin, Di Liu, Jun Zhang, Tianyu Liu, Bo Zheng, Dayiheng Liu, jianwei zhang, Cong Wang
-
-Tasks: Long Context
-
-Code: https://github.com/Sylvan820/sglang-dmtp</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Reconsolidatable Streaming 3D Reconstruction</title>
       <link>https://arxiv.org/abs/2611.36099</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2611.36099</guid>
@@ -147,17 +67,30 @@ Code: https://github.com/robbyant/lingbot-map-v2</description>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>LiT: Towards Efficient Training for Continual Learning Intelligence</title>
-      <link>https://arxiv.org/abs/2611.41224</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.41224</guid>
-      <description>As large language models increasingly serve as personal agents, they must adapt to diverse user needs and evolving environments. Continual learning seeks to enable this adaptation by allowing models to progressively acquire new knowledge and capabilities while retaining what they have previously learned. The computational cost of continual adaptation has motivated the widespread adoption of parameter-efficient training methods such as low-rank adaptation (LoRA). However, sequentially updating a shared LoRA adapter can lead to interference between tasks and catastrophic forgetting, while maintaining task-specific adapters complicates the integration of acquired knowledge into a unified model. This raises a natural question: can parameter-efficient training be achieved by directly updating a small subset of the model's existing weights, without relying on low-rank parameterization? Surprisingly, we find that this is indeed possible. We introduce LiT, a simple yet effective training method that directly optimizes a uniformly random subset of model weight coordinates without imposing low-rank constraints. Under matched trainable parameter budgets, LiT outperforms LoRA in both continual learning and reinforcement learning settings. On TRACE, LiT outperforms LoRA by up to 18.95 points in sequential learning, while reducing performance degradation relative to single-task training by up to 58.2% when merging independently trained updates. Across both settings, LiT also incurs substantially less degradation to general capabilities and safety alignment. In reinforcement learning, LiT outperforms both LoRA and full fine-tuning across all six evaluated settings. These results demonstrate that LiT provides a more effective alternative to LoRA for the efficient training of continual learning.
+      <title>Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model</title>
+      <link>https://arxiv.org/abs/2611.41771</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.41771</guid>
+      <description>Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagination, and cutting the gradient at terrain edges reduces falls. Compared to training in simulation with proximal policy optimization (PPO), TGI policies match or exceed its success rate, with more falls for the humanoid. Training for the same number of iterations takes 6.1x less time for humanoid locomotion on 2.5D terrain and 4.9x less time for contact-rich quadruped locomotion, for which PPO uses default settings.
 
-Authors: Jingdi Lei, Di Zhang, Zhanqiu Zhang, Yiwen Guo, Soujanya Poria
+Authors: Matthias Heyrman, Marco Hutter
 
-Tasks: Continual Learning, Mathematics, Reinforcement Learning
+Tasks: Classic Reinforcement Learning, Continuous Control, Humanoid Robotics, Reinforcement Learning, Robotics, World Models
 
-Code: https://github.com/declare-lab/LiT</description>
+Code: https://github.com/leggedrobotics/terrain-grounded-imagination</description>
       <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds</title>
+      <link>https://arxiv.org/abs/2611.36484</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.36484</guid>
+      <description>Agents that build 3D worlds need assets they can inspect, edit and reuse through code, yet dense generators such as TRELLIS.2 and Pixal3D produce hundreds of thousands to millions of triangles from one image. We present MeshAxiom, an agent-native 3D foundation stack for building programmable worlds from explicit low-polygon meshes. Its geometry backend, MeshAxiom-Base, generates vertices and triangles from a single image and a target face count. We train it on 600,000 real-world Unreal Engine (UE) assets, each with fewer than 20,000 faces. On a development set of 500 objects, MeshAxiom-Base at 2K, 4K and 8K requested faces obtains lower Chamfer, Hausdorff and edge distances and higher ULIP similarity than TRELLIS, TRELLIS.2 and Pixal3D after their official simplification to 8K faces. Requests of 2K, 4K and 8K faces yield 1,978, 4,188 and 8,837 faces on average. At a budget of 4K faces, generation takes a median of 6.7 s on one NVIDIA H200 GPU. In our export, rigging and assembly tests, the agent used 2% to 32% fewer language model tokens and took 7% to 76% less time with low-polygon inputs than with dense inputs. The agent checks geometry, makes bounded repairs to mesh files and calls external tools to refine materials. It records accepted assets for reuse in assembly and scene programs. In a pilot of skill-level recursive self-improvement (RSI) with fixed model weights, a workflow learned from episode traces used fewer tokens and took less time per successful asset than the original workflow under the same quality checks. We use the stack to build 123 assets, 19 assemblies and 12 animated scenes. The asset library, inference code and model weights are publicly available.
+
+Authors: Yonghao Yu, Ruihan Yu, Sho Kuno, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Fengbo Lan, Guixu Lin, Runyi Li, Chuanhao Li, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang
+
+Tasks: 3D generation
+
+Code: https://github.com/AlayaLab/MeshAxiom</description>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Scaffold3D: SfM-Conditioned Pointmap Prediction for Multi-View 3D Reconstruction</title>
@@ -170,19 +103,6 @@ Authors: Frano Rajič, Frano Rajič, Yutong Chen, Haofei Xu, Haofei Xu, Zador Pa
 Tasks: 3D Reconstruction, 3D understanding
 
 Code: https://github.com/ethz-vlg/scaffold3d</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Less Is More: Semantic Curation of Earth Observation Data for Self-Supervised Learning</title>
-      <link>https://arxiv.org/abs/2611.41412</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.41412</guid>
-      <description>Earth-observation (EO) foundation models are pretrained on large satellite archives with substantial spatial redundancy. While these archives are often sampled using hand-designed geographic and metadata-based rules, they are rarely curated semantically, despite the success of this approach in computer vision. We investigate the impact of data curation on self-supervised EO pretraining and introduce GeoSelect, a simple, training-free semantic curation method tailored to EO. In a single pass over the features of a frozen EO foundation model, GeoSelect selects a fixed-size subset that promotes both global diversity, across observations, and local diversity, within each observation, measured from its patch features. To evaluate curation independently of the pretrained representation used for selection, we establish a common protocol in which a new model is pretrained from scratch on each selected subset and evaluated by linear probing across an array of classification and segmentation benchmarks. On the global Sentinel-2 Major-TOM archive, pretraining on only 1% of the data improves mean performance by +2.4 points in classification and +2.2 mIoU in segmentation, outperforming geographic, metadata-based, and standard semantic curation baselines. These gains persist across curation budgets and SSL objectives, and extend across sensing modalities. GeoSelect also generalizes to the multi-temporal archive S2-NAIP, where it also retains its performance with only 1% of the data. Our results show that semantic curation can improve EO representation quality while reducing the pretraining archive by two orders of magnitude. The curation pipeline and curated subsets are available at https://github.com/gastruc/GeoSelect.
-
-Authors: Guillaume Astruc, Nicolas Gonthier, Clément Mallet, Loic Landrieu
-
-Tasks: Earth Observation, Remote Sensing
-
-Code: https://github.com/gastruc/GeoSelect</description>
       <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -199,6 +119,110 @@ Code: https://github.com/shuyansy/TGR-Reliance</description>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>FrontierVideo: Benchmarking Coding Agents for Professional Video Production</title>
+      <link>https://arxiv.org/abs/2611.39988</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.39988</guid>
+      <description>Coding agents are extending digital artifact creation from documents and websites to video. Professional video production requires precise control over appearance, layout, timing and motion, yet existing benchmarks struggle to verify these fine-grained requirements reliably. We introduceFrontierVideo, a benchmark of 100 tasks across five production categories, with 20 in each. Each task requires an editable source project and the video it renders, and FrontierVideo grounds its evaluation in the objects that the task specifies. The Reconstruction track covers Visual Recreation, Footage Editing, Motion Fusion and 3D Camerawork. FrontierVideo executes each submitted project and uses a public object contract to verify object-level properties against a reference. The Creationtrack comprises Script Realization tasks, in which a vision-language model (VLM) judge answers screenplay-derived questions about the objects in each shot while design choices remain open. A five-stage pipeline authors each task, fixes its scoring plan before any agent is evaluated and validates it with controls. We evaluate seven agent systems powered by frontier models, each given six hours per task. The strongest system reaches 60.9/100 overall, and none exceeds 26.4 on Motion Fusion. Object-level scores show where systems lose credit, from missing targets in Footage Editing and Motion Fusion to camera framing in 3D Camerawork, and the two tracks rank systems differently.
+
+Authors: FrontierVideo Bench Team
+
+Tasks: Coding Agents, Video Editing, Video generation
+
+Code: https://github.com/FrontierVideo/FrontierVideo</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>LEAP: Lean as Policy for Verifiable Robot Control</title>
+      <link>https://arxiv.org/abs/2611.36564</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.36564</guid>
+      <description>A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is found only by running it on the robot. We argue for the opposite order: first define all valid actions, then choose one. We introduce LEAP (Lean-as-Policy), in which a language-model agent writes the feasible set of a task as a Lean 4 action family over a shared library of physical laws, separating goal, physics and embodiment constraints from user preferences. An objective selects one member of the set, which is checked against the same specification before the robot moves, using exact interval arithmetic and, optionally, the Lean kernel; the check covers only what the family states. Lean thus serves as a unified representation of actions. We instantiate it in LEAP-Harness, which writes feasible actions in Lean from observations and an instruction, then samples verified joint commands. We validate its effectiveness on RoboDojo, RoboCasa365, and LIBERO-Pro.
+
+Authors: Weichen Fan, Kairui Hu, Haiwen Diao, Siyuan Hu, Ziyi Wang, Ziqi Huang, Ziwei Liu
+
+Tasks: Formal Verification, Robotics
+
+Code: https://github.com/WeichenFan/LEAP</description>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Native Position Reindexing for Sparse Attention</title>
+      <link>https://arxiv.org/abs/2611.37952</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.37952</guid>
+      <description>Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points (74.10 to 80.24) and 4.40 HELMET points (42.97 to 47.37). At 512K---eight times the training length---it retains about 90\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.
+
+Authors: Lei Zhu, Zexuan Qiu, Zhiwei Li, Zhongwei Wan, Tong Che, Huayang Li, Tian Liang, Hao Gu, Zhijiang Guo, Irwin King, Leo Liang
+
+Tasks: Long Context
+
+Code: https://github.com/Tencent-Hunyuan/RiRoPE</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>HABI-12K: A Synthetic Indoor World Dataset</title>
+      <link>https://arxiv.org/abs/2611.37118</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.37118</guid>
+      <description>We introduce HABI-12K, a large-scale synthetic dataset for scene-level 3D learning, comprising 12,081 indoor scenes across 15 major categories and 75 minor categories. The collection covers residential, commercial, and public spaces drawn from professionally authored interiors. To consolidate these environments, we convert scenes from heterogeneous sources, including 3ds Max and Unity, into a common Blender format, enabling consistent scene processing, rendering, and geometric annotation. An agent-in-the-loop pipeline supports scene-specific repairs, camera trajectory planning, and deterministic quality checks. Along continuous camera trajectories, we render 2.16 million path-traced panoramas paired with metric ray depth, world-space shading normals, and exact camera poses. Full-sphere observations allow perspective views with different orientations and fields of view to be sampled at the same camera positions without additional rendering, supporting flexible input configurations across tasks. We further introduce HABI-BENCH, which evaluates geometry models and view synthesis models on 117 test scenes, measuring camera estimation, depth prediction, and novel view synthesis across scene groups and input-view budgets. The dataset is available in https://huggingface.co/datasets/Inception3D/HABI-12K.
+
+Authors: Sibo Wu, Xiaoqian Liang, Zidu Wang, Anpei Chen
+
+Tasks: 3D Reconstruction, Camera Pose Estimation, Depth estimation, Novel View Synthesis, Path Planning
+
+Code: https://github.com/Inception3D/HABI-12K</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Clipstral: Image, Video, and Multilingual Text Embedder</title>
+      <link>https://arxiv.org/abs/2611.40240</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.40240</guid>
+      <description>Embedding images, videos and text in a shared space enables retrieval, curation and zero-shot classification over large media collections. Real collections are heterogeneous, with images and videos across a wide range of resolutions and descriptions that can be long and multilingual. Yet, no compact open model excels at both retrieval and classification across this full range. We introduce Clipstral, a 1.2B open-weight dual encoder built for this setting. The vision tower is a vision transformer that can process images at their native resolution and aspect ratio, and extends to video through a lightweight spatio-temporal encoder that attends jointly to the patch tokens of all frames; the text tower embeds text of any length in many languages. Under one zero-shot protocol covering 37 image and video benchmarks at four resolutions, we compare Clipstral with 13 open-weight encoders up to 4B parameters. Clipstral is the strongest image and video retriever, leading on long-caption and multilingual retrieval, and ranks second on image and video classification, behind models 1.7-2x larger. Accuracy holds across all tested resolutions (224-1036 px), and the model pushes the accuracy-size Pareto frontier for image and video classification and retrieval. We also introduce V*-classification, a zero-shot benchmark of small details in native high-resolution images. On full images, every evaluated model scores within 10 points of chance on this benchmark, exposing fine-detail recognition as an open problem. The model weights, inference code and benchmark are released under an open license.
+
+Authors: Umberto Tomasini, Federico Baldassarre, Rupert Menneer, Matthieu Futeral, Josselin Somerville Roberts, Matthieu André, Hugo Thimonier, Sean Cha, Kilian Tep, Emmanuel Gottlob, Tomas Hodan, Sagar Vaze, Aaron Buhendwa, Abdelaziz Bounhar, Abhijeet Somani, Aditi Kabra, Adrian Valente, Adrien Petralia, Adrien Sadé, Agnes Valenti, Alan Jeffares, Albert Jiang, Alberto Bietti, Aleksandr Dremov, Aleksandr Timashov, Alexandre Cahill, Alexandre Gavaudan, Alexandre Laval, Alexandre Sablayrolles, Alexandros Sanchez Vassopoulos, Amélie Héliou, Amos You, André Jonasson, Andrea Tirinzoni, Andreas Fürst, Andrew Bai, Andrew Zhao, Andy Ehrenberg, Andy Lo, Angele Lenglemetz, Anmol Agarwal, Ansgar Pfeifer, Antonia Calvi, Antonio Tirone, Arata Suzuki, Arjun Majumdar, Arnaud Tournier, Arnav Arora, Artem Korkhov, Arthur Fournier, Arthur Wilcke, Artjom Joosen, Ash Kumar, Augustin Lombard, Avi Sooriyarachchi, Aylin Guliz Akkus, Aysenur Karaduman Utkur, Bachir Djermani, Baptiste Bout, Baptiste Rozière, Barna Pásztor, Baudouin De Monicault, Benjamin Holzschuh, Benjamin Tibi, Benno Stein, Bernhard Stadlbauer, Bhargavi Bhaskar, Binbing Hou, Błażej Osiński, Boris van Breugel, Brennan Sprinkle, Camille Le Scao, Chaoran Yu, Charlotte Cronjäger, Chen-Yo Sun, Chris Bamford, Christian Wallenwein, Christophe Renaudin, Claudio Teixeira Medeiros, Clémence Lanfranchi, Colin Bonatti, Corentin Barreau, Corentin Sautier, Cyprien Courtot, Daniel Lopes, Daniel Marczak, Darius Dabert, David Byrne, Diego Couto de las Casas, Dominik Nuss, Dylan Rubini, Dzmitry Soupel, Edouard Vilain, Elizaveta Demyanenko, Elliot Chane-Sane, Emilien Fugier, Emma Bou Hanna, Erik Aas, Etienne Duchesne, Etienne Goffinet, Fabian Paischer, Fabian Schlager, Faruk Ahmed, Félix Rosseeuw, Filip Szatkowski, Filippo Vicentini, Florian Sestak, Florian Wiesner, Gabrielle Berrada, Gaëtan Ecrepont, Gaspard Blanchet, Gaspard Donada Vidal, Gaurav Mahajan, Gauthier Guinet, Genevieve Hayes, George Christoglou, Georgii Novikov, Giada Pistilli, Gonzague de Carpentier, Graeme Nail, Guillaume Breton, Guillaume Kunsch, Guillaume Lample, Guillaume Martin, Guillaume Neau, Guillaume Raille, Guillaume Richard, Guillem Simeon Miquel, Gunjan Dhanuka, Gunshi Gupta, Hamza Senhaji Rhazi, Han Zhou, Hédi Hadiji, Himanshu Jaju, Hope McGovern, Hubert de Parseval, Hugo Cisneros, Hugo Germain, Hugo Venturini, Hyeonju Lee, Hyunwoo Oh, Iliass Lasri, Ilyas Oulkadda, Jacques Sun, Jade Hardouin, Jakub Krajewski, Jan Ludziejewski, Jason Rute, Jean de Becdelièvre, Jean Quentin, Jean-Malo Delignon, Jessica Chudnovsky, Jianchao Li, Jie Zhang, Joachim Studnia, Joep Barmentlo, Johannes Brandstetter, John Harvill, Jonas Amar, Jonas Schweizer, Jonathan Crabbe, Jonathan Roberts, Joran Lereec, Joséphine Delas, Jules Depersin, Julien Denize, Julien Tauran, Julien Verlaguet, Karmesh Yadav, Kartik Khandelwal, Kathleen Butler, Kelvin Ou, Khemi Chew Jia Jin, Khyathi Chandu, Konstantin Mishchenko, Kris Jankowski, Kriz Chan, Kush Jain, Larissa Laich, Laura Calem, Laurence Aitchison, Laurent Callot, Laurent Direr, Laurent Fainsin, Léo Cotteleer, Léonard Blier, Loic Chadoutaud, Loïck Chambon, Lorenzo Proietti, Louis Faucon, Louis Martin, Lu Li, Luc Boudier, Lucas Fernandes Martins, Lucas Gestin, Lucas Mebille, Lucien Doustaly, Lucile Saulnier, Ludovic Ho Fuh, Luis Montero, Łukasz Borchmann, Maarten Buyl, Malik Hassan Raza, Manon Chossegros, Marcin Możejko, Margaret Jennings, Markus Hennerbichler, Martin Alexandre, Mathieu Poirée, Mathieu Schmitt, Mathilde Guillaumin, Mathis Felardos Saint Jean, Matthieu Dinot, Maurits Bleeker, Mauro Comi, Max Mynter, Maxim Hugo Berman, Maxime Darrin, Maxime Louis, Maximilian Augustin, Maximilian Müller, Mehdi Bouaziz, Melina Jingting binti Laimon, Mert Unsal, Mia Chiquier, Michael Pilcer, Michał Pietruszka, Michał Zając, Mickaël Seznec, Mikhail Biriuchinskii, Minh-Quang Pham, Minwoo Kang, Mircea Lica, Morgane Rivière, Namit Katariya, Nathan Bout, Nathan Grinsztajn, Nathan Simpson, Neeraj Aggarwal, Neil Ashton, Neil Mallinar, Nick Bührer, Nicolas Moreau, Nicolò Lucchesi, Nohé Hinniger-Foray, Ola Mysiak, Oliver Leicht, Olivier Bousquet, Olivier Koch, Parag Jain, Patricia Wang, Patrick Blies, Patrick von Platen, Patryk Saffer, Paul Jacob, Paul Teiletche, Paul Wambergue, Paula Kurylowicz, Pavankumar Reddy Muddireddy, Pavel Kuksa, Philippe Formont, Philippe Pinel, Philomène Chagniot, Pierre Stock, Pierre-André Savalle, Piotr Miłoś, Poojan Shah, Prateek Gupta, Pravesh Agrawal, Quentin Desreumaux, Quentin Selle, Quentin Torroba, Quentin Wargnier, Quercus Hernandez, Ram Ramrakhya, Randall Isenhour, Ranjit Parva, Raphaël Balouka, Raphael Rialland, Raul Perez Pelaez, Reinhard Sonnleitner, Rémi Delacourt, Richard Kurle, Rishi Shah, Rob Romijnders, Rohan Shah, Rohin Arora, Romain Réocreux, Romain Sauvestre, Roman Soletskyi, Ronan Riochet, Rosalie Millner, Samuel Barry, Samuel Belkadi, Samuel Humeau, Samuele Papa, Sanchit Gandhi, Sandeep Subramanian, Sandeep Suresh Cranganore, Sarthak Mittal, Saskia Marie Adaime, Scott Matthews, Sebastian Kaltenbach, Seungjae Jung, Shashwat Verma, Sherif Waly, Shrimai Prabhumoye, Shubham Gupta, Siddhant Ramesh Waghjale, Siddharth Gandhi, Simon Lepage, Siva Reddy Goli, Soham Ghosh, Sophie Marbach, Srijan Mishra, Stanislas Lange, Steve Hong, Sumukh Aithal, Szymon Antoniak, Tarun Kumar Vangani, Teddy Turquet, Teven Le Scao, Théo Cachet, Theo Simon Sorg, Thibaut Lavril, Thomas Chabal, Thomas Coste, Thomas Defard, Thomas Foubert, Thomas Loux, Thomas Robert, Thomas Wang, Tiancheng Chen, Tim Lawson, Tim Wallis, Tobias Kronlachner, Tom Bewley, Tom Edwards, Triantafyllos Afouras, Tuhin Das, Tyler Wang, Udit Saxena, Ulrick Blé, Umar Jamil, Valentin Macé, Van Phung, Vibha Masti, Victor Jouault, Victor Letzelter, Victor Paltz, Victor Poucheret, Vincent Maladière, Vincent Pfister, Virgile Richard, Vladislav Bataev, Wassim Bouaziz, Wen Ding Li, Will Flanagan, William Havard, William Marshall, Witold Jędrzejewski, Xiaofei Luo, Xing Han Lu, Xinghui Li, Xingran Guo, Xinyu Yang, Xuanyu Zhang, Yann Dreze, Yann Viegas, Yannic Neuhaus, Yassine El Ouahidi, Yassine Turki, Yassir Bendou, Yessin Moakher, Yi He, Yi Xu, Yihan Wang, Yimu Pan, Yuying Zhu, Yves Martin, Zaccharie Ramzi, Zhenlin Xu, Zsófia Csákány
+
+Tasks: Image Classification, Image Retrieval, Image-Text Retrieval, Video classification, Video-Text Retrieval
+
+Code: https://github.com/mistralai/mistral-multimodal-embed</description>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Mundo: Towards Customizable World Models</title>
+      <link>https://arxiv.org/abs/2611.37932</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.37932</guid>
+      <description>World models simulate how environments evolve under actions and physical conditions. Existing video models capture rich appearance and motion priors, but implicit scene states limit direct control over the objects and physical properties that determine an interaction. We present Mundo, a customizable world model that represents objects and their physical properties in an editable, executable scene program. Given context views of a scene, a vision-language agent recovers the object layout and refines it through automatic visual verification and numerical fitting. The program separates spatial layout and physical properties from appearance, allowing a coarse geometric proxy to support interaction while the images retain scene detail. Executing the program computes motion and contact under specified actions, forces, and physical settings. The resulting states are rendered as proxy frames that guide a video model, with the context views providing appearance references. Mundo supports spatial exploration and controllable physical simulation, while outperforming existing methods in 3D proxy reconstruction and camera-controlled video generation.
+
+Authors: Yihang Luo, Zunnan Xu, Shangchen Zhou, Yushi Lan, Kang Liao, Zerui Gong, Xiao-Ming Wu, Qingyi Tao, Zhonghua Wu, Bixuan Jin, Fei Wang, Zhi Hou, Xiaogang Wang, Xingang Pan, Chen Change Loy
+
+Tasks: 3D object detection, 3D Reconstruction, Novel View Synthesis, Video generation, World Models
+
+Code: https://github.com/Luo-Yihang/Mundo</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Native Scalable Memory Models with Transformers</title>
+      <link>https://arxiv.org/abs/2611.37432</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.37432</guid>
+      <description>We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers. Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts, making persistent context an intrinsic part of the representation hierarchy. A separate hidden-state width controls memory capacity independently of backbone width and depth, while the retained state remains bounded as the input sequence grows. MeT reveals two complementary scaling trends: increasing memory capacity consistently improves accuracy at a fixed spatial backbone, and larger models deliver further gains at matched memory widths. Studies spanning three model sizes and fifteen capacity configurations demonstrate these gains with compact states and low computational overhead relative to same-size ViTs; per-frame latency remains nearly unchanged during memory scaling. On THUMOS14 and SSv2, MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts, GFLOPs, and GPU peak. Compared with TRecViT-Large, MeT-Large uses 92.7% less persistent state and provides approximately 3.0times faster causal framewise inference. MeT establishes native visual memory as an independently scalable architectural resource, opening a direct route to stronger visual models. Project page at https://hustvl.github.io/MeT.
+
+Authors: Ziyang Xu, Lucia Cascone, Aniello Castiglione, Michele Nappi, Wenyu Liu, Xinggang Wang
+
+Tasks: Action Recognition, Video classification
+
+Code: https://github.com/hustvl/MeT</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Vision in the Era of Agents: Toward Recursive Self-Improvement</title>
+      <link>https://arxiv.org/abs/2611.41879</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.41879</guid>
+      <description>Large language model (LLM) agents have emerged as a paradigm for goal-directed problem solving, leveraging reasoning, planning, and tool use to accomplish complex tasks. Beyond text-based applications, these capabilities are increasingly being extended to visual domains, where visual agents ground their decisions and actions in images, videos, and interactive feedback. This paper provides a systematic overview of recent advances in these visual agents. We first conceptualize visual agents as systems in which one or more models operate within an associated agent harness. We then categorize mechanisms for improving agent capabilities by the depth of experience-driven change in these systems, distinguishing within-task adaptation, self-evolution, and recursive self-improvement (RSI). For each level, we review representative methods across visual understanding, generation, computer use, and embodied interaction, examining their sources of experience, targets of change, and underlying mechanisms. Relevant benchmarks and evaluation protocols are also summarized, providing a reference for evaluating visual agents across diverse tasks and settings. To support further research, resources are available at http://visual-agent-survey.github.io
+
+Authors: Dong Chen, Shuai Ge, Yu Fu, Xiangyu Ren, Zhihao Zhang, Hao Wang, Changshuo Wang, Jiayi Ji, Henghui Ding, Shuting He
+
+Tasks: Computer Use Agents, Harness Engineering, Image generation, Image Understanding, Robotics, Video generation
+
+Code: https://github.com/heshuting555/Awesome-Visual-Agent</description>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</title>
       <link>https://arxiv.org/abs/2611.37942</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2611.37942</guid>
@@ -212,55 +236,29 @@ Code: https://github.com/dualverse-ai/pocketrl</description>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent</title>
-      <link>https://arxiv.org/abs/2611.36517</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.36517</guid>
-      <description>Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons. While recent game agents have demonstrated promising capabilities in small-scale games and isolated segments of AAA titles, sustained gameplay remains challenging due to highly state-dependent action semantics and the tension between real-time responsiveness and long-horizon reasoning. To address these challenges, we introduce ZETA (Zeroth Embodied Task Agent), a generalist embodied agent powered by our trained vision-language model, MOSS-ZETA-preview. ZETA adopts a dual-system architecture that decouples fast, reactive control (System 1) from long-horizon reasoning and memory management (System 2), allowing the agent to respond to immediate environmental changes while maintaining persistent task awareness. Furthermore, we introduce a dual-path inference infrastructure that addresses KV cache inconsistency arising from history compression, enabling efficient inference over prolonged interactions. ZETA successfully completes 20 hours of main-story gameplay in Grand Theft Auto V (GTA V) and demonstrates promising cross-game generalization to Grand Theft Auto VI (GTA VI) in live-streamed gameplay. We release our dual-system agent framework and inference infrastructure, with the model weights to follow upon the official model release. As a bonus, we release gameplay trajectories collected by ZETA in GTA VI to facilitate future research on world models.
+      <title>Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</title>
+      <link>https://arxiv.org/abs/2611.41862</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.41862</guid>
+      <description>Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria. Therefore, current RLVR algorithms are designed to account for the discrepancy in the trainer's gradient due to the sampler's off-policy rollouts. In this paper, we reframe the problem: we argue that RLVR should strive to train the sampler, since it is the sampler's performance at test time that we ultimately care about. Therefore, we view the trainer merely as a mechanism to get an approximation of the sampler's true gradient. We propose Sampler Replay, an algorithm that replays the sampler's hidden states, logits, and routing decisions in the trainer's forward pass to better approximate the sampler's gradient. Across tasks and model scales, we show that Sampler Replay stabilizes training under severe train-inference mismatch induced by quantization (weights, activations, KV cache), weight perturbation, and staleness, outperforming strong baselines. Furthermore, we show that Sampler Replay is a generalization of techniques that have been widely used in the literature to address TIM but that, so far, have been treated independently. Notably, we mathematically prove that Score Centering is a special case of Sampler Replay, where only the logits are replayed.
 
-Authors: Jiahao Lu, Shicheng Fang, Jiajun Chen, Chuanyuan Tan, Chunbiao Feng, Jingjing Gong, Yining Zheng, Yuxin Wang, Xipeng Qiu
+Authors: Milad Aghajohari, Kamran Chitsaz, Sarath Chandar, Alessandro Sordoni, Michael Noukhovitch, Aaron Courville
 
-Tasks: Agents, Long-Horizon Agents, World Models
+Tasks: Mathematics, Reasoning, Reinforcement Learning
 
-Code: https://github.com/OpenMOSS/MOSS-ZETA</description>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/chandar-lab/Sampler-Replay</description>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes</title>
-      <link>https://arxiv.org/abs/2611.37946</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37946</guid>
-      <description>Accurate 4D reconstruction from a few cameras offers a flexible way to reconstruct dynamic scenes for spatial measurement and robotic interaction. Cameras may be stationary, moving, or mixed, with unknown calibration, making joint recovery of camera parameters and evolving scene geometry in a shared coordinate frame essential. Recent feed-forward models make dense reconstruction from dynamic multi-camera video increasingly accessible, but plausible predictions alone do not ensure geometric consistency. Optimization-based methods further refine dynamic multi-camera reconstructions, yet substantial errors remain in camera estimation and scene geometry. We introduce Jojo4D, a robust framework for reconstructing dynamic scenes from as few as two synchronized, uncalibrated cameras. Starting from feed-forward estimates, Jojo4D jointly refines camera intrinsics, poses, and sparse geometry through robust bundle adjustment on tracks built from dense matches. These tracks exploit complementary constraints: synchronized views constrain static and moving surfaces alike, while stationary points connect observations across time. With the refined cameras fixed, we triangulate reliable anchors and align feed-forward point maps to them, extending reconstruction into regions without reliable matches. To assess both camera recovery and dense reconstruction, we establish a unified benchmark under a common protocol across seven real and synthetic datasets with varying camera counts and motion. Jojo4D substantially reduces camera estimation errors and delivers higher average dense-reconstruction F1 scores than feed-forward and optimization-based baselines. Project page available at https://ethz-vlg.github.io/jojo4d/.
+      <title>PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation</title>
+      <link>https://arxiv.org/abs/2611.37223</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.37223</guid>
+      <description>In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher resolves key visual cues early in the reasoning prefix, whereas fine-grained visual ambiguities trigger repetitive self-checking in the tail until hitting the token limit. Because standard SFT selects and supervises trajectories at the endpoint, filtering by final answers (as in rejection fine-tuning, RFT) discards valid teacher prefixes whenever rollouts fail to finish, while full-trace supervision forces the student to imitate repetitive tail loops. To address both limitations, we propose Prefix Rejection Fine-Tuning (PRFT), a simple and general prefix-supervised SFT framework built on two core designs. First, Prefix Reward probes cached teacher prefix states in a single step to rescue unfinished trajectories whose early deduction already points to the correct answer. Second, Prefix Credit Assignment supervises only the informative reasoning prefix, removes the repetitive tail, and appends a clean stop-and-answer transition. Across student scales, in-domain and out-of-domain scientific VQA splits, and zero-shot external chart and math benchmarks, PRFT improves student natural accuracy over standard RFT by +6.7% on Qwen3.5-4B (68.0% -&gt; 74.7%) and +4.7% on Qwen3.5-9B (70.8% -&gt; 75.5%) while cutting thinking tokens by roughly half (1.97x-2.25x), outperforming existing SFT variants and online reinforcement learning baselines.
 
-Authors: Johannes Weidenfeller, Frano Rajič, Dante Boeri, Sergey Prokudin, Siyu Tang
+Authors: Binjie Zhang, Jiahao Tang, Alex Jinpeng Wang, Mike Zheng
 
-Tasks: 3D Reconstruction, Camera Pose Estimation
+Tasks: Chart Understanding, Image Understanding, Reinforcement Learning
 
-Code: https://github.com/ethz-vlg/jojo4d</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</title>
-      <link>https://arxiv.org/abs/2611.37957</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37957</guid>
-      <description>As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfaces, support multi-turn user interaction, assess instruction-based behavioral steering, and compare models across harnesses. Trustworthy evaluation also requires distinguishing agent failures from errors introduced by the infrastructure, harness integrations, user simulators, or verifiers. We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox. Its tasks include behavioral instructions and multi-turn settings that test whether agents seek missing information from a reticent user simulator. We compare nine proprietary and three open-weight models on the same tasks under one bare harness (a simple loop) and four end-user harnesses. The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model. Instruction-following weaknesses differ across constraints and models. Agents struggle to obtain user-held information: in the multi-turn setting, 29.5% of attempts end without the agent consulting the user for information needed to solve the task. No harness is consistently best. On average, end-user harnesses perform nearly identically to the bare harness, despite large gains and losses for particular model-harness-setting combinations. MultiVerse enables the community to reliably test agent improvements in the various aspects that matter in real-world tool use.
-
-Authors: Sohee Yang, Selcuk Gun, Nora Kassner, Rafael Mosquera-Gómez, Minsuk Chang, Yennie Jun, Yuan Shangguan, Julie Liu, Idan Heimlich Shtacher, Michele Bevilacqua, yang song, Abhijit Rao, Sun Jae Lee, Eric Zhu, Chenmei Li, Palak Jain, Abhirut Gupta, Jifan Zhu, Shashi Narayan, Stephan Lee, Prateek Kolhar, Anirudha Rayasam, Xiaowei Li, Kurt Bollacker, Peter Mattson, Mor Geva, Max Bartolo, Sebastian Riedel
-
-Tasks: Agents, Instruction Following
-
-Code: https://github.com/google-deepmind/MultiVerse</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>AnyStitch: Generative Large Parallax Image Stitching</title>
-      <link>https://arxiv.org/abs/2611.37898</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.37898</guid>
-      <description>Wide field-of-view panorama stitching is important for computational photography and immersive visual applications, but often faces some challenges like severe geometric disparities. The typical "warp-and-blend" stitching technique only works with limited parallax and fails on large-parallax scenes, due to its inherent restriction to 2D geometric transformations that cannot resolve underlying 3D structures. To break this limitation, we present AnyStitch, a generative framework that can merge multiple reference images with large parallax into a seamless panorama. Unlike previous methods, we formulate the stitching problem as a reference-based image generation process, which naturally avoids stitching artifacts. Specifically, we propose a Hierarchical Projected Rotary Positional Encoding (HPRoPE) based on a 3D feed-forward model to establish accurate geometric relationships between the inputs and the panoramic canvas while preserving fidelity. Given that the resolution of the generated image varies with the number of inputs, we design a spatial autoregressive generation strategy to generate visually coherent panoramas at flexible resolutions. Finally, to enable the supervised fine-tuning of the proposed model, we construct a paired dataset utilizing 3D Gaussian Splatting (3DGS) scenes. Experiments demonstrate that AnyStitch can seamlessly stitch a variable number of inputs (like 22 views in teaser) with large camera motion, support flexible control of target view and projection type, and handle simple dynamic scenes. Project page: https://cecret3350.github.io/AnyStitch/.
-
-Authors: Zixuan Chen, Lingen Li, Junhao Zhuang, Ruikang Li, Tianfan Xue
-
-Tasks: Image generation
-
-Code: https://github.com/cecret3350/AnyStitch</description>
+Code: https://github.com/showlab/PRFT</description>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
