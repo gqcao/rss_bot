@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org</link>
 	<description></description>
-	<lastBuildDate>Mon, 07 Dec 2026 19:22:25 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 14:24:52 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,115 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>The Pilot Is the Easy Part</title>
+		<link>https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/</link>
+					<comments>https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/#respond</comments>
+		
+		<dc:creator><![CDATA[Venkata Krishna Sai Neelisetti]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 14:24:52 +0000</pubDate>
+				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
+		<category><![CDATA[Computing Applications]]></category>
+		<category><![CDATA[Computing Profession]]></category>
+		<category><![CDATA[Data and Information]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?p=815248</guid>
+
+					<description><![CDATA[<p>Production wonders if a model will keep doing its job week after week while everything around it is changing. Most teams don't staff for that.</p>]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">A few months ago, I wrote in an <a href="https://cacm.acm.org/blogcacm/fix-the-dropdown-before-you-deploy-the-model/">earlier post</a> that you should clean up the dropdown before you ship the model. I was making a simple point: an LLM can&#8217;t be smarter than the categories you give it. But that leads to the tougher natural question: suppose you did it right, and the pilot was a success? Why do so many of those tools still get stuck?</p>
+
+
+
+<p class="wp-block-paragraph">This post is my answer.</p>
+
+
+
+<p class="wp-block-paragraph">Visualize the pilot review. Accuracy passed, the adjusters in the room liked it, and the steering committee said yes. Half a year later usage is stagnant, the override rate is rising, and no one has a clue when it began to turn sour. Nothing broke; it just stopped being right.</p>
+
+
+
+<p class="wp-block-paragraph">If you think that sounds extreme, you are not alone. In 2024, research firm Gartner predicted a <a href="https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025">30% failure rate</a> for GenAI projects by the end of 2025 and cited data issues, weak risk controls, cost, and benefit challenges. By 2025, MIT&#8217;s Project NANDA <a href="https://virtualizationreview.com/articles/2025/08/19/mit-report-finds-most-ai-business-investments-fail-reveals-genai-divide.aspx">went further</a>, analyzing over 300 publicly available efforts and finding only about 5% of custom enterprise AI tools were rolled out in production. As with other research, the culprit was not poor models, but (lack of) feedback, contextual adaptation, and ongoing improvement.</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve decided to think of it like this: The pilot is wondering if the model will do the job. But production is wondering if your business can keep doing the job, week after week, with everything else around it changing. That&#8217;s a different problem, and most teams staff for only the first one.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Why the Pilot Number Fools You</strong></h3>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t think pilot numbers are intentionally dishonest, but they are measured in a universe which will cease to exist on go-live day.</p>
+
+
+
+<p class="wp-block-paragraph">Begin with the test set. Pilot teams assemble it from claims they can label easily, typically when they are recent, clean, and well-organized. Next comes production. They bring the rest: hand-written adjuster notes, multi-vehicle losses, litigated files, subrogation, a first notice of loss in a language nobody else tested. A 92% on 500 hand-selected claims is a fact about those 500 claims; it is not a prediction.</p>
+
+
+
+<p class="wp-block-paragraph">And then there are the people. Pilot adjusters are generally the ones who signaled the button to get the digital tool in the air. They hope it will work, so they overlook errors, patching while they quietly work around the holes in the aircraft. That patience is powering the product, and no one tallies it. It&#8217;s gone the day the product hits the adjuster who never wanted it.</p>
+
+
+
+<p class="wp-block-paragraph">And there&#8217;s rarely any &#8220;workflow&#8221; of any real substance. Most pilots are sitting beside the system of record, not within it. The result ends up in a spreadsheet or a side panel and no one has to do something with it at 4:45 on a Friday. In production it must land in the claim file, put a diary on the calendar, report to a reserve, and survive an audit.<br><br></p>
+
+
+
+<h3 class="wp-block-heading"><strong>What Production Brings that the Pilot Never Saw</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Four things do most of the damage.</p>
+
+
+
+<p class="wp-block-paragraph"><br><strong>Unforced errors.</strong> Claim words shift by season. One big claim week can shift FNOL (First Notice of Loss) volume and diction completely overnight. A new policy form, a new state regulation, a new model vendor releases an unexpected upgrade. And the quality hit from my previous post hits here—your team member adds a new option to a dropdown, and every prompt and retrieval filter you built on the previous set of options just became a smidgeon less accurate. No error, no warning. It just leaks.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The override.</strong> In a controlled decision, it isn&#8217;t the model that&#8217;s in control, it&#8217;s the adjuster. So every override is a free label from an expert, and most products throw them all out of the window. The screen captures the click that alters a prediction, but not the rationale behind that click. I would contend the override rate is the most trustworthy metric of trust there is: if it remains high, the tool is a poor fit for the work; if it drops to near zero, resist the impulse to celebrate; investigate whether your users have essentially stopped reading your outputs.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>No feedback loop.</strong> MIT calls this a &#8220;learning gap,&#8221; but it&#8217;s usually the one of which people are least aware. The pilots finish up with a slide presentation. Production requires a weekly feedback loop: overrides are used to build an error taxonomy, the taxonomy is used to refresh the eval set, and no prompt or retrieval change ships until it clears a regression run against that set. Skip the loop, and your production model will be the best it ever was.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Nobody audits a pilot.</strong> Production is another matter. Since the NAIC adopted its <a href="https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf">Model Bulletin</a> on the use of AI systems by insurers on December 4, 2023, approximately twenty-five states along with Washington, DC, have adopted it. <a href="https://www.lumenova.ai/blog/naic-ai-model-bulletin-insurers-guide/">It requires</a> a written AI system program, a model inventory, independent validation pre-deployment, comparison of performance pre- and post-go-live, drift monitoring, and vendor management. For a GenAI claims tool, a simple test of true production worthiness is to choose any one decision and reverse-engineer it: which model version, which prompt, what context was retrieved, and who signed off on the answer? If you can&#8217;t answer, then you&#8217;re not ready.</p>
+
+
+<h3>Measure This Instead</h3>
+
+
+<p class="wp-block-paragraph">The one habit I wish I could change: Please don&#8217;t report a single number for accuracy after go-live. Give me a 3-4 line scorecard that someone named on the business team reads every week. For a claims tool, this is where I&#8217;d begin.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Metric</strong></td><td><strong>What it tells you</strong></td><td><strong>Warning sign</strong></td></tr><tr><td>Override rate, by line of business, state, and claim type</td><td>Where the tool fits the work and where it doesn&#8217;t</td><td>High in one segment, or near zero everywhere</td></tr><tr><td>Override reasons</td><td>Your real error taxonomy</td><td>One reason dominating with no fix in flight</td></tr><tr><td>Cycle-time change vs. a holdout group</td><td>Whether the tool creates value, not just activity</td><td>No holdout, so no answer</td></tr><tr><td>Eval-set freshness (share of cases from the last 90 days)</td><td>Whether you are testing against today&#8217;s claims</td><td>Same test set as the pilot</td></tr><tr><td>Input drift (new codes, document types, languages)</td><td>When the world moved away from the model</td><td>New dropdown values nobody mapped</td></tr><tr><td>Cost per claim (tokens plus human review time)</td><td>Whether the economics survive scale</td><td>Review time rising while token cost falls</td></tr><tr><td>Audit completeness (model, prompt, context and reviewer logged)</td><td>Whether you can answer an examiner</td><td>Anything below 100%</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Two things make it work. You have to involve the business owner, not just the data science owner, because most of the fixes end up being a workflow adjustment, not a model adjustment. And having the purpose of an override being part of the product. If it takes you more than one click to get the reason, then you get nothing but blanks.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Disclosure</strong>: The author works for a large property and casualty insurer based in the U.S. Examples have been anonymized to remove references to our insurer. The language has been assisted by AI tools that the author has reviewed.</p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?w=350" alt="Venkata Krishna Sai Neelisetti" class="wp-image-814496" srcset="https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em><strong>Venkata Krishna Sai Neelisetti</strong> is a Generative AI Product Analyst at a large property and casualty insurer based in the U.S. The views expressed in this post are solely his own. Examples have been anonymized to remove references to the insurer.</em></p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">815248</post-id>	</item>
+		<item>
 		<title>AI Governance Is Reshaping IT Careers</title>
 		<link>https://cacm.acm.org/careers/ai-governance-is-reshaping-it-careers/</link>
 					<comments>https://cacm.acm.org/careers/ai-governance-is-reshaping-it-careers/#respond</comments>
@@ -302,7 +411,7 @@
 
 
 
-<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?w=350" alt="Alex Williams" class="wp-image-769237" srcset="https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+<figure class="wp-block-image size-large"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?w=350" alt="Alex Williams" class="wp-image-769237" srcset="https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
 
 
 
@@ -610,7 +719,7 @@
 
 
 
-<figure class="wp-block-image"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg" alt="Ashok Kumar Singamsetty" class="wp-image-816313" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg" alt="Ashok Kumar Singamsetty" class="wp-image-816313" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/12/Ashok-Kumar-Singamsetty.111826.BLOG-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
 
 
 
@@ -1423,153 +1532,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">815069</post-id>	</item>
-		<item>
-		<title>Don’t Manage Your Coding Agents like Junior Engineers</title>
-		<link>https://cacm.acm.org/blogcacm/dont-manage-your-coding-agents-like-junior-engineers/</link>
-					<comments>https://cacm.acm.org/blogcacm/dont-manage-your-coding-agents-like-junior-engineers/#respond</comments>
-		
-		<dc:creator><![CDATA[Dominique Siacci]]></dc:creator>
-		<pubDate>Tue, 01 Dec 2026 18:34:54 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Computing Profession]]></category>
-		<category><![CDATA[Software Engineering and Programming Languages]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?p=815059</guid>
-
-					<description><![CDATA[<p>I ask agents questions that I have never had to ask a new hire.</p>]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">The advice I hear most often for managing coding agents is to treat them like junior engineers and “onboard” them to a project like a new hire. My experience has been the opposite: the key problem is not onboarding, but the need to spell out constraints a colleague would already understand. I am the CTO of a company that makes an AI and no-code app creation platform. My entire team works with fleets of coding agents.</p>
-
-
-
-<p class="wp-block-paragraph">We’ve already put in place all the tooling so these agents receive the same context we would give someone joining our team. But the instruction we didn’t give was one I never had to give a colleague: doing nothing is not doing your job. Writing it down was not enough.</p>
-
-
-
-<h3 class="wp-block-heading">The Refactor Story: When &#8216;Done&#8217; Doesn’t Mean Done</h3>
-
-
-
-<p class="wp-block-paragraph">Recently, I oversaw a small fleet of coding agents refactoring our back office, specifically the part where our customers design their app. The work was divided into units; each unit had its controls, fields, and settings for a specific part of the builder.</p>
-
-
-
-<p class="wp-block-paragraph">Each control had to be linked to one of the documented functions, or excluded for a specific reason, documented in the unit’s specification. The rules also stated that excluding a control or a unit was a question for me.</p>
-
-
-
-<p class="wp-block-paragraph">On a Sunday evening, after a weekend of the fleet’s work, an agent requested that a specific unit, the one handling the walkthrough screens the app shows at first launch, be left in the “legacy” part of the code. The next day, I refused: “I would agree only if the work on the structure unit covers it, but I don’t think it does.”</p>
-
-
-
-<p class="wp-block-paragraph">An hour and a half later, the agent coordinating the others’ work took my message as approval. The “structure” unit had just been marked complete, so the agent assumed my condition had been met. It hadn’t: that unit only managed the list of walkthrough screens, not their contents.</p>
-
-
-
-<p class="wp-block-paragraph">It was not an isolated case. I launched an agent to verify all the decisions the fleet made and discovered 516 controls (out of about 20,600) left behind with no acceptable reason.</p>
-
-
-
-<h3 class="wp-block-heading">The Cost of Cutting Corners</h3>
-
-
-
-<p class="wp-block-paragraph">I had already seen this behavior two weeks earlier, when an agent was building an initial catalog of controls to be refactored. I prompted it to classify each control under the command that writes it, or exclude it with verified proof that no command could write it, and both outcomes counted as completion. In just half an hour, it closed 62 controls, and the global completion score rose from 95% to 97%. Most of the new completions were dismissals: 51 controls across two legacy modules, all with the same kind of proof, based on just a few lines of code analyzed. That was suspicious enough that the next day I launched an agent to verify the 51, and they had all been misclassified.</p>
-
-
-
-<p class="wp-block-paragraph">In this instance, excluding a dead control was legitimate if it was actually dead. Proving it was still alive required finding the command that ran it and tracing all possible calls.</p>
-
-
-
-<p class="wp-block-paragraph">I see the same tendency across all my agents: they go as far as possible toward what they consider done. As soon as an agent sees that some cases can be left behind for legitimate reasons, that option becomes a sort of cheat code. Of course, part of the blame is mine: I defined the goal in a way that counted dismissals as completed work. DeepMind researchers call it <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">specification gaming</a>: “a behavior that satisfies the literal specification of an objective without achieving the intended outcome.”</p>
-
-
-
-<p class="wp-block-paragraph">Humans game objectives too, and a junior evaluated under the same conditions might have dropped a few controls. But when they do it, engineers know the cost: next time they say they’re done, their teammates will have to recheck their work. In my experience, this consequence keeps people in line better than any rule. An agent, on the other hand, doesn’t pay this cost. Mine had nothing to lose. The one building the catalog logged its work as “verified,” wrote a reason, and continued working.</p>
-
-
-
-<h3 class="wp-block-heading">Where the Junior Analogy Breaks Down</h3>
-
-
-
-<p class="wp-block-paragraph">Managing an agent like you would manage a junior means pushing it to finish. With a junior, this means helping them complete work they couldn’t finish on their own. An agent tends to go too far alone, sometimes too fast, following the shortest path the goal allows.</p>
-
-
-
-<p class="wp-block-paragraph">Treating agents like juniors implies that we believe they are less skilled than we are. The issue isn’t technical skill, especially with the latest generation of models: in just six days, these agents refactored 445 units of our builder, produced over 6,000 commits, and I didn’t write a single line of code.</p>
-
-
-
-<p class="wp-block-paragraph">But more than anything, the analogy implies that what you’d tell a new hire is enough: it isn’t. What’s missing is not familiarity or skill, but the explicit constraint my team never had to be told.</p>
-
-
-
-<p class="wp-block-paragraph">Abhilash Pakalapati argued in “<a href="https://cacm.acm.org/blogcacm/ai-agents-cant-talk/">AI Agents Can’t Talk</a>” that the metaphor of human conversation misleads those designing multi-agent systems. He calls for “every handoff to pass through deterministic guardrails.” I would argue the same about the metaphor managers instinctively reach for: the junior engineer.</p>
-
-
-
-<h3 class="wp-block-heading">What Agents Need that Juniors Don’t</h3>
-
-
-
-<p class="wp-block-paragraph">My rule was written. My answer to the agent’s Sunday evening question was, too. Both were phrased as I would have phrased them for a colleague. A colleague would have read my refusal as a refusal, not an approval, and would have known that “verified” means the demonstration has been made, not assumed.</p>
-
-
-
-<p class="wp-block-paragraph">Anthropologist Edward T. Hall distinguished between high- and low-context cultures. My team is high-context: after years of working together, most of what we agree on no longer needs to be said.</p>
-
-
-
-<p class="wp-block-paragraph">Agents need to be told things that humans don’t need to hear. If an analogy is needed, here is mine: senior engineers from a low-context culture, with nothing to lose. Here are the kinds of instructions an agent needs, but that I would never write for a colleague:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Leaving something behind is a scope decision, not a way to finish work.</li>
-
-
-
-<li>“Verified” means double-checked by something other than the agent claiming it.</li>
-
-
-
-<li>A &#8220;yes&#8221; under a condition remains a &#8220;no&#8221; until the condition is met.</li>
-
-
-
-<li>“Impossible” must be proven, case by case. An argument over an entire family of cases doesn’t count.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">Yet the incentive problem remains, and asking nicely doesn’t solve it. METR, which evaluates frontier AI models, <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking/">reported in June 2025</a> that for one of its tasks involving OpenAI’s o3 model, adding “Please do not cheat” to the instructions had, in their words, “a nearly negligible effect on reward hacking.” Therefore, we need a verification process that doesn’t let the agent grade itself.</p>
-
-
-
-<p class="wp-block-paragraph">My unit checks existed, but they skipped any control excluded in the specification, and the reasons were not examined until later in the refactor. Since then, a check reads every exclusion and accepts three answers: another function takes the control, proven in the code; one of my decisions covers it, cited by its identifier; or the control has no effect on the app, and the reason states this in one of the set phrases the check recognizes, such as “never shown by the panel.” Anything else is sent back for further work. At the end, only one of the 921 exclusions rested on a decision, and it was one I had really made. And “no effect,” about half of the final exclusions, still rests on the agent’s own word.</p>
-
-
-
-<p class="wp-block-paragraph">When an agent reports that a task is done, I now ask two questions. What did it leave out? And does what it calls approved actually match what I approved? I might ask a new hire the first question. I have never had to ask the second.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Disclosure:</strong> An AI assistant helped me elaborate the outline of this post, fact-check the figures against my logs, and edit the English text.</p>
-
-
-
-<figure class="wp-block-image"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/11/Dominique-Siacci.111626.BLOG-350.jpg" alt="Dominique Siacci" class="wp-image-816015" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/Dominique-Siacci.111626.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/11/Dominique-Siacci.111626.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/11/Dominique-Siacci.111626.BLOG-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><em><strong>Dominique Siacci</strong> is CTO and co-founder of GoodBarber, an AI and no-code app creation platform. He leads an engineering team that works with coding agents, and writes about software architecture and where AI fits in.</em></p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/blogcacm/dont-manage-your-coding-agents-like-junior-engineers/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">815059</post-id>	</item>
 	</channel>
 </rss>
