@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Mon, 14 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 GMT</lastBuildDate>
     <item>
       <title>The abc conjecture</title>
       <link>https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf</link>
@@ -30,103 +30,42 @@ Code: https://github.com/QwenLM/Qwen-SVG</description>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
-      <link>https://arxiv.org/abs/2612.18627</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18627</guid>
-      <description>Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories. Compact open-weight VLMs run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. We study the action-and-feedback layer between a VLM and robot hardware, termed the Agent-Robot Interface (ARI), and uncover a bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both reveals an inverted-U effect of ARIs favoring a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. Guided by these findings, we introduce Lento 1.0, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop SFT on 6.6k trajectories without RL or real-robot data. Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, RUAInfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. Across eight simulation benchmarks spanning four seen and six unseen splits, six general multimodal benchmarks, and three physical robots covering cluttered manipulation, disturbance recovery, and unseen tasks such as Sudoku, Lento outperforms open-weight RUAs and approaches GPT-6 Astra while preserving general knowledge, achieving 0.89s network-excluded real-world end-to-end latency, over 10x faster than GPT-6 Astra.
+      <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
+      <link>https://arxiv.org/abs/2612.17181</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17181</guid>
+      <description>Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.
 
-Authors: Yixian Zhang, Yi Nie, Zuojun Li, Huanming Zhang, Jing Wei, Zhipeng Hu, Wenbo Li, Jiakai Zhou, Ke Cheng, Xu Fu, Zhijun Chen, Chunyang Zhu, Xin Xu, Jiaji Rao, Xi Luo, Lei Ke, Wenhao Tang, Qiuyi Gu, Xu Chen, Rui Ao, Kangyu Li, Minhang Huang, Chao Chen, Yuzhuo Miao, Jialin Zhang, Baodong Wu, Quanlu Zhang, Boxun Li, Wenbo Ding, Yu Wang, Feng Gao, Chao Yu
+Authors: Junwei He, Hongbo Ma, Qinfeng Xiao, JiaKui Hu, Heyuan Li, Xiangchen Yin, Meng Luo, Runyi Yang, Liaoyuan Fan, Yapeng Mi, Song Wang, Yanjun Zhao, Yuanhao Su, Xiao Cui, Jie Huang, Zhe Cao, Dubing Chen, Sibo Wang, Shuangkang Fang, Guanting Dong, Guanyu Jiang, Rui Huang, Yiwu Zhong, Xiaoguang Han, Chenfanfu Jiang, Houqiang Li, Ping Luo, Marc Pollefeys, Luc van Gool
 
-Tasks: Agents, Reasoning, Reinforcement Learning, Robotics
+Tasks: 3D generation, 3D Reconstruction, Code Generation, Coding Agents, Computer-Aided Design, Novel View Synthesis, Reinforcement Learning, World Models
 
-Code: https://github.com/rlinf/rpent</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion</title>
-      <link>https://arxiv.org/abs/2612.16349</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16349</guid>
-      <description>Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3times faster than FlashAttention and 1.7times faster end to end. Code is available at https://github.com/JusenD/FrameAttention
-
-Authors: Jusen Du, Yuyang Zhao, Yu Cheng, Song Han, Han Cai
-
-Tasks: Video generation
-
-Code: https://github.com/JusenD/FrameAttention</description>
+Code: https://github.com/Halley-Lab/Awesome-3D-Coding</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Code as Pixels: Language Model Programs for Better Image Diffusion</title>
-      <link>https://arxiv.org/abs/2612.17346</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17346</guid>
-      <description>Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.
+      <title>MiniMax Code: Harness Engineering for Agent Efficiency</title>
+      <link>https://arxiv.org/abs/2612.13801</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.13801</guid>
+      <description>Agent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency -- accepted work per unit of scarce resource under a non-inferiority quality gate -- across three human-centered layers: Token Efficiency (eliminating quadratic context re-reading), Attention Efficiency (freeing developers from multi-window supervision via asymmetric model coordination), and Leverage Efficiency (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier -- matching Claude Code's frontier quality using 57% fewer tokens (less than half the token cost per task), with no harness scoring higher on fewer tokens -- and is open-sourced under the MIT license.
 
-Authors: Hongyang Du, Yunfei Xie, Cheng Wan, Xiaoyan Cong, Shihang Gui, Shitian Zhao, Vitor Guizilini, Chen Wei, Junjie Ye, Yue Wang
+Authors: MiniMax Code, Bowen Mao, Canyu Cai, Chenhao Zhang, Chunfu Zhou, Dian Li, Dongyang Lian, Fanjing Luo, Guang Zheng, Hanyu Wang, Haotian Long, Hezijian Xiao, Honglin Wang, Hongyan Li, Jiachen Yu, Jiahao Zheng, Jue Dong, Junjie Yan, Kewei Li, Li Xiong, Lirui Wang, Minlong Zhou, Peng Yu, Qihua Han, Qiyue Sun, Shijie Xie, Shuangyuan Wang, Sijie Tong, Tao He, Wenhui Gu, Xiaojie Wu, Xiaoyu Que, Xihao Song, Yan Zhang, Yixuan Diao, Yonghong Duan, Yuan He, Yuan Li, Yuping Guo, Yuting Tao, Zhen Wang, Zhixuan Li, Zijie Han
 
-Tasks: Coding Agents, Image editing, Image generation, Text-to-Image Generation
+Tasks: Coding Agents, Computer Use Agents, Harness Engineering
 
-Code: https://github.com/Hongyang-Du/code_as_pixels</description>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/minimax-ai/minimax-code</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Introducing Dexter-1 0.8B</title>
-      <link>https://steelmanlabs.com/blog/dexter-1-08b</link>
-      <guid isPermaLink="true">https://steelmanlabs.com/blog/dexter-1-08b</guid>
-      <description>Frontier language models have gotten better at computer use, especially at choosing the actions required to reach a long-term goal. They work particularly well when moving from one static page to another, operating on a frozen clock and using privileged state such as accessibility trees. Dynamic environments, long-tail scenarios and acting quickly have received much less attention. What if you let frontier models manipulate the screen directly? To explore that question, we created Dexter-1, a generalist vision-language-action model for computer use. Given a simple instruction, it views the screen as video and executes mouse actions.
+      <title>AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</title>
+      <link>https://arxiv.org/abs/2612.13684</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.13684</guid>
+      <description>We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, τ-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io
 
-Tasks: Computer Use Agents
+Authors: Jiaqi Li, Yutong Bian, Yanglin Zhang, Zihao WANG, Wancheng Niu, Luoyuan Zhang, Junjie Ma, Yingda Shen, Yuxiang Wang, Zhizheng Wu
 
-Code: https://github.com/steelman-labs/dexter</description>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Universal Brain Model: a unified architecture to scale with human brain activity</title>
-      <link>https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf</link>
-      <guid isPermaLink="true">https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf</guid>
-      <description>Human brain activity can be recorded with a variety of devices to resolve, down to the millisecond and the sub-millimeter scales, the unfolding of neural processes. This technical diversity has led clinical and cognitive neuroscience to a scattered set of practices, datasets and models. Here, we introduce Universal Brain Model, the first foundation model to unify five major modalities of human brain recording: electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). We trained a single architecture on more than 100,000 hours of recordings from over 35,000 individuals, using both self-supervised and supervised learning. We compare it with 60 foundation and task-specific models on NeuralBench, a benchmark we here extend to all five devices with 74 cognitive, physiological and clinical tasks. Universal Brain Model obtains the highest overall score on every device and is in the top-3 on 73 % of task-device pairs. It outperforms highly specialized architectures on competitive tasks such as epileptic seizure detection or image and text decoding. Performance improves regularly with model size and pretraining compute on all five devices, demonstrating the scalability of this approach. We make the training code, the weights of smaller versions of Universal Brain Model and NeuralBench publicly available to accelerate progress in cognitive and clinical neuroscience.
+Tasks: Full-Duplex Spoken Dialogue, Harness Engineering, Speech-to-Speech, Tool Calling
 
-Authors: Hubert Banville, Stéphane d'Ascoli, Simon Dahan, Julien Gadonneix, Bruno Aristimunha, Yohann Benchetrit, Pierre Guetschel, Jérémy Rapin, Marlène Careil, Jarod Lévy, Saarang Panchavati, Antoine Ratouchniak, Linnea Evanson, Mingfang (Lucy) Zhang, Elisa Cascardi, Katelyn Begany, Teon Brooks, Josephine Raugel, Sophia Houhamdi, Corentin Bel, Andrea Santos Revilla, Cédric Rommel, Bhargav Kowshik, Juan Cobos Álvarez, Cuong Trinh Manh, Quoc Duc Nguyen, Julie Bonnaire, Pierre Bourdillon, Christophe Pallier, Thomas Moreau, Arnaud Delorme, Jean-Rémi King
-
-Tasks: Brain-Computer Interface, Healthcare &amp; Medical AI
-
-Code: https://github.com/facebookresearch/universal-brain</description>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Action-Conditioned Video World Model as a Generalist Robotic Data Platform</title>
-      <link>https://arxiv.org/abs/2612.18985</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18985</guid>
-      <description>A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.
-
-Authors: Weiyang Jin, Haoyu Wu, Songchun Zhang, Jun-hao Zhuang, Yaowei Li, Zihan Su, Yuming Li, Haoran Li, Xinyu Lian, Xiaoxiao Ma, Sihan Xu, Shuai Liu, Haoyang Huang, Zeyue Xue, Nan Duan, Xihui Liu
-
-Tasks: Robotics, Video generation, World Models
-
-Code: https://github.com/WayneJin0918/Echo-RoboWorld</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Ideogram 4.6 dev: Open image model at the frontier of precise editing</title>
-      <link>https://github.com/ideogram-oss/ideogram4.6/blob/main/README.md</link>
-      <guid isPermaLink="true">https://github.com/ideogram-oss/ideogram4.6/blob/main/README.md</guid>
-      <description>Ideogram 4.6 dev is an open-weight image editing and generation model from **[Ideogram](https://ideogram.ai)**, built for precise editing. Start with your image and describe one change: recolor an object, swap a material, restyle a product, revise the lettering, or reimagine the whole scene. The model changes what you ask for and keeps the rest, so you can use each result as the source for the next edit and keep refining the same image. It takes **one or more reference images** alongside the prompt, so an edit can also combine a subject, a product, or a style from several images. Without a reference image, the same model generates images from text. The easiest way to try the model is online at **[ideogram.ai](https://ideogram.ai/)**.
-
-Tasks: Image editing, Image generation, Text-to-Image Generation
-
-Code: https://github.com/ideogram-oss/ideogram4.6</description>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>RobotDLSS: Sim-to-Real Rendering from Reference Images</title>
-      <link>https://arxiv.org/abs/2612.14021</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.14021</guid>
-      <description>Simulation is fundamental to scaling robot learning, yet images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics. Existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications. We present RobotDLSS, a one-step diffusion renderer inspired by DLSS for video games. Given simulated images and a few reference real images of target scenes and objects, RobotDLSS synthesizes photorealistic, pixel-aligned video frames grounded in the references. RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. We demonstrate two robotics applications: (i) RobotDLSS generates realistic training data. We train diffusion policy, π_{0.5} and MolmoBot entirely on simulated data. They generalize to real-robot manipulation tasks and improve significantly over ray-tracing with texture-swap augmentation. (ii) RobotDLSS enables accurate evaluation of real robot policies in simulation, outperforming hand-tuned visual matching in SIMPLER. Code and models: https://allenai.github.io/RobotDLSS
-
-Authors: Xinyu Zhang, Tobias Jülg, Naman Shah, Max Argus, Jason Lee, Winson Han, Sumeet Batra, Rohun Tripathi, Jiafei Duan, Dieter Fox
-
-Tasks: Image-to-Image Translation, No-Reference Image Quality Assessment, Robotics, Video generation
-
-Code: https://github.com/allenai/RobotDLSS</description>
+Code: https://github.com/AmphionTeam/AmphionLive</description>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -143,6 +82,80 @@ Code: https://github.com/DAGroup-PKU/PyRUA-Lean</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models</title>
+      <link>https://arxiv.org/abs/2612.18324</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18324</guid>
+      <description>Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in acoustic expressiveness. Transferring specialized TTS capabilities to LALMs is therefore an important direction for improving speech expressiveness. On-policy distillation (OPD) offers a promising approach to this transfer by leveraging teacher feedback on the student's outputs. However, conventional token-level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. We propose WaveRL, a reinforcement learning framework that uses waveforms as a common interface to distill expressive speech generation capabilities from specialized TTS models into LALMs without requiring shared speech vocabularies or explicit token alignment. Specifically, WaveRL decodes student-generated speech into waveforms and encodes them using a frozen TTS teacher. Given the response text and target expressive conditions, the teacher computes the candidate speech's conditional log likelihood as an acoustic reward. We combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student policy. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini show relative improvements of 8.4\% and 9.1\% in VStyle Overall, and 5.6\% and 4.4\% in EchoMind VES, respectively, over their respective base models. VoiceBench results further show that WaveRL largely preserves general speech understanding and interaction capabilities while improving speech expressiveness.
+
+Authors: Tianle Liang, Chong Deng, Yifu Chen, Shengpeng Ji, Yijun Chen, Jingyu Lu, Qian Chen, Xiangang Li, Xiaoda Yang, Changhao Pan, Yangzhuo Li, Fan Zhuo, Zhou Zhao
+
+Tasks: Audio Compression, Audio understanding, Reinforcement Learning, Speech-to-Speech, Text-to-speech
+
+Code: https://github.com/MM-Speech/WaveRL</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views</title>
+      <link>https://arxiv.org/abs/2612.16782</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16782</guid>
+      <description>Reconstructing a complete 3D scene from images requires recovering what is visible and inferring what is not. Feed-forward reconstructors recover visible parts but leave holes, whereas image-to-3D generators can infer missing geometry but mostly target single objects in single images. We bridge the two with Grog3D, which grounds a 3D generator in the points predicted by a feed-forward reconstructor, turning one or more unposed images into a complete, textured scene mesh. We build on voxel-based generation, introducing a point-to-voxel encoder that aggregates fine geometric details from the points in a voxel, at a cost linear in the number of voxels. We correct the generator's object-centric bias through reconstructor-aligned data preparation while training, eliminating the need for inference-time heuristics, and also improving generalizability. Trained only on synthetic data, Grog3D generalizes to real indoor and outdoor captures, achieving the best F1 on SCRREAM, ScanNet++, and Tanks &amp; Temples in sparse multi-view reconstruction. Project page: https://chinmay0301.github.io/grog3d
+
+Authors: Chinmay Talegaonkar, Roman Shapovalov, Andrea Vedaldi, Tom Monnier
+
+Tasks: 3D generation, 3D Reconstruction
+
+Code: https://github.com/facebookresearch/grog3d</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion</title>
+      <link>https://arxiv.org/abs/2612.16349</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16349</guid>
+      <description>Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3times faster than FlashAttention and 1.7times faster end to end. Code is available at https://github.com/JusenD/FrameAttention
+
+Authors: Jusen Du, Yuyang Zhao, Yu Cheng, Song Han, Han Cai
+
+Tasks: Video generation
+
+Code: https://github.com/JusenD/FrameAttention</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Introducing Dexter-1 0.8B</title>
+      <link>https://steelmanlabs.com/blog/dexter-1-08b</link>
+      <guid isPermaLink="true">https://steelmanlabs.com/blog/dexter-1-08b</guid>
+      <description>Frontier language models have gotten better at computer use, especially at choosing the actions required to reach a long-term goal. They work particularly well when moving from one static page to another, operating on a frozen clock and using privileged state such as accessibility trees. Dynamic environments, long-tail scenarios and acting quickly have received much less attention. What if you let frontier models manipulate the screen directly? To explore that question, we created Dexter-1, a generalist vision-language-action model for computer use. Given a simple instruction, it views the screen as video and executes mouse actions.
+
+Tasks: Computer Use Agents
+
+Code: https://github.com/steelman-labs/dexter</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
+      <link>https://arxiv.org/abs/2612.18627</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18627</guid>
+      <description>Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories. Compact open-weight VLMs run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. We study the action-and-feedback layer between a VLM and robot hardware, termed the Agent-Robot Interface (ARI), and uncover a bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both reveals an inverted-U effect of ARIs favoring a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. Guided by these findings, we introduce Lento 1.0, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop SFT on 6.6k trajectories without RL or real-robot data. Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, RUAInfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. Across eight simulation benchmarks spanning four seen and six unseen splits, six general multimodal benchmarks, and three physical robots covering cluttered manipulation, disturbance recovery, and unseen tasks such as Sudoku, Lento outperforms open-weight RUAs and approaches GPT-6 Astra while preserving general knowledge, achieving 0.89s network-excluded real-world end-to-end latency, over 10x faster than GPT-6 Astra.
+
+Authors: Yixian Zhang, Yi Nie, Zuojun Li, Huanming Zhang, Jing Wei, Zhipeng Hu, Wenbo Li, Jiakai Zhou, Ke Cheng, Xu Fu, Zhijun Chen, Chunyang Zhu, Xin Xu, Jiaji Rao, Xi Luo, Lei Ke, Wenhao Tang, Qiuyi Gu, Xu Chen, Rui Ao, Kangyu Li, Minhang Huang, Chao Chen, Yuzhuo Miao, Jialin Zhang, Baodong Wu, Quanlu Zhang, Boxun Li, Wenbo Ding, Yu Wang, Feng Gao, Chao Yu
+
+Tasks: Agents, Reasoning, Reinforcement Learning, Robotics
+
+Code: https://github.com/rlinf/rpent</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Ideogram 4.6 dev: Open image model at the frontier of precise editing</title>
+      <link>https://github.com/ideogram-oss/ideogram4.6/blob/main/README.md</link>
+      <guid isPermaLink="true">https://github.com/ideogram-oss/ideogram4.6/blob/main/README.md</guid>
+      <description>Ideogram 4.6 dev is an open-weight image editing and generation model from **[Ideogram](https://ideogram.ai)**, built for precise editing. Start with your image and describe one change: recolor an object, swap a material, restyle a product, revise the lettering, or reimagine the whole scene. The model changes what you ask for and keeps the rest, so you can use each result as the source for the next edit and keep refining the same image. It takes **one or more reference images** alongside the prompt, so an edit can also combine a subject, a product, or a style from several images. Without a reference image, the same model generates images from text. The easiest way to try the model is online at **[ideogram.ai](https://ideogram.ai/)**.
+
+Tasks: Image editing, Image generation, Text-to-Image Generation
+
+Code: https://github.com/ideogram-oss/ideogram4.6</description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions</title>
       <link>https://arxiv.org/abs/2612.15683</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.15683</guid>
@@ -156,94 +169,81 @@ Code: https://github.com/nvidia-isaac/video_to_data</description>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets</title>
-      <link>https://arxiv.org/abs/2612.14317</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.14317</guid>
-      <description>Speech generators are usually built on representations chosen for how faithfully they reconstruct audio: acoustic codec tokens or semantic speech tokens. We argue for a second criterion: how close a generator trained under a fixed budget gets to the representation's own reconstruction reference, which we call writability. We train the same 350M autoregressive talker, with the same data, architecture, steps and audio exposure, to write ten targets. With reconstruction references within 0.4 CER points, the writability gap on long Chinese and English replies is +0.4-0.8 points for the audio encoder space of a speech LLM (before or after its projector), +1.9 for semantic S3 tokens at a matching frame rate, and +2.9 for codec tokens, across two training seeds. Discreteness accounts for a large part of the codec's gap: regressing the continuous latent of the same codec, rendered by the same decoder, lowers it to +0.9-1.2, though independent recognisers still place it behind the encoder spaces. Continuity is not sufficient either: off-the-shelf Whisper features are as hard as semantic tokens (+2.2), whereas two encoders initialised from the same Whisper model and then trained inside audio LLMs, Qwen2-Audio and Kimi-Audio, are as easy to write as ours (+0.4 and +0.8). Fine-tuning Whisper on in-domain transcription roughly halves its gap whether it is read by its own decoder (+1.0) or by an LLM (+0.7); the difference between readers is within run-to-run variation. On short read sentences only the token targets stay clearly behind, and in a listening test the codec path is rated least natural. We then describe a full-duplex system that speaks in a speech LLM's own audio-input embedding: a 350M talker writes it (2.6% CER), a streaming decoder renders it with a prompted voice, the same frozen LLM reads its own output without re-encoding audio, and first audio arrives in 0.24 s on one H100.
+      <title>Casual Exo2Ego: From Third-Person Recordings to First-Person Videos</title>
+      <link>https://arxiv.org/abs/2612.16424</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16424</guid>
+      <description>Generating a first-person video from a casual third-person recording requires showing the same activity from a very different viewpoint. This task becomes especially challenging when the recording camera moves. To address this challenge, we introduce Casual Exo2Ego, a framework that generates egocentric video from a single monocular exocentric video. Our method combines reconstructed scene geometry, human motion, and camera cues to guide a pretrained video generator. To support diverse activities and camera motion, we train the model on real and synthetic data covering recordings from both static and moving cameras. Quantitative evaluations on Ego-Exo4D and Nymeria show that our method improves visual fidelity and video quality over existing methods. Additionally, qualitative results on DAVIS demonstrate the method's effectiveness on casual, in-the-wild recordings.
 
-Authors: Jie Jin, Ziyin Ma, Min Yin, Jinyu Chen, Haigang Song, Zhaoyi Zhang, Shude Yang, Yu Yao
+Authors: Meng-Li Shih, Yu-Hsuan Yeh, Yu-Lun Liu, Brian Curless
 
-Tasks: Audio understanding, Automatic Speech Recognition, Full-Duplex Spoken Dialogue, Text-to-speech
+Tasks: Cross-view object correspondence, Egocentric Vision, Novel View Synthesis, Video generation
 
-Code: https://github.com/adventists-ai/sophon-realtime</description>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</title>
-      <link>https://arxiv.org/abs/2612.17333</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17333</guid>
-      <description>AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\&amp;D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.
-
-Authors: Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang, Yichuan Wang, Zhifei Li, Andy Su, Dinghuai Zhang, Pengcheng Yin, Yi Zhang, Yining Yang, Chao Zhou, Chen Liang, JX Lin, Joseph E. Gonzalez, Matei Zaharia, Tri Dao, Naila Murray, Luke Zettlemoyer, Tianhe Yu, Zhiqing Sun, Madian Khabsa, Siqi Zuo, Rui Hou
-
-Tasks: Auto-Research, Long-Horizon Agents
-
-Code: https://github.com/facebookresearch/mini-frontier-lab</description>
+Code: https://github.com/ShihMengLi/casual_exo2ego</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>SPECTER3: Embeddings for scientific search and patent retrieval</title>
-      <link>https://allenai.org/papers/specter3</link>
-      <guid isPermaLink="true">https://allenai.org/papers/specter3</guid>
-      <description>Embedding-based retrieval of scientific documents powers literature search, recommendation, and reviewer matching. SPECTER2, released in 2023, is still one of the most popular models for these tasks. Since then, embedding models built on large language models, trained with instructions, and capable of handling longer contexts have moved the field forward. We introduce SPECTER3, a family of embedding models for scientific papers and patents at 270M (small), 0.6B (base/late) and 4B (large) parameters, accompanied by SPECTER-Bench, a collection of 11 training tasks, along with 28 development and 54 test sets. We source the query-candidate pairs from Asta research-assistant usage logs, the Semantic Scholar paper and patent citation graphs as well as public datasets. We supplement the hard negatives mined during construction with BM25 candidates for each query, and further remove likely false negatives using a learned cross-encoder (for training sets) or relabeling with GPT-6.1 (for evaluation sets). A carefully constructed recipe ladder and ablations on the development sets measure what each training decision contributes: hard and in-batch negatives, first stage false negative filtering, distillation with a strong cross encoder teacher, per-task teacher gating, and a second stage teacher-based row selection. On the ranking task, SPECTER3-base gains .065 nDCG@10 over its base model on the trained tasks and .033 on held-out tasks, and is .107 ahead of SPECTER2 overall. In fact, our smaller trained models are on par or better than the larger general embedding baselines, as evident when comparing SPECTER3-base (.828) with Octen-Embedding-4B (.822) and SPECTER3-small (.802) with harrier-0.6B (.792). SPECTER3-large matches its reranker teacher on the trained tasks (.843 vs .839) but lags on held-out tasks (.901 vs .934). In whole-corpus retrieval, SPECTER3-base gets a recall@100 of .824 against .796 for its base model, and SPECTER3-large (.838) leads every embedder. With Matryoshka training and quantization, SPECTER3-base’s 1,024-bit binary codes (128 bytes per paper, recall@100 .802) outperform the float embeddings of the current production model that serves Semantic Scholar’s snippet search API (.774, 4 KB per paper). SPECTER3-late, a multi-vector model trained from pplx-embed-v2-late on the same data and teacher, rises from .772 to .830 nDCG@10 on the 50 test sets it covers, level with SPECTER3-base on the same sets (.833): training on SPECTER-Bench helps a multi-vector model as much as a single-vector one. We present a comprehensive analysis of our data curation and training design and also release the models, the data, and the evaluation code.
+      <title>Object Anchor:Scaling Instance-Centric Generative Video Rendering</title>
+      <link>https://arxiv.org/abs/2612.14777</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.14777</guid>
+      <description>Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos featuring static and dynamic objects, with physically simulated object motion. We verify our design on MiniMax-H3 and Wan2.1-I2V-14B. Object Anchor achieves state-of-the-art object consistency and camera following among open-source models on PROWBench. Project page: https://genuxtech.com/research/object-anchor/
 
-Authors: Amanpreet Singh, Shriya Atmakuri, Dany Haddad, Varsha Kishore, Aryeh Tiktinsky, Doug Downey, Sergey Feldman
+Authors: Liujia Ma, Yiming Hao, Jiewen Xiao, Yuantao Chen, Mutian Xu, Xiaoguang Han
 
-Tasks: Document Retrieval, Embedding models, Retrieval, Text Reranking
+Tasks: Video generation
 
-Code: https://github.com/allenai/specter3</description>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection</title>
-      <link>https://arxiv.org/abs/2612.14489</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.14489</guid>
-      <description>Distillation from large pretrained vision transformers (ViTs) has made compact ViT backbones competitive for real-time object detection. Yet among the real-time DETRs we compare, ViT-based models tend to lag behind their CNN-based counterparts on small objects at comparable overall accuracy. This gap motivates us to rethink the feature hierarchy of compact ViTs, given the importance of multi-scale representations, particularly high-resolution features, for small-object detection. We introduce H2-DETR, a real-time detector built upon a hierarchical hybrid ViT backbone, which learns fine-scale features directly through high-resolution convolutions and uses global self-attention at coarser resolutions to capture context efficiently. To distill this multi-scale backbone from a plain ViT teacher operating on a single spatial grid, we interpolate features from multiple backbone stages to a common spatial resolution and jointly align them with those of the teacher. On VisDrone, where small objects predominate, the small and medium variants improve AP over ECDet by 3.0 and 3.6 points, respectively. H2-DETR establishes a new state of the art in real-time object detection on COCO. With Objects365 pretraining, H2-DETR improves COCO small-object AP (AP_S) over ECDet by 2.1--3.0 points across four model sizes. Notably, H2-DETR-X achieves 61.0 box AP on COCO, surpassing RF-DETR-2X by 0.9 points with only 41% as many parameters and 1.68times faster inference speed. It also achieves 51.1 mask AP on COCO instance segmentation, surpassing all existing real-time methods.Code and pretrained models are available at https://intellindust-ai-lab.github.io/projects/H2-DETR/.
-
-Authors: Longfei Liu, yuting li, Zhe Feng, Ke Ye, Shixiong Kai, Dexiong Chen, Weiran Huang, Xuanlong Yu, Xi Shen
-
-Tasks: Image segmentation, Instance Segmentation, Object Detection, Small Object Detection
-
-Code: https://github.com/Intellindust-AI-Lab/H2-DETR</description>
+Code: https://github.com/GenuX-Tech/ObjectAnchor</description>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On</title>
-      <link>https://arxiv.org/abs/2612.13700</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.13700</guid>
-      <description>Beyond low latency and high-fidelity garment rendering, a streaming virtual try-on framework also requires modeling user-garment interaction (e.g., jacket opening, hood lifting) to better reflect how people try on clothes in practice. In this work, we present WearAct, a streaming, high-quality, and interactive try-on framework. First, we develop an efficient pipeline that constructs training triplets consisting of a source video, a garment image, and a target video with interaction-rich content. Second, we design a multi-task training paradigm that benefits video virtual try-on with other related tasks (image try-on, general video editing, etc.). Third, to optimize interaction responses, we propose event-guided streaming reinforcement learning that explores forked rollouts near interaction events, and calculates rewards not only based on the current chunk but also considers future trajectories. We also introduce WearAct-Bench, a benchmark that measures garment fidelity, long-term consistency, and interaction correctness. Experimental results show that WearAct achieves state-of-the-art performance on both public and our proposed benchmarks. Project Page: https://taobaotmall-algorithmproducts.github.io/wearact/
+      <title>Unlocking Compositional Visual Generation via Reinforcement Learning</title>
+      <link>https://arxiv.org/abs/2612.16496</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16496</guid>
+      <description>We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.
 
-Authors: Mengting Chen, Zuan Gao, Taihang Hu, Yefeng Shen, Xingjian Wang, Zhao Wang, Zhengtao Wu, Hao Yan, Ge Wu, Hao Sun, Tao Liu, Yaqi Cai, Wei Li, Bo Zheng
+Authors: Jialuo Li, Chieh-Yun Chen, Jiannan Huang, Min Shi, Fengzhe Zhou, Humphrey Shi
 
-Tasks: Reinforcement Learning, Video Editing, Virtual Try-On
+Tasks: Image generation, Reinforcement Learning, Text-to-Image Generation
 
-Code: https://github.com/TaobaoTmall-AlgorithmProducts/WearAct</description>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/SHI-Labs/Imago</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</title>
-      <link>https://arxiv.org/abs/2612.12838</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.12838</guid>
-      <description>Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement generalizes. The tasks are contributed by more than 130 domain experts from 50 institutions, and each task passes four stages of review before it is admitted. Scores are reported on a common scale on which the starter scores 0, a measured reference solution scores 60, and a justified ceiling scores 100. Among the 19 model-harness systems that we evaluate, the strongest system, GPT-6.2 Astra with Codex, obtains a mean score of 48.7 out of 100, which leaves substantial room for improvement. Every system scores lower on the hidden inputs than on the visible ones, and the decrease is smallest for the Claude models. Stronger systems still improve many tasks even when starting from the strongest available submission, whereas a weaker system rarely does. Code, public tasks, and the leaderboard are available at https://rsi-exam.ai.
+      <title>Code as Pixels: Language Model Programs for Better Image Diffusion</title>
+      <link>https://arxiv.org/abs/2612.17346</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17346</guid>
+      <description>Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.
 
-Authors: Xinyu Ye, Kaiwen Xiong, Haoqin Tu, Siwei Han, Haonian Ji, Junlin Chen, Meng Chen, Jianwen Chen, Shi Qiu, wenhao zheng, Zhaoyang Wang, Huichi Zhou, Sicong Jiang, Haoting Zhang, Jiaqi Liu, Xingbo Du, Yanqing Liu, Nuo Yi, Peng Xia, Xiaoke Huang, Lei Cai, Fang Wu, Zijun Wang, Juncheng Wu, Siyu Lin, Yixuan Wang, Yiyang Zhou, Brian R. Bartoldson, Mingyu Chen, Sasha Cui, Haoyue Dai, Daize Dong, Jiawen Du, Zhenbang Du, Ansel Kaplan Erol, Shicheng Fan, Yangzhenyu Gao, Yifeng Guan, Qijun Han, Yuwei Han, Jinghai He, Thorben Jansen, Nanshan Jia, Yingxin Jia, yanqiong Jiang, Bhavya Kailkhura, Chenxin Li, Hangqi Li, Jiahan Li, Kaican Li, Shangzhe Li, Yiyao Li, Yuchen Li, Zhi Li, Zhixu Li, Zhongzhi Li, Zongxia Li, Yuanze Lin, Yue Liu, Zhiwei Liu, Mengyao Lu, Yifan Lu, Nanqing Luo, Satya Sai Srinath Namburi GNVV, Junzhi Ning, Peizhi Niu, Mika Okamoto, Shu Pu, Tianhao Qi, Sucheng Ren, Chandan Singh, Haoran Sun, Jiankai Sun, Yehui Tang, BO WANG, Chao Wang, Feng Wang, Jiayu Wang, Kangrui Wang, Tianfu Wang, YuHan Wang, Dongxia Wu, Huaijin Wu, Xiyang Wu, Renqiu Xia, Zhiqiu Xia, Weihang Xiao, Hao Xiong, Xinyu Yang, Yaolong Yu, Long Yuan, Kaide Zeng, Congyu Zhang, Rongzhi Zhang, Tiezheng Zhang, Yuhui Zhang, Zhixian Zhang, Zongzheng Zhang, Bingchen Zhao, Haoyu Zhao, Yusheng Zhao, Jie Zhu, Rojin Ziaei, Meng Fang, Jingshen Wang, Zilong Zheng, Yu An, Hector Liu, Jiawei Zhou, Yuejiang Liu, Weitong Zhang, Xiao Wang, Ying WEI, Yao Lu, Tong Xie, Sheng Wang, Dongruo Zhou, Ningyu Zhang, Jiaheng Zhang, Manling Li, Linjie Li, Zhen-Yu Zhang, Calvin Xiao, Huan-ang Gao, Patrick Diamond, Jianqing Fan, Peter Glynn, Yun Li, Tengyu Ma, Yejin Choi, David Pennock, Jun Wang, Lei Xing, Alan Yuille, James Zou, Chaithanya Bandi, Vincent Sunn Chen, Steven Dillmann, Zhen Dong, Yuyin Zhou, Junchi Yan, Hongyi Wang, Linjun Zhang, Zeyu Zheng, Cihang Xie, Huaxiu Yao
+Authors: Hongyang Du, Yunfei Xie, Cheng Wan, Xiaoyan Cong, Shihang Gui, Shitian Zhao, Vitor Guizilini, Chen Wei, Junjie Ye, Yue Wang
 
-Tasks: Auto-Research
+Tasks: Coding Agents, Image editing, Image generation, Text-to-Image Generation
 
-Code: https://github.com/aiming-lab/rsi-exam</description>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/Hongyang-Du/code_as_pixels</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>MiniMax Code: Harness Engineering for Agent Efficiency</title>
-      <link>https://arxiv.org/abs/2612.13801</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.13801</guid>
-      <description>Agent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency -- accepted work per unit of scarce resource under a non-inferiority quality gate -- across three human-centered layers: Token Efficiency (eliminating quadratic context re-reading), Attention Efficiency (freeing developers from multi-window supervision via asymmetric model coordination), and Leverage Efficiency (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier -- matching Claude Code's frontier quality using 57% fewer tokens (less than half the token cost per task), with no harness scoring higher on fewer tokens -- and is open-sourced under the MIT license.
+      <title>Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</title>
+      <link>https://arxiv.org/abs/2612.18943</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18943</guid>
+      <description>Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.
 
-Authors: MiniMax Code, Bowen Mao, Canyu Cai, Chenhao Zhang, Chunfu Zhou, Dian Li, Dongyang Lian, Fanjing Luo, Guang Zheng, Hanyu Wang, Haotian Long, Hezijian Xiao, Honglin Wang, Hongyan Li, Jiachen Yu, Jiahao Zheng, Jue Dong, Junjie Yan, Kewei Li, Li Xiong, Lirui Wang, Minlong Zhou, Peng Yu, Qihua Han, Qiyue Sun, Shijie Xie, Shuangyuan Wang, Sijie Tong, Tao He, Wenhui Gu, Xiaojie Wu, Xiaoyu Que, Xihao Song, Yan Zhang, Yixuan Diao, Yonghong Duan, Yuan He, Yuan Li, Yuping Guo, Yuting Tao, Zhen Wang, Zhixuan Li, Zijie Han
+Authors: Shengming Yin, Zhening Liu, Ningyuan Tang, Zekai Zhang, Yanran Zhang, Chenyang Zhu, Kun Yan, Xiao Xu, Jiahao Li, Kaiyuan Gao, Yuxiang Chen, Jie Zhang, Xiaoyue Chen, Zikai Zhou, Lihan Jiang, Donghao Zhou, Shuo Cao, Zihao Liu, Binxuan Zhao, Jiahao Wang, Qihang Ai, Rui Song, Yitong Wang, Zhendong Wang, Yan Shu, Zhouyang Li, Niantong Li, Weixu Qiao, Guangzheng Hu, Hu Wei, Yanan Wang, Bing Zhao, Yunfei Mao, Siyu WANG, Hongqing Chen, Chang Si, Zhixiang Ruan, Xing Wang, Langshi Chen, Man Yuan, Deqing Li, Yujia Wu, Keyue Jiang, Xingrui Wang, Kuan Zhou, Yu Wu, Hao Meng, Xiaofei Sun, Na Ni, Zenan Liu, Tingkun Wen, Xiaoxiao Xu, Lin Qu, Dayiheng Liu, An Yang, Fei Zong, Hongzhu Shi, Hai Xu, Wei Wang, Yichang Zhang, Jiamang Wang, Lionel M. Ni, Heung-Yeung Shum, Bo Zheng, Chenfei Wu
 
-Tasks: Coding Agents, Computer Use Agents, Harness Engineering
+Tasks: Image editing, Image generation, Image Matting, No-Reference Image Quality Assessment, Reinforcement Learning, Text-to-Image Generation
 
-Code: https://github.com/minimax-ai/minimax-code</description>
+Code: https://github.com/qwenlm/qwen-image-2.1</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</title>
+      <link>https://arxiv.org/abs/2612.13193</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.13193</guid>
+      <description>Robota-RSI automates recursive self-improvement of robot-use harnesses. Coding agents revise harness instructions and executable tools using execution feedback while model weights remain fixed. Pre-training learns one shared strategy and executable library across source tasks. Consolidation packages tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness. Post-training adapts the strategy of a separate copy to each target task, retaining the inherited skills. On 34 RoboDojo configurations, Robota-Harness raises Opus 5.5 success from 9.1% to 49.4%. On jointly successful layouts, it runs 1.49 times faster and reduces model cost by 45.5% relative to the pretrained harness. The Opus-pretrained and consolidated harnesses transfer unchanged to PEAR and GPT-6.2 Astra. Direct reuse of Robota-Harness yields 24.4% and 65.3% success, respectively. With a platform adapter, the same strategy and tools also transfer to LIBERO-Long, raising Opus 5.5 success from 56% to 80% on unseen initial states. On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task progress of 0.488 versus 0.293 from scratch after 30 updates per task. Post-training in a real-to-sim reconstruction of a dual-arm YAM cell transfers to the real robot for Mahjong Kong and Logo Assembly.
+
+Authors: Yunze Liu, Jing Wang, Jin Cao, Haonan Ge, Wenkun He, Zhuoyang Zhang, Dantong Niu, Yunong Liu, Boyi Li, Zhen Dong, Yuke Zhu, Linxi "Jim" Fan, Song Han, Han Cai
+
+Tasks: Coding Agents, Harness Engineering, Robotics
+
+Code: https://github.com/robota-ai/robota</description>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
