@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Tue, 15 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 18:00:00 GMT</lastBuildDate>
     <item>
       <title>The abc conjecture</title>
       <link>https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf</link>
@@ -17,14 +17,29 @@ Code: https://github.com/openai/math</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Introducing Dexter-1 0.8B</title>
-      <link>https://steelmanlabs.com/blog/dexter-1-08b</link>
-      <guid isPermaLink="true">https://steelmanlabs.com/blog/dexter-1-08b</guid>
-      <description>Frontier language models have gotten better at computer use, especially at choosing the actions required to reach a long-term goal. They work particularly well when moving from one static page to another, operating on a frozen clock and using privileged state such as accessibility trees. Dynamic environments, long-tail scenarios and acting quickly have received much less attention. What if you let frontier models manipulate the screen directly? To explore that question, we created Dexter-1, a generalist vision-language-action model for computer use. Given a simple instruction, it views the screen as video and executes mouse actions.
+      <title>Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</title>
+      <link>https://arxiv.org/abs/2612.12697</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.12697</guid>
+      <description>We present Loxi-Edit, a 1.3B four-step autoregressive diffusion model that replaces a performer in live video with the character in a single reference image while preserving the motion and scene. A key challenge is to faithfully follow the motion of each incoming frame while maintaining consistent character appearance across time, achieving real-time throughput under strict latency constraints. With Dual-Stream Asymmetric Attention, each frame query reads only the time-aligned latent from the driving stream. It also attends to the reference image, the first target frame as an attention sink, and a short window of target frames. The four denoising steps run in two pipeline stages on separate GPUs. With Stage-Local Forcing, both steps of each stage reuse the cleanest target history already in its local cache. The first step thus reads history one denoising step cleaner than its query without an extra forward pass or a cross-GPU cache transfer. Within Stage-Local Forcing, we introduce Cross-Timestep Fine-Tuning to learn this cross-timestep dependency before distillation, by jointly training on two copies of the same target sequence noised at the two timesteps of each stage. We synthesize paired training videos by animating two characters in the same scene using a shared source performance. On four RTX PRO 6000 GPUs, Loxi-Edit sustains 41 FPS at 480 x 832, with a mean steady-state latency of 397 ms per frame on a 24 fps input stream. It achieves the highest MLLM-Scores on the short- and long-video benchmarks: 4.397 and 4.372, respectively. In a blind study on 30 selected clips, its first-choice share among the three streaming methods is 64.4%
 
-Tasks: Computer Use Agents
+Authors: Dingcheng Zhen, Qian Qiao, Bo Hu, TAN YU, Xinsheng Wang
 
-Code: https://github.com/steelman-labs/dexter</description>
+Tasks: Video Editing
+
+Code: https://github.com/Soul-AILab/Loxi-Edit</description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices</title>
+      <link>https://arxiv.org/abs/2612.17232</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17232</guid>
+      <description>A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one of these needs. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work, which a video assistant pays for at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, which raises OVO-Timing F1 by 7.8%. By avoiding redundant work, EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a time to first token of 0.12 s. Code and models will be released. Code: https://github.com/ahmedheakl/EfficientStream
+
+Authors: Ahmed Heakl, Abdelrahman Elsayed, Rana Zayed, Abdelrahman M. Shaker, Fahad Shahbaz Khan, Salman Khan
+
+Tasks: Streaming Video Understanding, Video Understanding
+
+Code: https://github.com/ahmedheakl/EfficientStream</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -41,32 +56,6 @@ Code: https://github.com/fishaudio/fish-realtime</description>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Irodori-TTS v5 Technical Report</title>
-      <link>https://arxiv.org/abs/2612.20156</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.20156</guid>
-      <description>We present Irodori-TTS v5, an open Japanese text-to-speech model. It is a diffusion transformer trained with flow matching that generates the continuous latents of an audio variational autoencoder (VAE). A single model supports zero-shot voice cloning from up to 120 seconds of reference audio, voice design from a free-form description of the speaker, style control from a description of the delivery, local control through tags written inside the text, and continuation of an existing recording. It is trained on about 123,000 hours of speech whose captions and tags were written by a fine-tuned audio language model. On the Joyo Kanji Yomi Benchmark: Parakeet Edition, Irodori-TTS v5 reaches a reading accuracy of 95.1% without reference audio, the highest among the open models we compare with. We also release a MeanFlow-distilled model that generates in four steps without classifier-free guidance and stays close to the 40-step model in reading accuracy and speaker similarity. Code and weights are available at https://github.com/Aratako/Irodori-TTS and https://huggingface.co/Aratako/Irodori-TTS-v5-Small.
-
-Authors: Chihiro Arata
-
-Tasks: Audio understanding, Text-to-speech, Voice cloning
-
-Code: https://github.com/Aratako/Irodori-TTS</description>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</title>
-      <link>https://arxiv.org/abs/2612.12697</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.12697</guid>
-      <description>We present Loxi-Edit, a 1.3B four-step autoregressive diffusion model that replaces a performer in live video with the character in a single reference image while preserving the motion and scene. A key challenge is to faithfully follow the motion of each incoming frame while maintaining consistent character appearance across time, achieving real-time throughput under strict latency constraints. With Dual-Stream Asymmetric Attention, each frame query reads only the time-aligned latent from the driving stream. It also attends to the reference image, the first target frame as an attention sink, and a short window of target frames. The four denoising steps run in two pipeline stages on separate GPUs. With Stage-Local Forcing, both steps of each stage reuse the cleanest target history already in its local cache. The first step thus reads history one denoising step cleaner than its query without an extra forward pass or a cross-GPU cache transfer. Within Stage-Local Forcing, we introduce Cross-Timestep Fine-Tuning to learn this cross-timestep dependency before distillation, by jointly training on two copies of the same target sequence noised at the two timesteps of each stage. We synthesize paired training videos by animating two characters in the same scene using a shared source performance. On four RTX PRO 6000 GPUs, Loxi-Edit sustains 41 FPS at 480 x 832, with a mean steady-state latency of 397 ms per frame on a 24 fps input stream. It achieves the highest MLLM-Scores on the short- and long-video benchmarks: 4.397 and 4.372, respectively. In a blind study on 30 selected clips, its first-choice share among the three streaming methods is 64.4%
-
-Authors: Dingcheng Zhen, Qian Qiao, Bo Hu, TAN YU, Xinsheng Wang
-
-Tasks: Video Editing
-
-Code: https://github.com/Soul-AILab/Loxi-Edit</description>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Ideogram 4.6 dev: Open image model at the frontier of precise editing</title>
       <link>https://github.com/ideogram-oss/ideogram4.6/blob/main/README.md</link>
       <guid isPermaLink="true">https://github.com/ideogram-oss/ideogram4.6/blob/main/README.md</guid>
@@ -78,30 +67,28 @@ Code: https://github.com/ideogram-oss/ideogram4.6</description>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks</title>
-      <link>https://arxiv.org/abs/2612.18192</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18192</guid>
-      <description>To solve long-horizon tasks, agentic approaches often leverage a high-level planner powered by a large pretrained model. The planner decomposes a task into skills and invokes low-level controllers to execute them. These controllers can be specialized deep models, code programs, or tools. However, the planner's skill decomposition may not match the capabilities of its controllers. Coarse skills can be difficult to learn, while overly fine skills increase planning difficulty. To this end, we introduce CoGrow, a self-evolving framework that collaboratively evolves the planner and controller through closed-loop task execution. Specifically, the planner is formulated as an executable harness that uses a large pretrained model to organize skills, while the controller is an action policy that follows skill instructions generated by the planner. CoGrow leverages execution feedback to identify bottleneck stages and improves the controllers through targeted online reinforcement learning. When local learning plateaus and failures persist, the planner's harness is refined, and the affected controllers learn the new skills. This process allows the planner and the controller to adapt to each other and collaboratively evolve. Across long-horizon tasks on a wide spectrum of environments including Minecraft, Craftax, and RoboCasa, CoGrow achieves relative gains of 9.3%, 76.9%, and 21.4%, respectively, against the strongest baselines. We hope that our work can provide a solid step towards agentic solutions where coding agents evolve together with parametric network learning. The project page is available at https://github.com/PKU-VaLuE-Lab/CoGrow
+      <title>Introducing Dexter-1 0.8B</title>
+      <link>https://steelmanlabs.com/blog/dexter-1-08b</link>
+      <guid isPermaLink="true">https://steelmanlabs.com/blog/dexter-1-08b</guid>
+      <description>Frontier language models have gotten better at computer use, especially at choosing the actions required to reach a long-term goal. They work particularly well when moving from one static page to another, operating on a frozen clock and using privileged state such as accessibility trees. Dynamic environments, long-tail scenarios and acting quickly have received much less attention. What if you let frontier models manipulate the screen directly? To explore that question, we created Dexter-1, a generalist vision-language-action model for computer use. Given a simple instruction, it views the screen as video and executes mouse actions.
 
-Authors: Kaichen He, Siyuan Cao, Zihao WANG, Yitao Liang, Zilong Zheng, Yiwu Zhong
+Tasks: Computer Use Agents
 
-Tasks: Coding Agents, Long-Horizon Agents, Reinforcement Learning, Robotics
-
-Code: https://github.com/PKU-VaLuE-Lab/CoGrow</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/steelman-labs/dexter</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views</title>
-      <link>https://arxiv.org/abs/2612.16782</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16782</guid>
-      <description>Reconstructing a complete 3D scene from images requires recovering what is visible and inferring what is not. Feed-forward reconstructors recover visible parts but leave holes, whereas image-to-3D generators can infer missing geometry but mostly target single objects in single images. We bridge the two with Grog3D, which grounds a 3D generator in the points predicted by a feed-forward reconstructor, turning one or more unposed images into a complete, textured scene mesh. We build on voxel-based generation, introducing a point-to-voxel encoder that aggregates fine geometric details from the points in a voxel, at a cost linear in the number of voxels. We correct the generator's object-centric bias through reconstructor-aligned data preparation while training, eliminating the need for inference-time heuristics, and also improving generalizability. Trained only on synthetic data, Grog3D generalizes to real indoor and outdoor captures, achieving the best F1 on SCRREAM, ScanNet++, and Tanks &amp; Temples in sparse multi-view reconstruction. Project page: https://chinmay0301.github.io/grog3d
+      <title>HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds</title>
+      <link>https://arxiv.org/abs/2612.22396</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.22396</guid>
+      <description>Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective. HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text--video--audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards. It supports content-adaptive 5--20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds. A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity. We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes.
 
-Authors: Chinmay Talegaonkar, Roman Shapovalov, Andrea Vedaldi, Tom Monnier
+Authors: Hao Ai, Qi Cai, Jingwen Chen, Yang Chen, Chengmin Gao, Zijian Gong, Dong Li, Yehao Li, Chang Liu, Tao Mei, Yingwei Pan, Yi Peng, Zhaofan Qiu, Zhen Shen, Leilei Shi, Liwu Xu, Jing Wang, Shipeng Wang, Yimeng Wang, Ting Yao, Kai Yu, Yiheng Zhang, Rui Zheng
 
-Tasks: 3D generation, 3D Reconstruction
+Tasks: Audio Generation, Coding Agents, Reinforcement Learning, Video generation, World Models
 
-Code: https://github.com/facebookresearch/grog3d</description>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/HiDream-ai/API-World</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Universal Brain Model: a unified architecture to scale with human brain activity</title>
@@ -117,66 +104,94 @@ Code: https://github.com/facebookresearch/universal-brain</description>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Phonon TTS now speaks 15 languages</title>
-      <link>https://gradium.ai/blog/phonon-15-languages-dec-2026</link>
-      <guid isPermaLink="true">https://gradium.ai/blog/phonon-15-languages-dec-2026</guid>
-      <description>In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device. Since then the Phonon models have passed one million downloads on Hugging Face. The feedback from the community has been really positive, and today we're happy to extend Phonon’s capabilities with ten more languages: Arabic, Dutch, Finnish, Hindi, Italian, Japanese, Korean, Norwegian, Polish and Swedish. Together with English, French, German, Spanish and Portuguese, that makes 15 in total. In blind tests, native listeners preferred Phonon over the open on-device models we compared it with, in every language we could test.
+      <title>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</title>
+      <link>https://arxiv.org/abs/2612.18082</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18082</guid>
+      <description>While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.
 
-Tasks: Text-to-speech
+Authors: CAMEL-AI. org, Guohao Li, Wendong Fan, Ziyi Yang, Aznaur Aliev, Ahmed Awelkair, Canyu Chen, Hongyi Chen, Junting Chen, Linyao Chen, Zikang chen, Ziqi Chen, Lixue Cheng, Zifeng Ding, Yiqun Duan, Peilin Feng, Hejia Geng, Hasan Abed Al Kader Hammoud, Rui Han, Hesam Sheikh Hassani, Yuan He, Bonian Hu, Xianglong Hu, Shengsong Huang, Hani Itani, Xiaotian Jin, Neil Johnson, Shiyang Lai, Wenxuan Li, Yue Li, Yihan Lin, Yuzhe Lin, Lihua Liu, Yuzhen Mao, Rishabh, Jino Rohit, Yachao Shang, Parth Sharma, Qijia Shen, Xiangyu Shi, Yunmeng Shu, Ishneet Sukhvinder Singh, Zhilong Song, Tao Sun, Tanuj Taneja, Maoquan Wang, Yifeng Wang, Keli Wen, Bowei Xia, Chengxing Xie, Yao Xie, Yuqin Xie, Yujie Xiong, Huihui Xu, Tianqi Xu, Anjie Yang, Qianshuo Ye, Ziyu Ye, Lei Zhang, Puzhen Zhang, Qizheng Zhang, Tong Zhang, Wenjun Zhang, Yuwen Ebony Zhang, Zaibin Zhang, Zecheng Zhang, Zeyu Zhang, Yue Zhao, Yunfei Zhao, Waleed Alzarooni, Chios Chen, Liheng Chen, Sixiang Chen, Sizhou Chen, Lawrence Leroy Tze Yao Chieng, Wuzhenhan Dai, Tianyu Fu, Xin Guo, Zhaoyang Han, Jonathan Hedley, Enhao Huang, Siqi Huang, Xingyue Huang, ZHIQI HUANG, Xiangru Jian, Shufan Jiang, Can Jin, Xuanfa Jin, Komal Kumar, Yueming Lai, Yutao Lai, Huatao Li, Hao Liang, Kevin Qinghong Lin, Tengxuan Liu, Zhuohan Long, Samuele Marro, Wei Pang, Kanglu Pei, Siyuan Qian, Rushi Qiang, Sisi Qu, Qiushi Sun, Ziyan Wang, Zhenhao Wong, Minghao Wu, Mingyan Wu, Qingpo Wuwu, Zhiheng Xi, Xiaofei Xie, Guochen Yan, Yingxuan Yang, Yuhang Yao, Rui Ye, Zhenfei Yin, Jialin Yu, Jiongchi Yu, Sukwon Yun, Boer Zhang, Guibin Zhang, Hejia Zhang, Junming Zhang, Kevin Zhang, Liwen Zhang, Xinnan Zhang, Zhiyu Zhao, Dongzhuoran Zhou, Heng Zhou, Yang zhou, Yuqicheng Zhu, Zeyu Zhu, Boualem Benatallah, Abdelhamid Bouchachia, Josep Carmona, Siheng Chen, Tianlong Chen, Hisham Cholakkal, Yali Du, James Evans, Yi R. Fung, Tao Gui, Xi He, Ivan Laptev, Yiming Li, Francesco Pinto, Fabio Pizzati, Chen Qian, Kui Ren, Qibing Ren, Christian Schroeder, Mike Zheng Shou, Dacheng Tao, Athanasios V. Vasilakos, Benyou Wang, Yu Wang, Zhongyu Wei, Mengyue Yang, Zhaohui Yang, Chao Zhang, Shanghang Zhang, Weinan Zhang, Wentao Zhang, Liang Zheng, M. Tamer Özsu, Bernard Ghanem, Philip Torr
 
-Code: https://github.com/gradium-ai/xn-ptts</description>
+Tasks: Coding Agents, Computer Use Agents, Deep Research Agents, Multi-Agent Systems, Web Search Agents
+
+Code: https://github.com/camel-ai/camel</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Irodori-TTS v5 Technical Report</title>
+      <link>https://arxiv.org/abs/2612.20156</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.20156</guid>
+      <description>We present Irodori-TTS v5, an open Japanese text-to-speech model. It is a diffusion transformer trained with flow matching that generates the continuous latents of an audio variational autoencoder (VAE). A single model supports zero-shot voice cloning from up to 120 seconds of reference audio, voice design from a free-form description of the speaker, style control from a description of the delivery, local control through tags written inside the text, and continuation of an existing recording. It is trained on about 123,000 hours of speech whose captions and tags were written by a fine-tuned audio language model. On the Joyo Kanji Yomi Benchmark: Parakeet Edition, Irodori-TTS v5 reaches a reading accuracy of 95.1% without reference audio, the highest among the open models we compare with. We also release a MeanFlow-distilled model that generates in four steps without classifier-free guidance and stays close to the 40-step model in reading accuracy and speaker similarity. Code and weights are available at https://github.com/Aratako/Irodori-TTS and https://huggingface.co/Aratako/Irodori-TTS-v5-Small.
+
+Authors: Chihiro Arata
+
+Tasks: Audio understanding, Text-to-speech, Voice cloning
+
+Code: https://github.com/Aratako/Irodori-TTS</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ArcheOne-3D: Grounding Any 3D Object in the Wild</title>
+      <link>https://arxiv.org/abs/2612.19038</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.19038</guid>
+      <description>Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric. These paradigms are insufficient for spatial intelligence systems that must interact with the physical world, where instructions should relate to objects in 3D. We present ArcheOne-3D, a 3D-native MLLM that extends the MLLM paradigm from 2D image-language understanding to instruction-guided 3D object grounding. Given an image and a natural-language instruction, ArcheOne-3D identifies the objects referred to by the instruction and directly outputs structured 3D bounding boxes. Moreover, it can interpret depth input to further enhance spatial perception. To support this capability, we introduce four natural language instruction-based 3D grounding tasks alongside conventional tasks using labels and 2D prompts, covering semantic reasoning and spatial understanding. We build a large-scale dataset spanning these tasks, containing 858K images and depth maps, 4.69M 3D boxes, and 8.50M instruction-response pairs, with an average of 5.47 boxes per image. Extensive experiments across seven instruction types and four grounding benchmarks show that ArcheOne-3D outperforms specialist monocular 3D grounding models and spatial understanding models, demonstrating strong instruction understanding and spatial localization capabilities. Notably, VLA models built on ArcheOne-3D improve the success rate on RoboTwin2.0 by 4.2%, highlighting its potential for downstream task transformation. The code is available at https://github.com/ArcheOne-AI/ArcheOne-3D.
+
+Authors: Dingkang Liang, Sifan Tu, Yilin Zhao, Luofei Tan, Xin Zhou, Xianjin Wu, Yiran Guan, Xiang Bai
+
+Tasks: 3D object detection, Robotics, Spatial Understanding, Visual Grounding
+
+Code: https://github.com/ArcheOne-AI/ArcheOne-3D</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PhysHow: Grounding Procedural Knowledge into Physical Experience</title>
+      <link>https://arxiv.org/abs/2612.17324</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17324</guid>
+      <description>Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to "rinse the test tube," but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a π_{0.5} policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale.
+
+Authors: Jieneng Chen, Ruihong Shen, Chengxin Qian, Evans Han, Haowen Zhou, Sean Wu, Joshua B. Tenenbaum, Zhanpeng He, James Zou, Jiajun Wu
+
+Tasks: Coding Agents, Robotics
+
+Code: https://github.com/PhysHow/PhysHow</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets</title>
-      <link>https://arxiv.org/abs/2612.14317</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.14317</guid>
-      <description>Speech generators are usually built on representations chosen for how faithfully they reconstruct audio: acoustic codec tokens or semantic speech tokens. We argue for a second criterion: how close a generator trained under a fixed budget gets to the representation's own reconstruction reference, which we call writability. We train the same 350M autoregressive talker, with the same data, architecture, steps and audio exposure, to write ten targets. With reconstruction references within 0.4 CER points, the writability gap on long Chinese and English replies is +0.4-0.8 points for the audio encoder space of a speech LLM (before or after its projector), +1.9 for semantic S3 tokens at a matching frame rate, and +2.9 for codec tokens, across two training seeds. Discreteness accounts for a large part of the codec's gap: regressing the continuous latent of the same codec, rendered by the same decoder, lowers it to +0.9-1.2, though independent recognisers still place it behind the encoder spaces. Continuity is not sufficient either: off-the-shelf Whisper features are as hard as semantic tokens (+2.2), whereas two encoders initialised from the same Whisper model and then trained inside audio LLMs, Qwen2-Audio and Kimi-Audio, are as easy to write as ours (+0.4 and +0.8). Fine-tuning Whisper on in-domain transcription roughly halves its gap whether it is read by its own decoder (+1.0) or by an LLM (+0.7); the difference between readers is within run-to-run variation. On short read sentences only the token targets stay clearly behind, and in a listening test the codec path is rated least natural. We then describe a full-duplex system that speaks in a speech LLM's own audio-input embedding: a 350M talker writes it (2.6% CER), a streaming decoder renders it with a prompted voice, the same frozen LLM reads its own output without re-encoding audio, and first audio arrives in 0.24 s on one H100.
+      <title>Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval</title>
+      <link>https://arxiv.org/abs/2612.17335</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17335</guid>
+      <description>Streaming feed-forward 3D Gaussian Splatting (3DGS) processes a stream of input images, enabling scalable reconstruction of long sequences and scene updates as new observations arrive. However, existing methods predict pixel-aligned Gaussians and therefore generate redundant Gaussians in overlapping regions, which make the representation heavy and expensive, accumulate misalignment across chunks, and interfere with one another, corrupting the renderings of other chunks. In this paper, we present ReMemSplat (Retrieval from Token Memory for Gaussian Splatting), which extends query-based feed-forward 3DGS with two memories from which each chunk retrieves information of previous chunks, by rendering and by token selection. Since reconstructed regions need not be generated again, ReMemSplat retrieves previous Gaussians from a 3D Gaussian spatial memory by rendering them into the current views, and initializes queries only in newly observed or poorly reconstructed regions. To better recover these regions, the decoder retrieves relevant tokens from a token memory retrieval. A streaming token refiner further retrieves the existing tokens affected by the current chunk and refines them with the new ones, preventing each chunk from degrading the renderings of the others. Across five datasets, ReMemSplat outperforms offline and streaming baselines, scales to sequence lengths at which offline methods run out of memory, and supports continual scene updates.
 
-Authors: Jie Jin, Ziyin Ma, Min Yin, Jinyu Chen, Haigang Song, Zhaoyi Zhang, Shude Yang, Yu Yao
+Authors: Honggyu An, Mungyeom Kim, Minkyeong Jeon, Jisang Han, Jaewoo Jung, Sunghwan Hong, Takuya Narihira, Kazumi Fukuda, DongHwan Shin, Yuki Mitsufuji, Seungryong Kim
 
-Tasks: Audio understanding, Automatic Speech Recognition, Full-Duplex Spoken Dialogue, Text-to-speech
+Tasks: 3D Reconstruction, Novel View Synthesis
 
-Code: https://github.com/adventists-ai/sophon-realtime</description>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Live Imitation: Robot Learning in Minutes</title>
-      <link>https://arxiv.org/abs/2612.16126</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16126</guid>
-      <description>Learning a reliable policy for a new manipulation task still takes hours or days of wall-clock time. Prior research has made significant progress optimizing for sample-efficient rather than time-efficient learning, often by collecting offline demonstrations and then using online human interventions and experience to improve the policy with imitation or reinforcement learning (RL). We find that a strikingly simple algorithm, which we call live imitation, can improve both the time and sample efficiency of learning over more complex prior approaches. Its core principle is to update the policy as quickly as possible: performing gradient steps concurrently with intervention collection and deploying the latest weights at every policy query, even mid-episode. We start this process from a randomly initialized policy, bypassing offline demonstration collection and pretraining. When precise human corrections are hard to provide, the data collected during live imitation can also seed residual RL, again without offline data. Across nine real-world bimanual tasks, live imitation, with optional RL, reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour. On three of the four tasks where we compare against prior methods, it reaches high success before they even begin online learning. With the same online learning time, live imitation, with optional RL, outperforms prior human-in-the-loop imitation and RL methods by 12 to 25 percentage points with comparable or fewer online samples, even though these past methods use significant offline data and training.
-
-Authors: Aneesh Muppidi, Lars Ankile, John Hua Yao, Ajay Sridhar, Brian Kim, Chelsea Finn
-
-Tasks: Robotics
-
-Code: https://github.com/aneeshers/live-imitation</description>
+Code: https://github.com/cvlab-kaist/ReMemSplat</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Direct Text-Driven Humanoid Control as Motion Diffusion</title>
-      <link>https://arxiv.org/abs/2612.22772</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.22772</guid>
-      <description>Text-driven humanoid control either pairs a kinematic motion generator with a separate tracking policy or trains a direct action-space policy via teacher imitation. Both paradigms still rely on a separately trained tracker, incurring heavy compute and semantic degradation when plans cannot be tracked, or imitation errors that guarantee neither physical stability nor text alignment. We eliminate the separate tracking policy with DIRECT, training a direct text-driven humanoid controller in motion space as a motion diffusion model. Combining a denoising Transformer, a closed-loop proprioceptive action head, and a SuperMimic-style differentiable world model into one composite denoiser allows closed-loop actions to be learned implicitly without tracking teachers or action demonstrations. Operating in motion space further unlocks training and post-training in a pretrained motion representation space: frozen text-to-motion retrieval (TMR) perceptual and text-alignment supervision accelerates convergence by 3x in motion quality (FID) and over 5x in text alignment, while extending Representation Distribution Matching (RDM) to the motion domain enables teacher-free post-training for direct one-step generation from text. In practice, DIRECT cuts training compute by over 1,000x relative to two-stage pipelines while supporting both fast generation and zero-shot tracking. On BONES-SEED, one-step DIRECT substantially outperforms UniPhys and surpasses KIMODO + SONIC across train-only (156.6 vs. 205.4 FID; 72.7% vs. 58.5% whole-set R@3) and held-out evaluators (92.0% vs. 88.3% full-data and 87.3% vs. 86.2% test-only R@3). DIRECT also deploys zero-shot on a real Unitree G1 and extends to the physics-based SOMA character, while the zero-noise base model achieves 99.3% zero-shot tracking success with lower local pose error than SONIC (21.0 vs. 28.7 mm MPJPE).
+      <title>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</title>
+      <link>https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/</link>
+      <guid isPermaLink="true">https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/</guid>
+      <description>Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually relevant? Should this request go to a larger model or get escalated to a person? Each one is a bounded choice from a short list of options, and they multiply with every step. If a large language model has to reason through and write out every one of those answers, your agent gets slower and more expensive with each decision.
 
-Authors: Zichong Meng, Zeyu Han, Huaizu Jiang
+NVIDIA Nemotron 3.5 Decision —an open, customizable 8B model that’s available today—addresses this problem. The first decision model from NVIDIA makes fast, accurate choices from a set of options you define. It makes routine calls quickly, including security checks before an agent acts, which makes agents more efficient and more secure. Its probabilities let your application hand low-confidence calls to a larger model or a person.
 
-Tasks: Continuous Control, Humanoid Robotics, Motion Generation, World Models
+Tasks: Text classification, Text Reranking
 
-Code: https://github.com/neu-3dvi/DIRECT</description>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/nvidia-nemo/nemotron</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Can Coding Agents Build Search Engines?</title>
-      <link>https://arxiv.org/abs/2612.16984</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16984</guid>
-      <description>Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.
+      <title>Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views</title>
+      <link>https://arxiv.org/abs/2612.16782</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16782</guid>
+      <description>Reconstructing a complete 3D scene from images requires recovering what is visible and inferring what is not. Feed-forward reconstructors recover visible parts but leave holes, whereas image-to-3D generators can infer missing geometry but mostly target single objects in single images. We bridge the two with Grog3D, which grounds a 3D generator in the points predicted by a feed-forward reconstructor, turning one or more unposed images into a complete, textured scene mesh. We build on voxel-based generation, introducing a point-to-voxel encoder that aggregates fine geometric details from the points in a voxel, at a cost linear in the number of voxels. We correct the generator's object-centric bias through reconstructor-aligned data preparation while training, eliminating the need for inference-time heuristics, and also improving generalizability. Trained only on synthetic data, Grog3D generalizes to real indoor and outdoor captures, achieving the best F1 on SCRREAM, ScanNet++, and Tanks &amp; Temples in sparse multi-view reconstruction. Project page: https://chinmay0301.github.io/grog3d
 
-Authors: Jianlyu Chen, Bingyu Yan, Haoran Jin, Niklas Muennighoff, Jianjin Zhang, Nan Wang, Jiahao Wang, Lei Xiong, Siqi Bao, Chaozhuo Li, Qiwei Ye, Defu Lian, Zheng Liu
+Authors: Chinmay Talegaonkar, Roman Shapovalov, Andrea Vedaldi, Tom Monnier
 
-Tasks: Coding Agents, Retrieval, Retrieval-Augmented Generation
+Tasks: 3D generation, 3D Reconstruction
 
-Code: https://github.com/VectorSpaceLab/Search-Engine-Bench</description>
+Code: https://github.com/facebookresearch/grog3d</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -206,56 +221,43 @@ Code: https://github.com/nvidia-isaac/video_to_data</description>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Mosaic4D: Ray-Anchored 4D Mesh Generation</title>
-      <link>https://arxiv.org/abs/2612.18685</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18685</guid>
-      <description>Generating high-quality 4D meshes from video, a key step toward building dynamic virtual worlds, requires a precise correspondence between each frame's image evidence and the generated geometry. Existing 4D generators generate the whole sequence in one canonical box, which costs resolution and quality under large translations and deformations. We introduce Mosaic4D, which generates every frame in its own tight box anchored on the frame's camera rays and solves for the placement of all boxes jointly, so the geometry always projects exactly onto its pixels while the frames exchange information implicitly in latent space. By design, this per-frame conditioning avoids inconsistent feature aggregation, remains valid under deformation, and enables single-image, multi-view and dynamic generation in one unified architecture. We further propose a novel box token from which the model resolves each frame's relative scale, which moves the box along its rays and recovers the object's relative depth; at test time, a ray-anchored box optimization places a tight box around the object. Mosaic4D generates high-quality 4D meshes and sets the state of the art on ActionBench and on our new, more challenging Mosaic4DBench with large deformations. Anchored in the input camera, Mosaic4D also generates 4D scenes by decomposing a single video into its static part and moving objects.
+      <title>OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</title>
+      <link>https://arxiv.org/abs/2612.18501</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18501</guid>
+      <description>Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits. Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization. Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison. Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell.
 
-Authors: Robin Borth, Matthias Nießner
+Authors: Yixiong Chen, Yue Ma, Shujia Liang, Bo Liu, Yichen Feng, Xinyi Bai, Yitong Li, Xinyang Han, Yuetai Li, Cara Li, Yiyou Sun, Sunan Xiang, Weichen Zhang, Zhuofeng Li, Bartłomiej Czech, Xiaoyan Fan, Huanhai Zhou, Uday Singh, Huta Banjade, Somnath Das, Kenneth Shum, Yunlin Peng, Kangkai Liang, Jionghao Wang, Kaouther Tlili, Liangchen Yan, Chenzhuo Xue, Yixian Chen, Hodjat Mariji, Yufeng Wang, Yuan He, Xiao Huang, Ke Lin, Ru Wang, Jinduo Zhang, Morteza Ahmadi, Lakhan Bainsla, Shizai Chu, Sergei Dyda, Paul Escapil-Inchauspé, Chao Han, Kangqiao Liu, Nisha Sheoran, Khuram Walayat, Chongyuan Xu, Saiyang Zhang, Chengqi Zhang, Zehong Zhao, Min Chen, Xiao Cui, Chan Li, Xinge Liu, Zheng Miao, Shang Wang, Fu Xu, Lida Xu, Zhongyi Yang, Allen Zang, Minhan Gao, Fubin Yan, Ruxuan Dong, Jingxu Xie, Liheng Lai, Anthony Qin, Yifan WANG, Ted Rothschild, Anwesha Mishra, Rudra Bharat, Muktahal Birring, Robert S. MacKay, Radha Poovendran, Péter Kránitz, Alan Yuille
 
-Tasks: 3D generation
+Tasks: Agents, Auto-Research
 
-Code: https://github.com/robinborth/Mosaic4D</description>
+Code: https://github.com/OpenRSI-Foundation/openphysics-bench</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices</title>
-      <link>https://arxiv.org/abs/2612.17232</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17232</guid>
-      <description>A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one of these needs. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work, which a video assistant pays for at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, which raises OVO-Timing F1 by 7.8%. By avoiding redundant work, EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a time to first token of 0.12 s. Code and models will be released. Code: https://github.com/ahmedheakl/EfficientStream
+      <title>MobileRUA: An Agent Framework for Household Mobile Manipulation</title>
+      <link>https://arxiv.org/abs/2612.14377</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.14377</guid>
+      <description>Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).
 
-Authors: Ahmed Heakl, Abdelrahman Elsayed, Rana Zayed, Abdelrahman M. Shaker, Fahad Shahbaz Khan, Salman Khan
+Authors: Zetian Song, Yijin Wang, Qize Yu, Yue Chen, Minghua He, Wenxuan Song, Hongming Chen, Yan Qin, Lianrui Fan, Haocheng Tang, Lihui Niu, Shiyu Huang, Haoang Li, Ping Luo, JiaQi Zhang, Siwei Ma, Wen Gao
 
-Tasks: Streaming Video Understanding, Video Understanding
+Tasks: Robotics
 
-Code: https://github.com/ahmedheakl/EfficientStream</description>
+Code: https://github.com/kaname-madoka18/mobilerua</description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents</title>
+      <link>https://arxiv.org/abs/2612.16826</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16826</guid>
+      <description>Benchmarks for tool-using agents should measure task performance, not fact recall, lenient grading, or luck with a working search engine. We introduce EvidenceQuest, a benchmark of 120 Brazilian Portuguese web-agent tasks built around four requirements: capability isolation, evaluation verifiability, grader reliability, and environmental reproducibility. Tasks are woven from chains of evidence in long-lived public sources and filtered with closed-book probes; numeric answers are scored by a typed, deterministic grader without an LLM judge (99.0% agreement with human review on 300 audited answers); and a frozen snapshot serves all tools offline, so runs replay exactly. Across 26 models, scores range from 0% to 99.2%, while thirteen models without tools solve only 2.7% of attempts. Local and live scores correlate at r=0.99, yet live search endpoints can substantially affect performance (degraded in five of ten live runs, costing one model up to 15 points), making live results less reliable and reproducible. Reasoning yields mixed results: in eleven of thirteen model pairs, its larger generation budget degrades accuracy. We release the tasks, harness, snapshot, and all traces for community use and further development.
+
+Authors: Nicholas Kluge Corrêa, Anna Höpfner, Aniket Sen
+
+Tasks: Multi-Hop Question Answering, Tool Calling, Web Search Agents
+
+Code: https://github.com/Polygl0t/EvidenceQuest</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</title>
-      <link>https://arxiv.org/abs/2612.18082</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18082</guid>
-      <description>While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.
-
-Authors: CAMEL-AI. org, Guohao Li, Wendong Fan, Ziyi Yang, Aznaur Aliev, Ahmed Awelkair, Canyu Chen, Hongyi Chen, Junting Chen, Linyao Chen, Zikang chen, Ziqi Chen, Lixue Cheng, Zifeng Ding, Yiqun Duan, Peilin Feng, Hejia Geng, Hasan Abed Al Kader Hammoud, Rui Han, Hesam Sheikh Hassani, Yuan He, Bonian Hu, Xianglong Hu, Shengsong Huang, Hani Itani, Xiaotian Jin, Neil Johnson, Shiyang Lai, Wenxuan Li, Yue Li, Yihan Lin, Yuzhe Lin, Lihua Liu, Yuzhen Mao, Rishabh, Jino Rohit, Yachao Shang, Parth Sharma, Qijia Shen, Xiangyu Shi, Yunmeng Shu, Ishneet Sukhvinder Singh, Zhilong Song, Tao Sun, Tanuj Taneja, Maoquan Wang, Yifeng Wang, Keli Wen, Bowei Xia, Chengxing Xie, Yao Xie, Yuqin Xie, Yujie Xiong, Huihui Xu, Tianqi Xu, Anjie Yang, Qianshuo Ye, Ziyu Ye, Lei Zhang, Puzhen Zhang, Qizheng Zhang, Tong Zhang, Wenjun Zhang, Yuwen Ebony Zhang, Zaibin Zhang, Zecheng Zhang, Zeyu Zhang, Yue Zhao, Yunfei Zhao, Waleed Alzarooni, Chios Chen, Liheng Chen, Sixiang Chen, Sizhou Chen, Lawrence Leroy Tze Yao Chieng, Wuzhenhan Dai, Tianyu Fu, Xin Guo, Zhaoyang Han, Jonathan Hedley, Enhao Huang, Siqi Huang, Xingyue Huang, ZHIQI HUANG, Xiangru Jian, Shufan Jiang, Can Jin, Xuanfa Jin, Komal Kumar, Yueming Lai, Yutao Lai, Huatao Li, Hao Liang, Kevin Qinghong Lin, Tengxuan Liu, Zhuohan Long, Samuele Marro, Wei Pang, Kanglu Pei, Siyuan Qian, Rushi Qiang, Sisi Qu, Qiushi Sun, Ziyan Wang, Zhenhao Wong, Minghao Wu, Mingyan Wu, Qingpo Wuwu, Zhiheng Xi, Xiaofei Xie, Guochen Yan, Yingxuan Yang, Yuhang Yao, Rui Ye, Zhenfei Yin, Jialin Yu, Jiongchi Yu, Sukwon Yun, Boer Zhang, Guibin Zhang, Hejia Zhang, Junming Zhang, Kevin Zhang, Liwen Zhang, Xinnan Zhang, Zhiyu Zhao, Dongzhuoran Zhou, Heng Zhou, Yang zhou, Yuqicheng Zhu, Zeyu Zhu, Boualem Benatallah, Abdelhamid Bouchachia, Josep Carmona, Siheng Chen, Tianlong Chen, Hisham Cholakkal, Yali Du, James Evans, Yi R. Fung, Tao Gui, Xi He, Ivan Laptev, Yiming Li, Francesco Pinto, Fabio Pizzati, Chen Qian, Kui Ren, Qibing Ren, Christian Schroeder, Mike Zheng Shou, Dacheng Tao, Athanasios V. Vasilakos, Benyou Wang, Yu Wang, Zhongyu Wei, Mengyue Yang, Zhaohui Yang, Chao Zhang, Shanghang Zhang, Weinan Zhang, Wentao Zhang, Liang Zheng, M. Tamer Özsu, Bernard Ghanem, Philip Torr
-
-Tasks: Coding Agents, Computer Use Agents, Deep Research Agents, Multi-Agent Systems, Web Search Agents
-
-Code: https://github.com/camel-ai/camel</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ArcheOne-3D: Grounding Any 3D Object in the Wild</title>
-      <link>https://arxiv.org/abs/2612.19038</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.19038</guid>
-      <description>Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric. These paradigms are insufficient for spatial intelligence systems that must interact with the physical world, where instructions should relate to objects in 3D. We present ArcheOne-3D, a 3D-native MLLM that extends the MLLM paradigm from 2D image-language understanding to instruction-guided 3D object grounding. Given an image and a natural-language instruction, ArcheOne-3D identifies the objects referred to by the instruction and directly outputs structured 3D bounding boxes. Moreover, it can interpret depth input to further enhance spatial perception. To support this capability, we introduce four natural language instruction-based 3D grounding tasks alongside conventional tasks using labels and 2D prompts, covering semantic reasoning and spatial understanding. We build a large-scale dataset spanning these tasks, containing 858K images and depth maps, 4.69M 3D boxes, and 8.50M instruction-response pairs, with an average of 5.47 boxes per image. Extensive experiments across seven instruction types and four grounding benchmarks show that ArcheOne-3D outperforms specialist monocular 3D grounding models and spatial understanding models, demonstrating strong instruction understanding and spatial localization capabilities. Notably, VLA models built on ArcheOne-3D improve the success rate on RoboTwin2.0 by 4.2%, highlighting its potential for downstream task transformation. The code is available at https://github.com/ArcheOne-AI/ArcheOne-3D.
-
-Authors: Dingkang Liang, Sifan Tu, Yilin Zhao, Luofei Tan, Xin Zhou, Xianjin Wu, Yiran Guan, Xiang Bai
-
-Tasks: 3D object detection, Robotics, Spatial Understanding, Visual Grounding
-
-Code: https://github.com/ArcheOne-AI/ArcheOne-3D</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
