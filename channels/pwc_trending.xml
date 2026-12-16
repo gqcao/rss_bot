@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Wed, 16 Dec 2026 13:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:00:00 GMT</lastBuildDate>
     <item>
       <title>HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds</title>
       <link>https://arxiv.org/abs/2612.22396</link>
@@ -43,6 +43,19 @@ Code: https://github.com/openai/math</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</title>
+      <link>https://arxiv.org/abs/2612.22951</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.22951</guid>
+      <description>We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.
+
+Authors: Canyu Zhao, Xunzhi Xiang, Zhu Yu, WENBO HU, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, Hua Geng, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen
+
+Tasks: Coding Agents, Streaming Video Understanding, Video generation, World Models
+
+Code: https://github.com/TencentARC/JiT-World</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Introducing Dexter-1 0.8B</title>
       <link>https://steelmanlabs.com/blog/dexter-1-08b</link>
       <guid isPermaLink="true">https://steelmanlabs.com/blog/dexter-1-08b</guid>
@@ -51,32 +64,6 @@ Code: https://github.com/openai/math</description>
 Tasks: Computer Use Agents
 
 Code: https://github.com/steelman-labs/dexter</description>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue</title>
-      <link>https://arxiv.org/abs/2612.11004</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.11004</guid>
-      <description>Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.
-
-Authors: Yijing Chen, Shaojie Zhang, Kaipeng Huang, Wenhui Tan, Ruoceng Zhang, Xin Cheng, Kaisi Guan, Pei Fu, Jian Luan, Ruihua Song
-
-Tasks: Full-Duplex Spoken Dialogue
-
-Code: https://github.com/SeerRay-Lab/AV-DuplexBench</description>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent</title>
-      <link>https://arxiv.org/abs/2612.17172</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17172</guid>
-      <description>Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.
-
-Authors: Ruiyang Si, Guodong Lv, Jiayu Huang, Haoqing Wang, Xiaoyi Zhang, Kewei Zhang, Feixiang Ruan, Yintianrun Zhang, Yufan Deng, Yichen Liu, Xu Huang, Ye Huang, Yihao Zhang, Hao Chen, Shukai Gong, Duomin Wang, Haiwen Feng, Xiuyu Li, Zhen Dong, Daquan Zhou
-
-Tasks: Agents, Reinforcement Learning, Robotics, World Models
-
-Code: https://github.com/DAGroup-PKU/PyRUA-Lean</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -89,49 +76,60 @@ Authors: Thibault Neveu, Andrea Loy, Lucy Paureau, Maëlys Jusseaux, Glenn Avezo
 
 Tasks: 3D generation, Code Generation, Computer-Aided Design
 
-Code: https://github.com/sandflow-ai/comfyui-dust</description>
+Code: https://github.com/sandflow-ai/sand3d</description>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Valen-Decision-1.5 Technical Report</title>
-      <link>https://arxiv.org/abs/2612.19976</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.19976</guid>
-      <description>Valen-Decision-1.5 is an open family of five fast, non-deliberative (System One) multimodal decision models (0.8B--27B). Given text, images, or video, the models return probabilities for predicates, choices, and ordinal scores in one forward pass without decoding text. We adapt the block-bidirectional attention used in Base Labs' Mammoth-1 and Elephant-1 to process multiple questions over a shared state. In the same pass, an anchor-free head uses the visual grid to locate each referent without requiring candidate boxes.
-  Across ten public tracks, mean negative log-likelihood and Brier score fall monotonically with model size. The 27B model leads five 27B-class peers on eight of nine shared tracks, scoring 82.8 on Decision Index Vision and 74.6 on Text. Its mean Brier score is 32--41\% lower across seven tracks.
-  On BANKING77, a fixed validation threshold lets the 4B model route 76.1\% of held-out tickets with 1.85\% error among accepted cases. On 13 images, the 27B model localizes 27 of 30 referents at an intersection-over-union threshold of 0.75, yet assigns high confidence to all three misses. A paired 0.8B ablation also shows that bidirectional attention can hurt accuracy when dozens of questions share one state. We release all five models and JevalKit under Apache~2.0.
+      <title>CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information</title>
+      <link>https://arxiv.org/abs/2612.18226</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18226</guid>
+      <description>World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs. We propose CoWISE, which learns the content and form of world-model predictions from the agent's task outcome. A cold start teaches the world model diverse text and code forms. During joint training, the agent keeps or revises each action based on world-model predictions, so the task outcome selects those that help the agent succeed. Unlike prior joint training, where the world model still reproduces the environment and gains only more training data from the improving agent, CoWISE lets it adapt what it expresses as the agent's abilities change. Since both roles share one backbone, the agent in turn internalizes the world model's abilities: beyond anticipating action outcomes, it also learns to locate important world information in real observations. With only 7B and 9B backbones, CoWISE outperforms all baselines and many frontier API-called models on four benchmarks. Analyses confirm both effects: the agent performs well alone and under noisy observations, and the world model's preferred forms vary across tasks but remain consistent across backbones, showing that task outcome indeed shapes them.
 
-Authors: Valen-Team
+Authors: Qing Zong, Yue Guo, Zecong Tang, Yisen Gao, Jiayu Liu, Yuxuan Liu, Zhanqiu Zhang, Yiwen Guo, Yangqiu Song
 
-Tasks: Decision Making, Visual Grounding
+Tasks: Agents, Multi-Hop Question Answering, World Models
 
-Code: https://github.com/Valen-Team/Valen</description>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</title>
-      <link>https://arxiv.org/abs/2612.18501</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18501</guid>
-      <description>Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits. Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization. Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison. Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell.
-
-Authors: Yixiong Chen, Yue Ma, Shujia Liang, Bo Liu, Yichen Feng, Xinyi Bai, Yitong Li, Xinyang Han, Yuetai Li, Cara Li, Yiyou Sun, Sunan Xiang, Weichen Zhang, Zhuofeng Li, Bartłomiej Czech, Xiaoyan Fan, Huanhai Zhou, Uday Singh, Huta Banjade, Somnath Das, Kenneth Shum, Yunlin Peng, Kangkai Liang, Jionghao Wang, Kaouther Tlili, Liangchen Yan, Chenzhuo Xue, Yixian Chen, Hodjat Mariji, Yufeng Wang, Yuan He, Xiao Huang, Ke Lin, Ru Wang, Jinduo Zhang, Morteza Ahmadi, Lakhan Bainsla, Shizai Chu, Sergei Dyda, Paul Escapil-Inchauspé, Chao Han, Kangqiao Liu, Nisha Sheoran, Khuram Walayat, Chongyuan Xu, Saiyang Zhang, Chengqi Zhang, Zehong Zhao, Min Chen, Xiao Cui, Chan Li, Xinge Liu, Zheng Miao, Shang Wang, Fu Xu, Lida Xu, Zhongyi Yang, Allen Zang, Minhan Gao, Fubin Yan, Ruxuan Dong, Jingxu Xie, Liheng Lai, Anthony Qin, Yifan WANG, Ted Rothschild, Anwesha Mishra, Rudra Bharat, Muktahal Birring, Robert S. MacKay, Radha Poovendran, Péter Kránitz, Alan Yuille
-
-Tasks: Agents, Auto-Research
-
-Code: https://github.com/OpenRSI-Foundation/openphysics-bench</description>
+Code: https://github.com/HKUST-KnowComp/CoWISE</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</title>
-      <link>https://arxiv.org/abs/2612.22951</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.22951</guid>
-      <description>We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.
+      <title>Hojo-TTS-Light V2 Technical Report</title>
+      <link>https://arxiv.org/abs/2612.20795</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.20795</guid>
+      <description>We present Hojo-TTS-Light V2, a lightweight streaming zero-shot text-to-speech (TTS) model based on the autoregressive diffusion model (ARDM) framework. Unlike conventional TTS systems that rely on discrete speech tokens, Hojo-TTS-Light V2 directly employs frame-level continuous VAE features as the modeling units of the autoregressive backbone, avoiding discrete quantization and retaining rich acoustic information for high-fidelity speech generation. To further enhance the reconstruction of fine-grained acoustic details, a diffusion-based generative head models the continuous speech latents conditioned on the autoregressive representations. To improve generation stability in this compact autoregressive architecture, we introduce Stop-Aware Reinforcement Learning (RL) as a post-training strategy following supervised fine-tuning. This further improves synthesis quality and mitigates generation instability, particularly in challenging synthesis scenarios. Extensive evaluations show that Hojo-TTS-Light V2 achieves a new performance level among models of approximately 100M parameters, attaining 1.19% CER on Seed-ZH and 1.85% WER on Seed-EN. It also achieves strong speaker similarity, with performance remaining competitive against substantially larger models without parameter-count constraints. Furthermore, we apply few-step distillation with classifier-free guidance (CFG) to substantially reduce the diffusion sampling cost, enabling synthesis with as few as 1~4 function evaluations while largely preserving intelligibility and speaker similarity. These results highlight the potential of Hojo-TTS-Light V2 for efficient on-device deployment. On an NVIDIA GeForce RTX 4090 GPU, the distilled model achieves a mean first-audio latency of 11.9 ms and a real-time factor (RTF) of 0.032, while on an Intel Xeon CPU, it achieves 105.1 ms mean first-audio latency and an RTF of 0.71.
 
-Authors: Canyu Zhao, Xunzhi Xiang, Zhu Yu, WENBO HU, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, Hua Geng, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen
+Authors: Feipeng Wang, Wanli Sun, Mingjie Jin, Haihai Ren, Guohui Cui, Dan Su
 
-Tasks: Coding Agents, Streaming Video Understanding, Video generation, World Models
+Tasks: Text-to-speech, Voice cloning
 
-Code: https://github.com/TencentARC/JiT-World</description>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/hojoai/hojo-tts-light-v2</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ArcheOne-3D: Grounding Any 3D Object in the Wild</title>
+      <link>https://arxiv.org/abs/2612.19038</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.19038</guid>
+      <description>Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric. These paradigms are insufficient for spatial intelligence systems that must interact with the physical world, where instructions should relate to objects in 3D. We present ArcheOne-3D, a 3D-native MLLM that extends the MLLM paradigm from 2D image-language understanding to instruction-guided 3D object grounding. Given an image and a natural-language instruction, ArcheOne-3D identifies the objects referred to by the instruction and directly outputs structured 3D bounding boxes. Moreover, it can interpret depth input to further enhance spatial perception. To support this capability, we introduce four natural language instruction-based 3D grounding tasks alongside conventional tasks using labels and 2D prompts, covering semantic reasoning and spatial understanding. We build a large-scale dataset spanning these tasks, containing 858K images and depth maps, 4.69M 3D boxes, and 8.50M instruction-response pairs, with an average of 5.47 boxes per image. Extensive experiments across seven instruction types and four grounding benchmarks show that ArcheOne-3D outperforms specialist monocular 3D grounding models and spatial understanding models, demonstrating strong instruction understanding and spatial localization capabilities. Notably, VLA models built on ArcheOne-3D improve the success rate on RoboTwin2.0 by 4.2%, highlighting its potential for downstream task transformation. The code is available at https://github.com/ArcheOne-AI/ArcheOne-3D.
+
+Authors: Dingkang Liang, Sifan Tu, Yilin Zhao, Luofei Tan, Xin Zhou, Xianjin Wu, Yiran Guan, Xiang Bai
+
+Tasks: 3D object detection, Robotics, Spatial Understanding, Visual Grounding
+
+Code: https://github.com/ArcheOne-AI/ArcheOne-3D</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems</title>
+      <link>https://arxiv.org/abs/2612.19433</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.19433</guid>
+      <description>Practical optical character recognition (OCR) should return both the text in an image and its location accurately and efficiently across scenes, documents, and languages. General vision-language models (VLMs) can hallucinate text, struggle with text localization, and are difficult to deploy on edge devices. Dedicated OCR systems such as the first-generation OpenOCR read text more efficiently but remain limited by their model capabilities. General OCR should support multiple recognition paradigms, cover more languages, and maintain high accuracy and fast inference. Achieving these goals requires scalable data construction and efficient task-specific models to advance together. We develop OpenOCRv2, which combines advances in text detection and recognition with a large-scale automated data engine based on heterogeneous model predictions. The data engine aligns the predictions of three heterogeneous annotators at the text-instance level, selects consensus transcriptions while retaining valid text regions, and turns 12M+ diverse images into 60M+ recognition crops and 8M+ detection images. Adding existing open-source data brings the totals to 9M+ detection images and 90M+ recognition crops. OpenOCRv2 pairs a compact 9M-parameter low-rank contour detector with a 37M-parameter autoregressive (AR) recognizer or a 22M-parameter connectionist temporal classification (CTC) recognizer, both based on a strong visual encoder. We compare OpenOCRv2 with eight dedicated OCR systems and seven VLMs on 35 tasks covering end-to-end text spotting, multilingual text reading, short-text and full-page OCR, text grounding, and counting. The AR pipeline ranks among the top three on 29 tasks in the dedicated OCR comparison. With fewer than 50M parameters per pipeline, OpenOCRv2 achieves state-of-the-art general OCR performance while maintaining inference speed comparable to leading systems.
+
+Authors: Xingsong Ye, Yongkun Du, Yuchen Su, Yanglin Huang, Zhixian Li, Cong Xu, Leyu Zhou, Conghan Yue, Zuxuan Wu, Yu-Gang Jiang, Zhineng Chen
+
+Tasks: OCR, Scene Text Detection, Scene Text Recognition, Video classification
+
+Code: https://github.com/YesianRohn/OpenOCRv2</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
@@ -147,19 +145,6 @@ Code: https://github.com/rlinf/rpent</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body</title>
-      <link>https://arxiv.org/abs/2612.24195</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.24195</guid>
-      <description>Whole-body 3D human mesh recovery pipelines such as SAM~3D~Body have set a strong standard for accurate 3D reconstruction from a single image. Their accelerated successors have aimed at speeding up this reconstruction without sacrificing accuracy. However, they remain architecturally bottlenecked: by decoupling body and hand estimation, these methods encode two high-resolution hand crops per person, decode them separately, and then combine their outputs through heuristic functions. This per-person branching limits not only the throughput, but also the scaling to multi-person scenes. We present UniBody, a unified, single-decoder design that discards the separate hand decoder and heuristic fusion, feeding tokens from one body crop and two low-resolution hand crops directly into the body decoder. UniBody is distilled from Fast SAM~3D~Body on unlabeled images and reads around a third of the vision tokens, while outperforming or matching its teacher within a small pre-defined margin on all metrics and benchmarks. We demonstrate that single-decoder unification enables aggressive token reductions: UniBody runs 1.8times faster than Fast SAM~3D~Body for one person and 3.1times for 16 (8.9times and 7.5times faster than SAM~3D~Body). It also needs 2.3times less GPU energy per frame than its teacher for one person and 3.3times for 16, exceeding the corresponding speedups, and it processes four people for about the energy that its teacher spends on one. No baseline we evaluate is both more energy-efficient and more accurate.
-
-Authors: Dara Varam, Taraneh Aminosharieh Najafi, David Atienza
-
-Tasks: 3D Reconstruction, 3D understanding, Human Mesh Recovery
-
-Code: https://github.com/DaraVaram/UniBody</description>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Thanks for Failing: Better Test-Time Search from Wrong Attempts</title>
       <link>https://arxiv.org/abs/2612.21487</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.21487</guid>
@@ -173,45 +158,6 @@ Code: https://github.com/facebookresearch/flex</description>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Irodori-TTS v5 Technical Report</title>
-      <link>https://arxiv.org/abs/2612.20156</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.20156</guid>
-      <description>We present Irodori-TTS v5, an open Japanese text-to-speech model. It is a diffusion transformer trained with flow matching that generates the continuous latents of an audio variational autoencoder (VAE). A single model supports zero-shot voice cloning from up to 120 seconds of reference audio, voice design from a free-form description of the speaker, style control from a description of the delivery, local control through tags written inside the text, and continuation of an existing recording. It is trained on about 123,000 hours of speech whose captions and tags were written by a fine-tuned audio language model. On the Joyo Kanji Yomi Benchmark: Parakeet Edition, Irodori-TTS v5 reaches a reading accuracy of 95.1% without reference audio, the highest among the open models we compare with. We also release a MeanFlow-distilled model that generates in four steps without classifier-free guidance and stays close to the 40-step model in reading accuracy and speaker similarity. Code and weights are available at https://github.com/Aratako/Irodori-TTS and https://huggingface.co/Aratako/Irodori-TTS-v5-Small.
-
-Authors: Chihiro Arata
-
-Tasks: Audio understanding, Text-to-speech, Voice cloning
-
-Code: https://github.com/Aratako/Irodori-TTS</description>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views</title>
-      <link>https://arxiv.org/abs/2612.16782</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16782</guid>
-      <description>Reconstructing a complete 3D scene from images requires recovering what is visible and inferring what is not. Feed-forward reconstructors recover visible parts but leave holes, whereas image-to-3D generators can infer missing geometry but mostly target single objects in single images. We bridge the two with Grog3D, which grounds a 3D generator in the points predicted by a feed-forward reconstructor, turning one or more unposed images into a complete, textured scene mesh. We build on voxel-based generation, introducing a point-to-voxel encoder that aggregates fine geometric details from the points in a voxel, at a cost linear in the number of voxels. We correct the generator's object-centric bias through reconstructor-aligned data preparation while training, eliminating the need for inference-time heuristics, and also improving generalizability. Trained only on synthetic data, Grog3D generalizes to real indoor and outdoor captures, achieving the best F1 on SCRREAM, ScanNet++, and Tanks &amp; Temples in sparse multi-view reconstruction. Project page: https://chinmay0301.github.io/grog3d
-
-Authors: Chinmay Talegaonkar, Roman Shapovalov, Andrea Vedaldi, Tom Monnier
-
-Tasks: 3D generation, 3D Reconstruction
-
-Code: https://github.com/facebookresearch/grog3d</description>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Action-Conditioned Video World Model as a Generalist Robotic Data Platform</title>
-      <link>https://arxiv.org/abs/2612.18985</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18985</guid>
-      <description>A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.
-
-Authors: Weiyang Jin, Haoyu Wu, Songchun Zhang, Jun-hao Zhuang, Yaowei Li, Zihan Su, Yuming Li, Haoran Li, Xinyu Lian, Xiaoxiao Ma, Sihan Xu, Shuai Liu, Haoyang Huang, Zeyue Xue, Nan Duan, Xihui Liu
-
-Tasks: Robotics, Video generation, World Models
-
-Code: https://github.com/WayneJin0918/Echo-RoboWorld</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Phonon just got 5x smaller: three new open-source models</title>
       <link>https://gradium.ai/blog/phonon-gets-smaller-dec-2026</link>
       <guid isPermaLink="true">https://gradium.ai/blog/phonon-gets-smaller-dec-2026</guid>
@@ -221,32 +167,6 @@ Tasks: Text-to-speech
 
 Code: https://github.com/gradium-ai/xn-ptts</description>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</title>
-      <link>https://arxiv.org/abs/2612.18082</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.18082</guid>
-      <description>While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.
-
-Authors: CAMEL-AI. org, Guohao Li, Wendong Fan, Ziyi Yang, Aznaur Aliev, Ahmed Awelkair, Canyu Chen, Hongyi Chen, Junting Chen, Linyao Chen, Zikang chen, Ziqi Chen, Lixue Cheng, Zifeng Ding, Yiqun Duan, Peilin Feng, Hejia Geng, Hasan Abed Al Kader Hammoud, Rui Han, Hesam Sheikh Hassani, Yuan He, Bonian Hu, Xianglong Hu, Shengsong Huang, Hani Itani, Xiaotian Jin, Neil Johnson, Shiyang Lai, Wenxuan Li, Yue Li, Yihan Lin, Yuzhe Lin, Lihua Liu, Yuzhen Mao, Rishabh, Jino Rohit, Yachao Shang, Parth Sharma, Qijia Shen, Xiangyu Shi, Yunmeng Shu, Ishneet Sukhvinder Singh, Zhilong Song, Tao Sun, Tanuj Taneja, Maoquan Wang, Yifeng Wang, Keli Wen, Bowei Xia, Chengxing Xie, Yao Xie, Yuqin Xie, Yujie Xiong, Huihui Xu, Tianqi Xu, Anjie Yang, Qianshuo Ye, Ziyu Ye, Lei Zhang, Puzhen Zhang, Qizheng Zhang, Tong Zhang, Wenjun Zhang, Yuwen Ebony Zhang, Zaibin Zhang, Zecheng Zhang, Zeyu Zhang, Yue Zhao, Yunfei Zhao, Waleed Alzarooni, Chios Chen, Liheng Chen, Sixiang Chen, Sizhou Chen, Lawrence Leroy Tze Yao Chieng, Wuzhenhan Dai, Tianyu Fu, Xin Guo, Zhaoyang Han, Jonathan Hedley, Enhao Huang, Siqi Huang, Xingyue Huang, ZHIQI HUANG, Xiangru Jian, Shufan Jiang, Can Jin, Xuanfa Jin, Komal Kumar, Yueming Lai, Yutao Lai, Huatao Li, Hao Liang, Kevin Qinghong Lin, Tengxuan Liu, Zhuohan Long, Samuele Marro, Wei Pang, Kanglu Pei, Siyuan Qian, Rushi Qiang, Sisi Qu, Qiushi Sun, Ziyan Wang, Zhenhao Wong, Minghao Wu, Mingyan Wu, Qingpo Wuwu, Zhiheng Xi, Xiaofei Xie, Guochen Yan, Yingxuan Yang, Yuhang Yao, Rui Ye, Zhenfei Yin, Jialin Yu, Jiongchi Yu, Sukwon Yun, Boer Zhang, Guibin Zhang, Hejia Zhang, Junming Zhang, Kevin Zhang, Liwen Zhang, Xinnan Zhang, Zhiyu Zhao, Dongzhuoran Zhou, Heng Zhou, Yang zhou, Yuqicheng Zhu, Zeyu Zhu, Boualem Benatallah, Abdelhamid Bouchachia, Josep Carmona, Siheng Chen, Tianlong Chen, Hisham Cholakkal, Yali Du, James Evans, Yi R. Fung, Tao Gui, Xi He, Ivan Laptev, Yiming Li, Francesco Pinto, Fabio Pizzati, Chen Qian, Kui Ren, Qibing Ren, Christian Schroeder, Mike Zheng Shou, Dacheng Tao, Athanasios V. Vasilakos, Benyou Wang, Yu Wang, Zhongyu Wei, Mengyue Yang, Zhaohui Yang, Chao Zhang, Shanghang Zhang, Weinan Zhang, Wentao Zhang, Liang Zheng, M. Tamer Özsu, Bernard Ghanem, Philip Torr
-
-Tasks: Coding Agents, Computer Use Agents, Deep Research Agents, Multi-Agent Systems, Web Search Agents
-
-Code: https://github.com/camel-ai/camel</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Code as Pixels: Language Model Programs for Better Image Diffusion</title>
-      <link>https://arxiv.org/abs/2612.17346</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17346</guid>
-      <description>Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.
-
-Authors: Hongyang Du, Yunfei Xie, Cheng Wan, Xiaoyan Cong, Shihang Gui, Shitian Zhao, Vitor Guizilini, Chen Wei, Junjie Ye, Yue Wang
-
-Tasks: Coding Agents, Image editing, Image generation, Text-to-Image Generation
-
-Code: https://github.com/Hongyang-Du/code_as_pixels</description>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</title>
@@ -259,6 +179,84 @@ NVIDIA Nemotron 3.5 Decision —an open, customizable 8B model that’s availabl
 Tasks: Decision Making, Text classification, Text Reranking
 
 Code: https://github.com/nvidia-nemo/nemotron</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Fish Audio Automatic Turn Detection Technical Report</title>
+      <link>https://arxiv.org/abs/2612.21921</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.21921</guid>
+      <description>Natural spoken interaction with a voice agent requires knowing when to speak, wait, and yield the floor based on semantics, prosody, and conversational context. To enable this, we introduce Fish Audio Automatic Turn Detection (ATD), an open-weight multilingual streaming turn detector built to drop cleanly into modular voice-agent pipelines. Across multiple languages, ATD triggers revocable speculative reply drafting after semantically complete utterances and waits through brief mid-sentence pauses. During assistant playback, it separates backchannels such as "mm-hmm" from true barge-ins while filtering out third-party voices and background sounds. ATD combines a causal audio encoder with a 4B-parameter hybrid language-model backbone. It streams the user's audio in 320 ms chunks alongside a binary assistant-state token, predicting a turn token per chunk in a single forward pass. On one NVIDIA H200, our internal multi-session serving engine reaches 7.5 ms median per-chunk latency for a single session and 53.3 ms 99th-percentile latency across 640 concurrent real-time sessions under sustained load. We release ATD's model weights on Hugging Face (https://huggingface.co/fishaudio/realtime1-mini-atd). Readers can also explore and build voice agents at https://fish.ai.
+
+Authors: Yifan Cheng, Shijia Liao, Jiahua Liu, Qingzheng Wang, Chang Zeng, Haoyang Zhang, Xiangyu Zhang, Xin Chen, Zeyuan Cui, Tianyi Guan, Shidong Li, Tianyu Li, Songting Liu, Gangin Park, Xuehao Yang
+
+Tasks: Full-Duplex Spoken Dialogue
+
+Code: https://github.com/fishaudio/fish-realtime</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation</title>
+      <link>https://arxiv.org/abs/2612.24800</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24800</guid>
+      <description>Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and invite overfitting or rubric gaming. We present  1.0, an open-source framework built on a dual-loop architecture that pairs model optimization with dynamic capability observation. While observation continuously steers training priorities, its evaluation component, Sage Atlas, evolves independently of training feedback to prevent leakage and gaming. Specifically, Sage Atlas shifts evaluation from fixed tests to dynamic item banks, from single benchmarks to capability matrices, and from white-box exposure to black-box isolation, backed by causal consistency checks, fixed anchors, and versioned archival. On the execution side,  turns diagnostics into iterative updates via experiment-tree memory, strict data gates, and cross-round skill distillation. Applied to a 35B-parameter MoE model (3B active), Sage-Evolve-35B-A3B outperforms multi-generation baselines, with gains transferring strongly to public benchmarks---reaching 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench.
+
+Authors: Guangran Cheng, Youqing Fang, Xincong Hu, Lingkai Kong, Xintian Shen, Hanyu Sun, Yanan Sun, Yinhao Tang, Yue Wu, Yicheng Xu, Lin Yang, Zhuo Zhang, Qi Zhang
+
+Tasks: Code Generation, Instruction Following, Long Context
+
+Code: https://github.com/internlm/sage-evolve</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PhysHow: Grounding Procedural Knowledge into Physical Experience</title>
+      <link>https://arxiv.org/abs/2612.17324</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17324</guid>
+      <description>Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to "rinse the test tube," but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a π_{0.5} policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale.
+
+Authors: Jieneng Chen, Ruihong Shen, Chengxin Qian, Evans Han, Haowen Zhou, Sean Wu, Joshua B. Tenenbaum, Zhanpeng He, James Zou, Jiajun Wu
+
+Tasks: Coding Agents, Robotics
+
+Code: https://github.com/PhysHow/PhysHow</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</title>
+      <link>https://arxiv.org/abs/2612.17333</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17333</guid>
+      <description>AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\&amp;D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.
+
+Authors: Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang, Yichuan Wang, Zhifei Li, Andy Su, Dinghuai Zhang, Pengcheng Yin, Yi Zhang, Yining Yang, Chao Zhou, Chen Liang, JX Lin, Joseph E. Gonzalez, Matei Zaharia, Tri Dao, Naila Murray, Luke Zettlemoyer, Tianhe Yu, Zhiqing Sun, Madian Khabsa, Siqi Zuo, Rui Hou
+
+Tasks: Auto-Research, Long-Horizon Agents
+
+Code: https://github.com/facebookresearch/mini-frontier-lab</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>TileStream: A Codec-Guided Omni Model for Offline and Streaming Video Understanding</title>
+      <link>https://arxiv.org/abs/2612.24502</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24502</guid>
+      <description>Offline video understanding and streaming interaction require broad temporal coverage, but dense frame tokenization makes long videos costly to process. Codec-based methods exploit video predictability to reduce tokens, yet patch selection omits spatial regions and motion/residual interfaces introduce dedicated encoders and alignment stages. We present TileStream, a codec-based omni VLM for both offline video QA and streaming audio-visual interaction. TileStream interleaves visual tiles, aligned audio, and text in causal one-second windows, so one model handles offline QA and incremental streaming, and its language model decides when to respond and at what output rate. To keep this video input efficient, its tokenizer uses codec bitcost to set the spatial granularity of RGB observations: predictable neighboring regions are merged into coarse tiles, while regions with higher coding cost retain finer granularity. This preserves full spatial coverage of every sampled frame and reuses the pretrained RGB vision encoder, allowing a single post-training stage on approximately 10.2B tokens to adapt Qwen3.5-9B to both settings. Across six benchmarks, TileStream uses 2.5--3.5 fewer visual tokens than dense input, and for a 256-frame prefix its time to first token falls from 10.50,s to 3.51,s. It achieves 63.08 on OVO-Bench and 57.51 on StreamingBench, outperforming codec-based models by over 9 points and matching its base model on OVO-Bench (+0.46), while improving StreamingBench by 9.28 points and Video-MME-v2 accuracy by 4.28 points.
+
+Authors: Kaichen Zhang, Wei Liu, Wei Huang, Peixian Chen, Weibo Gu, Xing Sun, Xiaojuan Qi
+
+Tasks: Automatic Speech Recognition, Omni models, Streaming Video Understanding, Video Captioning, Video Question Answering, Video Understanding
+
+Code: https://github.com/kcz358/TileStream</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue</title>
+      <link>https://arxiv.org/abs/2612.11004</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.11004</guid>
+      <description>Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.
+
+Authors: Yijing Chen, Shaojie Zhang, Kaipeng Huang, Wenhui Tan, Ruoceng Zhang, Xin Cheng, Kaisi Guan, Pei Fu, Jian Luan, Ruihua Song
+
+Tasks: Full-Duplex Spoken Dialogue
+
+Code: https://github.com/SeerRay-Lab/AV-DuplexBench</description>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
