@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org/</link>
 	<description></description>
-	<lastBuildDate>Wed, 16 Dec 2026 22:24:45 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 17 Dec 2026 16:49:19 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,75 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>Power Restored, Operations Still Down</title>
+		<link>https://cacm.acm.org/blogcacm/power-restored-operations-still-down/</link>
+					<comments>https://cacm.acm.org/blogcacm/power-restored-operations-still-down/#respond</comments>
+		
+		<dc:creator><![CDATA[Mridul Agrawal]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 16:49:18 +0000</pubDate>
+				<category><![CDATA[Architecture and Hardware]]></category>
+		<category><![CDATA[Data and Information]]></category>
+		<category><![CDATA[Systems and Networking]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?p=817057</guid>
+
+					<description><![CDATA[<p>Recovery is finished when the required operation is verified, not when the last green light appears.</p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/power-restored-operations-still-down/">Power Restored, Operations Still Down</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">On a monitoring screen, an airport terminal can look recovered before its passengers experience recovery. Breakers are closed, bus voltages are normal, and equipment alarms have cleared. Yet baggage may still be stationary. In designing electrical systems for critical facilities, I have learned to distinguish between equipment that is available and an operation that can actually resume. Restoring an asset is not necessarily restoring the service that depends on it. Software that treats the two as equivalent can give operators confidence before the evidence exists.</p>
+
+
+
+<p class="wp-block-paragraph">Consider a hypothetical baggage-handling system after a power disturbance. At 10:02, electrical staff verify voltage at the distribution equipment. At 10:05, the conveyor controller responds over the network. A conventional dashboard might now show two green indicators. But a local safety permissive remains unconfirmed, an affected conveyor section has not completed its functional test, and operating personnel have not released the system for service. The power supply has recovered; baggage handling has not. These timestamps are illustrative, not observations from a particular airport, but the distinction they expose matters in many physical environments.</p>
+
+
+
+<p class="wp-block-paragraph">This is not merely an electrical engineering problem. It is a mismatch between how infrastructure is measured and how an organization defines success. Designers see sources, distribution equipment, protective devices, networks, and control interfaces. Operators need services: moving baggage, supporting a medical procedure, or processing passengers. The software connecting those views should preserve the distinction. NIST&#8217;s <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">operational technology guidance</a> emphasizes the reliability, performance, and safety requirements of systems that affect the physical world. My argument is that restoration software should also represent the operational outcome those systems exist to deliver.</p>
+
+
+
+<p class="wp-block-paragraph">I would model recovery in three layers. <em>Asset state</em> answers whether an individual component is energized, reachable, or responsive. <em>Dependency state</em> asks whether the prerequisites for an operation are present and verified: power quality, network communication, a valid controller mode, and applicable safety conditions. <em>Service state</em> asks whether the complete function has passed its prescribed checks and received the required operating authorization. Each result needs a source and a timestamp. A controller heartbeat that was current ten minutes ago should not be treated as fresh evidence of readiness after a disturbance.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img fetchpriority="high" decoding="async" height="353" width="1024" src="https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?w=1024" alt="" class="wp-image-817058" style="aspect-ratio:2.9036144578313254;width:1144px;height:auto" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png 2556w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=300,104 300w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=768,265 768w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=1024,353 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=1536,530 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=2048,707 2048w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=1600,552 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/image_200d1e.png?resize=620,214 620w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Figure 1. Conceptual service-readiness evidence model for a hypothetical baggage-handling system.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Figure 1 presents a conceptual version of this model for baggage handling. Four categories of evidence—power, network, controls, and safety—converge on a separate service-readiness decision. The diagram is intentionally not an airport control architecture or switching procedure; actual prerequisites vary by system and facility. Its value is in the status distinction. When power is verified but the functional test is outstanding, the service should be marked <em>pending verification</em>, not operational simply because the electrical alarms have cleared.</p>
+
+
+
+<p class="wp-block-paragraph">Now imagine that the same information is displayed to a recovery team. Instead of a wall of green and red equipment icons, a service-level view reads: &#8216;Baggage handling: not released. Electrical supply: verified at 10:02. Network: verified at 10:05. Controller mode: awaiting local confirmation. Safety check: pending. Functional test: not complete.&#8217; That view does not replace the engineering procedures; it makes their evidence visible. It also gives software developers a concrete design task: preserve dependencies, attach provenance to each status, and refuse to label a service ready until the defined acceptance conditions are satisfied. NIST&#8217;s <a href="https://csrc.nist.gov/pubs/sp/800/184/final">cybersecurity-event recovery guidance</a> likewise stresses planning, priorities, testing, and the continuity of important mission functions.</p>
+
+
+
+<p class="wp-block-paragraph">The same model improves prioritization. During a disruption, the most visible failure is not always the one preventing the most important service from returning. Restoring the largest electrical load or the greatest number of connected devices may do little for an essential workflow if a single unverified prerequisite still blocks it. A dependency-aware view can identify that bottleneck, show available alternatives, and let responsible personnel set priorities. NIST&#8217;s <a href="https://csrc.nist.gov/pubs/ir/8286/d/upd1/final">business impact analysis guidance</a> explicitly connects mission-essential functions to the assets that enable them. Software can make that relationship operational rather than leaving it buried in separate documents.</p>
+
+
+
+<p class="wp-block-paragraph">I would also draw a hard boundary around automation. Identifying a missing prerequisite is not authority to reset an interlock, issue a switching command, or override a safety procedure. A useful system can recommend the next verification, but it must distinguish the state of its evidence from permission to act. <em>Unknown</em>, <em>degraded</em>, and <em>awaiting authorization</em> are legitimate states. In a critical facility, a visible uncertainty is often more useful than an unjustified &#8216;healthy&#8217; label.</p>
+
+
+
+<p class="wp-block-paragraph">The computing question is therefore larger than &#8216;Which devices came back online?&#8217; It is &#8216;Which essential services have been demonstrated safe and ready for use?&#8217; The <a href="https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final">NIST Cybersecurity Framework 2.0</a> considers critical mission functions when establishing post-incident operations and calls for verifying restored assets, services, and normal operating status. I see an opportunity to turn that principle into a clearer software model: recover the asset, verify its dependencies, and then confirm the service. Whether the setting is an airport, hospital, data center, or industrial plant, recovery should finish when the required operation is verified—not when the last green light appears.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/11/Mridul-Agrawal.103026.BLOG-350.jpg?w=350" alt="Mridul Agrawal" class="wp-image-814972" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/Mridul-Agrawal.103026.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/11/Mridul-Agrawal.103026.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/11/Mridul-Agrawal.103026.BLOG-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em><strong>Mridul Agrawal</strong>, PE, is a Senior Electrical Engineer and Technical Leader at MultiPoint Engineering (MEPCE), specializing in electrical infrastructure for major aviation and healthcare facilities. His work focuses on resilient power systems, operational technology, and the safe recovery of essential services.</em></p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/power-restored-operations-still-down/">Power Restored, Operations Still Down</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/blogcacm/power-restored-operations-still-down/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">817057</post-id>	</item>
+		<item>
 		<title>AI Factories: It’s Time to Rethink the Cloud-HPC Divide</title>
 		<link>https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/</link>
 					<comments>https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/#respond</comments>
@@ -262,7 +331,7 @@
 <p id="p-65">The conservative approach preserves the traditional HPC software stack and exposes it through thin Web portals or lightweight cloud front ends that proxy requests to a batch scheduler. While minimally disruptive, this design leaves core execution semantics unchanged. Users must still reason about queues, static allocations, and low-level configuration details. Such environments remain poorly suited to elastic inference services or agent-based workloads that require rapid scaling and dynamic resource management.</p>
 <p id="p-66">A second strategy deploys two isolated stacks: a cloud-native platform on new hardware for AI workloads, alongside the existing HPC system for traditional simulation and tightly coupled jobs. Although this separation simplifies operations in the short term, it creates hardware and software islands. Accelerators cannot be easily shared across stacks, leading to underutilization during demand imbalances. Operational complexity also increases, as different tools, policies, and expertise are required to manage each environment.</p>
 <p id="p-67">We therefore advocate an <i>integrated dual-stack</i> architecture (see <a class="xref xref-fig" href="#UF1" data-jats-ref-type="fig" data-jats-rid="UF1">figure</a>), in which HPC and cloud environments coexist over a shared pool of compute, storage, and networking resources. In this model, tightly coupled, performance-critical workloads execute primarily through the HPC stack, while elastic and service-oriented workloads are exposed through the cloud stack. Crucially, the two stacks are not isolated: Their schedulers are coordinated so resources can be shared under controlled policies.<img decoding="async" class="graphic" title="Figure. " src="3815123_uf01.svg" alt="" data-image-id="UF1" data-image-type="figure" /></p>
-<figure id="UF1" class="fig" data-jats-position="anchor"><figcaption><figure id="attachment_816794" aria-describedby="caption-attachment-816794" class="wp-caption alignnone"><img fetchpriority="high" decoding="async" class="wp-image-816794 size-large" src="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?w=1024" alt="" width="1024" height="413" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg 2984w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=300,121 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=768,310 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1024,413 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1536,619 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=2048,826 2048w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1600,645 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=620,250 620w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption id="caption-attachment-816794" class="wp-caption-text">Figure.  Integrated dual-stack architecture.</figcaption></figure></figcaption></figure>
+<figure id="UF1" class="fig" data-jats-position="anchor"><figcaption><figure id="attachment_816794" aria-describedby="caption-attachment-816794" class="wp-caption alignnone"><img decoding="async" class="wp-image-816794 size-large" src="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?w=1024" alt="" width="1024" height="413" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg 2984w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=300,121 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=768,310 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1024,413 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1536,619 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=2048,826 2048w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1600,645 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=620,250 620w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption id="caption-attachment-816794" class="wp-caption-text">Figure.  Integrated dual-stack architecture.</figcaption></figure></figcaption></figure>
 <p id="p-69">The core mechanism enabling this model is <i>hybrid scheduling</i>. Rather than merging execution environments into a single system, hybrid scheduling coordinates them through explicit resource exchange policies. When demand spikes occur on the cloud side—for example, due to inference traffic or interactive experimentation—the cloud scheduler can temporarily draw idle nodes from the HPC resource pool. Such idle capacity often arises from queue fragmentation or scheduling granularity. These nodes can be allocated to elastic workloads with preemption or checkpointing policies that preserve higher-priority batch jobs.</p>
 <p id="p-70">Conversely, the HPC scheduler can offload suitable workloads to cloud-managed resources. Short-running jobs, I/O-dominated tasks, parameter sweeps, or lightweight fine-tuning workloads may execute efficiently under cloud orchestration. Steering these jobs away from the main HPC queue reduces contention and improves turnaround time for tightly coupled applications. Importantly, while cloud workloads can often be migrated to dedicated HPC nodes with limited disruption, deeply synchronized HPC jobs are harder to relocate due to strict network and placement constraints. Hybrid policies must therefore account for asymmetry in workload mobility.</p>
 <p id="p-71">From a systems perspective, integration favors coordination rather than unification. Kubernetes increasingly serves as a substrate for elastic, containerized workloads, while HPC workload managers continue to provide strong guarantees for tightly coupled execution. Open source technologies are essential in this space, enabling transparent integration between schedulers, shared resource accounting, and cross-stack placement decisions without locking institutions into proprietary control planes.</p>
@@ -812,7 +881,7 @@
 
 
 
-<figure class="wp-block-image aligncenter size-full"><img decoding="async" width="834" height="696" src="https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg" alt="" class="wp-image-816737" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg 834w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg?resize=300,250 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg?resize=768,641 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg?resize=620,517 620w" sizes="(max-width: 834px) 100vw, 834px" /><figcaption class="wp-element-caption">A BBC Verify journalist recounted verifying a photograph of a protest in India, illustrating how an image can be manipulated even when the event itself is real.</figcaption></figure>
+<figure class="wp-block-image aligncenter size-full"><img loading="lazy" decoding="async" width="834" height="696" src="https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg" alt="" class="wp-image-816737" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg 834w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg?resize=300,250 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg?resize=768,641 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig1.jpg?resize=620,517 620w" sizes="auto, (max-width: 834px) 100vw, 834px" /><figcaption class="wp-element-caption">A BBC Verify journalist recounted verifying a photograph of a protest in India, illustrating how an image can be manipulated even when the event itself is real.</figcaption></figure>
 
 
 
@@ -892,7 +961,7 @@
 
 
 
-<figure class="wp-block-image"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg" alt="Abdullah Hasan Safir" class="wp-image-816718" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg" alt="Abdullah Hasan Safir" class="wp-image-816718" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/12/Abdullah-Hasan-Safir.110926.BLOG-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
 
 
 
@@ -1451,114 +1520,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">816021</post-id>	</item>
-		<item>
-		<title>Algorithms Keep Gig Workers in Motion</title>
-		<link>https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/</link>
-					<comments>https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/#respond</comments>
-		
-		<dc:creator><![CDATA[Samuel Greengard]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 18:52:42 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Data and Information]]></category>
-		<category><![CDATA[Society]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?p=816010</guid>
-
-					<description><![CDATA[<p>Laborers in the gig economy work hard to keep up with evolving guidelines that can restrict their earnings.</p>
-<p>The post <a href="https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/">Algorithms Keep Gig Workers in Motion</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">The battle over workers’ rights is as old as labor itself. Yet as the gig economy accelerates and growing numbers of drivers, warehouse pickers, and content creators depend on an algorithm to drive their livelihood, they increasingly are looking for hacks and cheat sheets to level the playing field.</p>
-
-
-
-<p class="wp-block-paragraph">Contract laborers are building informal knowledge networks to decode black-box systems. At places like Reddit, Discord, Facebook, and in WhatsApp groups, they are swapping tips about which offers pay best, how to grab a break without being penalized, and how to keep their numbers up. They’re also turning to apps like <a href="https://gridwise.io/">Gridwise</a> and <a href="https://www.ubercheats.info/">UberCheats</a> to log miles and dollars en route to checking the company’s math.</p>
-
-
-
-<p class="wp-block-paragraph">“These platforms govern their income, which governs their lives,” said Sarah Florini, program director and associate professor of film and media studies at Arizona State University. Even a small trick can salvage a driver’s dinner rush or help a picker meet quota, and a well-timed post can amplify a creator’s views. Whether those workarounds add up to anything larger is less clear.</p>
-
-
-
-<p class="wp-block-paragraph">The open question, said EunJeong Cheon, assistant professor in the School of Information Studies at Syracuse University, is whether the know-how that workers trade online remains “a set of individual survival tactics,” or becomes “a foundation for workers to have a real say in how these systems are designed and governed.”</p>
-
-
-
-<h3 class="wp-block-heading">A Question of Balance</h3>
-
-
-
-<p class="wp-block-paragraph">Workers have always found ways to push back against employers—from grumbling and petitions to slowdowns and outright strikes. What has changed in the app economy is that they now face a vague adversary: an algorithm. It sets pay, assigns tasks, and metes out penalties—typically with no human in the loop.</p>
-
-
-
-<p class="wp-block-paragraph">Gig workers and warehouse pickers must constantly guess what the rules are—and how they shape pay. In the case of drivers, if they turn down too many “undesirable” rides or choose only certain types of trips, the algorithm may penalize them. “There is information asymmetry built into platform work,” said Lindy Hernandez, a Ph.D. student at Penn State University who studied how gig drivers manage their work. “They don’t fully know what’s going on.”</p>
-
-
-
-<p class="wp-block-paragraph">Consider: when researchers examined Uber drivers in Colorado, they found that reality and perceptions were far apart. Drivers guessed that the company took a 55% cut but believed that 21.1% would be fair. Yet pay records showed the actual <a href="https://dl.acm.org/doi/10.1145/3769680">average rate was 33%</a>—far less than what they feared. “This gap demonstrates that drivers had no transparency into how these pay systems worked,” said Dana Calacci, assistant professor in the College of Information Sciences and Technology at Penn State University.</p>
-
-
-
-<h3 class="wp-block-heading">Moving Targets</h3>
-
-
-
-<p class="wp-block-paragraph">Even when workers figure out parts of the system, much remains hidden. Cheon, who <a href="https://dl.acm.org/doi/10.1145/3757409">studied workers</a> in Amazon fulfillment centers, found that while individuals there generally have a “solid sense” of what the system measures, “what they lack is the full picture of how those numbers are judged and used.”</p>
-
-
-
-<p class="wp-block-paragraph">They also remain at the mercy of the algorithm. “Often the algorithm changes quite quickly, so as soon as the workers figure out how it works, they have to adapt again,” Florini said. The stakes can be high. For instance, when YouTube abruptly changed how it shared ad revenue in 2017, some creators lost <a href="https://bit.ly/4A0EEXx">upwards of 90% of their income</a> overnight, she noted. In many cases, these individuals found themselves scrambling to make ends meet.</p>
-
-
-
-<p class="wp-block-paragraph">Platforms also actively steer behavior. A <em>New York Times</em> <a href="https://nyti.ms/4zlMKu4">investigation</a> found that Uber used techniques drawn from video games and behavioral science to keep drivers on the road longer. Platforms “gamify it to try and get you to work a little bit longer,” Florini said. Creators, meanwhile, are pushed to post on a schedule the platform sets but never discloses. If they fall short, their posts may fall into the void. “The platform manipulates them,” she said.</p>
-
-
-
-<p class="wp-block-paragraph">Workers also must cope with flaws and errors, Cheon said. In warehouse settings, “Nearly every worker described malfunctions, such as being suddenly logged out of a scanner, or conveyor breakdowns that hurt their rates through no fault of their own. When that happens, it’s the worker who has to explain the discrepancy to a manager,” she said.</p>
-
-
-
-<p class="wp-block-paragraph">Frequently, workers simply absorb the costs of systems that favor the platform provider. “As more decisions about work are automated, I worry that workers will be expected to do even more to compensate for systems they have little power to change,” said Xinning Gui, assistant professor in the College of Information Sciences and Technology at Penn State University.</p>
-
-
-
-<h3 class="wp-block-heading">Power in Numbers</h3>
-
-
-
-<p class="wp-block-paragraph">As workers look to gain an advantage, subreddits, Discord channels, and Facebook groups become places to exchange both data analysis and folklore. Workers on every type of platform pore over data to see what tickles the algorithm: time of day, lighting, a trending topic. When something suddenly seems off, they check in with one another to find out whether the platform has changed something or if the algorithm has gone astray, Florini said.</p>
-
-
-
-<p class="wp-block-paragraph">Over time, these hunches—and ensuing exchanges between workers—can grow into definable strategies. Workers often hunt for gaps in how a system measures them, hoping to buy a few seconds of rest. But the tricks that make the job more bearable also make them faster, Cheon said. The catch: once workers meet or exceed their targets, employers can move the goalposts, so a hack meant to ease the pressure ends up adding to it.</p>
-
-
-
-<p class="wp-block-paragraph">Other tactics focus on pay. For example, one Amazon Flex driver found that the pay on delivery shifts, which Amazon calls “blocks,” didn’t reliably predict how far a route would go. So, the driver adopted a $75 minimum to cover the risk of being sent far away. In some cases, “a strategy that appears to work doesn’t necessarily confirm the explanation behind it,” Gui said.</p>
-
-
-
-<p class="wp-block-paragraph">Pooled data can also give workers leverage. For example, in Colorado, a drivers’ union tapped into data that Calacci’s team crowdsourced to help pass one of the first <a href="https://leg.colorado.gov/bills/sb24-075">rideshare transparency laws</a> in the U.S. In Seattle, <a href="https://www.driversunionwa.org/deactivation">Drivers Union</a>, a Teamsters affiliate, uses individual and pooled data to challenge deactivations and check whether rideshare platforms are abiding by local rules and laws. And in New York City, a settlement <a href="https://on.nyc.gov/4ikJGqJ">between the city and DoorDash</a> allows workers to share pay data so the city can enforce minimum-pay standards. The crowdsourced monitoring system is being developed by Calacci’s group, the <a href="https://wao.cs.princeton.edu/">Workers’ Algorithm Observatory</a>.</p>
-
-
-
-<p class="wp-block-paragraph">The changes in New York didn’t happen by accident. Investigators found that DoorDash had excluded certain trips and on-call times from its pay calculations, a practice completely hidden from workers. The company, which described the errors as “unintentional,” agreed to fork over $131.5 million in back pay and penalties.</p>
-
-
-
-<p class="wp-block-paragraph">In the end, perhaps only one thing is clear: while gig workers and content creators frequently feel that the algorithm has the advantage, most aren’t about to give up. “People underestimate how savvy these workers are, and how much energy they put into understanding these platforms,” Florini said. “They are constantly trying to figure out new ways to penetrate the opacity.”</p>
-
-
-
-<p class="wp-block-paragraph"><em><strong>Samuel Greengard </strong>is an author and journalist based in West Linn, OR, USA.</em></p>
-<p>The post <a href="https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/">Algorithms Keep Gig Workers in Motion</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">816010</post-id>	</item>
 	</channel>
 </rss>
