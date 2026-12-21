@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Mon, 21 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 02:00:00 GMT</lastBuildDate>
     <item>
       <title>Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models</title>
       <link>https://research.meta.ai/blog/muse-glimmer-1-5</link>
@@ -17,77 +17,16 @@ Code: https://github.com/meta-models/muse-inference</description>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>AuraWorld: An Agent Harness for Self-Evolving Code to World</title>
-      <link>https://arxiv.org/abs/2612.26709</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.26709</guid>
-      <description>In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.
+      <title>PMM: Physicalizing the Motion Manifold through Supervised Tracking</title>
+      <link>https://arxiv.org/abs/2612.26671</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26671</guid>
+      <description>Kinematic motion generators learn the motion manifold of captured data, yet their residual errors surface as motion that no body could perform. Physics-based tracking executes generated motion on a simulated body, but its policy is trained on captured motion or on the output of a fixed generator, so the body's response never reaches the generator that caused it. We present PMM, the first framework that trains a kinematic generator together with its tracking policy and returns this response to the generator as a first-order gradient, thereby physicalizing the motion manifold. A tracking policy trained through a learned dynamics model of the body forms a differentiable physical decoder, and a round trip through it draws the generator toward the physical motion manifold, the motions that the body performs nearly unchanged, while the generator's own objective holds it to the data. In the same loop, the policy practices on a generator that learns with it, so training advances both networks at once. We characterize the optimum of the generator's objective for a given decoder as a proximal map toward the physical motion manifold and verify this characterization on a body whose executable set is known. Drawn by the round trip, the purely kinematic generator needs less residual force than when trained on data alone, and executed by its co-trained tracker it falls an order of magnitude less often than generate-then-track on flat ground and less often on every set of rough-terrain maps. The same loop scales to four generators on different bodies, and the trained networks form a fully neural character that runs in real time. The video, code, checkpoints, and demo are available at https://physicalizing.github.io/.
 
-Authors: Yaqi Zhao, Zeyue Tian, Lin Wang, Mingzhe Zheng, Mengtian Li, Weijia Chen, Ziyu Wan, Qifeng Chen, Hongyu Liu
+Authors: Mingyi Shi, Taku Komura
 
-Tasks: Coding Agents, Harness Engineering, Video generation, World Models
+Tasks: Motion Generation
 
-Code: https://github.com/NoizAI/AuraWorld</description>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>INTELLECT-4</title>
-      <link>https://www.primeintellect.ai/blog/intellect-4</link>
-      <guid isPermaLink="true">https://www.primeintellect.ai/blog/intellect-4</guid>
-      <description>How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and Prime Agent. We train INTELLECT-4 in Prime Agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside Prime Agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.
-
-Tasks: Agents, Coding Agents, Long-Horizon Agents, Reinforcement Learning
-
-Code: https://github.com/PrimeIntellect-ai/prime-rl</description>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</title>
-      <link>https://arxiv.org/abs/2612.29160</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.29160</guid>
-      <description>Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.
-
-Authors: Zhixuan Liu, Ziyue Xu, Yixing Zhang, Zhuoyu Wu, Yufan Deng, Ruiyang Si, Kewei Zhang, Zhen Dong, Yuqi Su, Daquan Zhou
-
-Tasks: Agents, Tool Calling, Web Search Agents
-
-Code: https://github.com/dagroup-pku/espa</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>JevAgent: Bringing Decision Models into Agent Systems</title>
-      <link>https://arxiv.org/abs/2612.26255</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.26255</guid>
-      <description>Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and the latency of sequential token generation restricts their applicability to tasks that demand rapid responses. To investigate whether agents can respond quickly while performing long-horizon tasks effectively, we propose JevAgent, which for the first time introduces Jev to select the next action in an interactive environment through a single forward pass, emulating System 1 decision-making. We first build Jev by replacing the vocabulary prediction head of a pretrained Vision-Language Model with a linear decision head. Then the Jev model is fine-tuned on general vision-language understanding tasks to develop preliminary decision-making capabilities, and further trained on single step decisions from expert trajectories to adapt interactive tasks. Finally, reinforcement learning is applied using task-level rewards to improve long-horizon sequential action selection, with importance sampling over decision steps to reduce the computational cost of policy updates. Extensive experiments show that JevAgent ranks first in four of the six BALROG games, and also outperforms leading mobile GUI agents in step accuracy on AndroidControl and task success rate on AndroidWorld. These results highlight the potential of Jev-based agent systems for interactive tasks.
-
-Authors: Tao Zhang, Ziqi Zhang, Zongyang Ma, Kang Rong, Yuxin Yang, Nian Liu, Bing Li, Chunfeng Yuan, Dongnuan Cai, Yifan Sun, Fengyun Rao, Jing Lyu, Weiming Hu
-
-Tasks: Agents, Computer Use Agents, Decision Making, Long-Horizon Agents, Reasoning, Reinforcement Learning
-
-Code: https://github.com/taoszhang/JevAgent</description>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Hydra: Scaling Multi-Agent Reinforcement Learning for Research</title>
-      <link>https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf</link>
-      <guid isPermaLink="true">https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf</guid>
-      <description>Open-ended research is the next frontier for reasoning agents. On the live web, agents must navigate ambiguity, weigh conflicting evidence, and deeply investigate under tight cost and latency constraints. This paper introduces Hydra, a scalable asynchronous multi-agent reinforcement learning (RL) system for research. Teams of agents run web searches and parse pages in a code-execution sandbox and coordinate through direct peer messaging. Starting from a 321B-parameter GLM-5.3-Flash base model, Hydra is trained on a web curriculum of open-ended tasks verified directly against retrieved web sources, with large-scale asynchronous RL. Hydra substantially advances the quality–cost Pareto frontier across research benchmarks, including WANDR, DSQA-300, and BrowseComp-300. Independent evaluation from Vals AI also shows generalization to research tasks in unseen domains such as finance and law, with Hydra reaching the Pareto frontier on Legal Research Bench v2, ranking first among open-weight models. Scaling RL for research additionally reveals key insights that standard text-reasoning recipes miss: (i) a trained low-effort model can outperform the untrained base model at max effort; (ii) a joint latency and tool cost penalty reduces multi-agent runtime and leads to emergent organizational behavior as RL training scales; (iii) pricing web tools and model tokens on one scale while filtering tied rollout groups keeps deep research from being cut short by cost penalties; and (iv) at larger total token budgets, one policy trained across reasoning efforts outperforms a separate policy for each effort.
-
-Tasks: Deep Research Agents, Multi-Agent Reinforcement Learning, Reinforcement Learning
-
-Code: https://github.com/perplexityai/hydra</description>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence</title>
-      <link>https://arxiv.org/abs/2612.26966</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.26966</guid>
-      <description>Releasing Agensh 1.5, our latest scalable, self-organized multi-agent harness. Our most exciting finding is that Agensh 1.5 pushes forward the cost-performance Pareto frontier at scale. This adds another perspective to the finding in Agensh 1.0: the number of agents is a new dimension of test-time scaling.
-
-Authors: Ting Song, Zhihao Zhan, Li Dong, Shundi Wu, Maoquan Wang, Hanze Dong, Xinxing Xu, Shaohan Huang, Rao Fu, Shengyu Fu, Yan Xia, Furu Wei
-
-Tasks: Coding Agents, Harness Engineering, Long-Horizon Agents, Multi-Agent Systems
-
-Code: https://github.com/microsoft/agensh</description>
+Code: https://github.com/physicalizing/PMM</description>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -117,6 +56,30 @@ Code: https://github.com/facebookresearch/DeFormer</description>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>AuraWorld: An Agent Harness for Self-Evolving Code to World</title>
+      <link>https://arxiv.org/abs/2612.26709</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26709</guid>
+      <description>In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.
+
+Authors: Yaqi Zhao, Zeyue Tian, Lin Wang, Mingzhe Zheng, Mengtian Li, Weijia Chen, Ziyu Wan, Qifeng Chen, Hongyu Liu
+
+Tasks: Coding Agents, Harness Engineering, Video generation, World Models
+
+Code: https://github.com/NoizAI/AuraWorld</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>INTELLECT-4</title>
+      <link>https://www.primeintellect.ai/blog/intellect-4</link>
+      <guid isPermaLink="true">https://www.primeintellect.ai/blog/intellect-4</guid>
+      <description>How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and Prime Agent. We train INTELLECT-4 in Prime Agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside Prime Agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.
+
+Tasks: Agents, Coding Agents, Long-Horizon Agents, Reinforcement Learning
+
+Code: https://github.com/PrimeIntellect-ai/prime-agent</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything</title>
       <link>https://arxiv.org/abs/2612.24780</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.24780</guid>
@@ -128,6 +91,121 @@ Tasks: Image-to-Image Translation, Image Understanding, Inverse Rendering, Reinf
 
 Code: https://github.com/baidu/Unlimited-SVG</description>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PEAR-Go: Learning to Use Robots Efficiently</title>
+      <link>https://arxiv.org/abs/2612.29072</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.29072</guid>
+      <description>Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.
+
+Authors: Zigeng Chen, Zhenxiong Tan, Ruonan Yu, Xinchao Wang
+
+Tasks: Agents, Reasoning, Reinforcement Learning, Robotics
+
+Code: https://github.com/czg1225/PEAR-Go</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</title>
+      <link>https://arxiv.org/abs/2612.27404</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.27404</guid>
+      <description>Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. We develop an adaptive human partner that integrates a vision-language model (VLM) with a custom-built state engine to facilitate dynamic collaboration. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, as well as vision-language-action (VLA) models, show that, on average, human-robot teams perform worse than humans working alone in both simulation and the real world. These robot failures do not arise from a single capability bottleneck but rather from the compounding effects of imprecise manipulation, insufficient planning, and high inference latency, which collectively obstruct shared workspaces and require human recovery. Our metrics capture episode completion, team efficiency, human burden, human delayed time, robot contribution, and robot response, providing a comprehensive assessment of collaborative performance.
+
+Authors: Jin Hyeon Kim, Seonghu Jeon, Hyunkoo Lee, Tongmin Kim, Junsu Kim, Minseo Kim, Jiwon Kang, Junhyeok Choi, Suhwan Choi, JaeYoon Jung, Woojin Cheong, Jaeeun Lee, Kyochul Jang, Jisang Han, Hyeongmin Lee, Yuke Zhu, Danfei Xu, Jiajun Wu, Marc Pollefeys, Sunghwan Hong, Youngjae Yu, Seungryong Kim, Yunsung Lee
+
+Tasks: Robotics
+
+Code: https://github.com/worv-ai/COOK-E</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Magnitude-preserving Discriminators Enable Efficient GANs</title>
+      <link>https://arxiv.org/abs/2612.25388</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25388</guid>
+      <description>GANs are appealing because they generate sharp images with a single forward execution. Recent works have stabilized GAN training, but FID may still plateau on diverse datasets like ImageNet-256 even as training remains stable. We identify severe growth of discriminator activation magnitudes as a hidden pathology accompanying this plateau. Our analysis shows that adversarial training permits the discriminator to increase empirical real-fake separation by amplifying already-discriminative responses, without necessarily improving the underlying representation. Motivated by this observation, we redesign R3GAN's network components to preserve activation magnitudes statistically. Across a roadmap of configurations, we perform diagnostic ablations showing that the gains depend primarily on the discriminator redesign. We train all generators and discriminators from scratch, without pretrained discriminator features. The resulting R3GAN2 models reach FIDs of 2.12 with 17M parameters, 1.60 with 61M, and 1.52 with 131M on class-conditional ImageNet-256. At 1 NFE, this is substantially more efficient than competing diffusion and autoregressive methods, and than prior GAN baselines too (e.g., 10x fewer parameters than StyleGAN-XL for similar FID). We also train directly in pixel space, achieving FIDs of 1.65 on CIFAR-10 and 2.19 on FFHQ 256x256, where our generator achieves comparable FID to StyleGAN-XL with fewer than half as many parameters. In sum, identifying and removing this discriminator magnitude pathology yields a new SOTA in FID/parameter efficiency for GANs. Code: https://github.com/brownvc/R3GAN2
+
+Authors: Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+
+Tasks: Image Classification, Image generation
+
+Code: https://github.com/brownvc/R3GAN2</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</title>
+      <link>https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/</link>
+      <guid isPermaLink="true">https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/</guid>
+      <description>Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually relevant? Should this request go to a larger model or get escalated to a person? Each one is a bounded choice from a short list of options, and they multiply with every step. If a large language model has to reason through and write out every one of those answers, your agent gets slower and more expensive with each decision.
+
+NVIDIA Nemotron 3.5 Decision —an open, customizable 8B model that’s available today—addresses this problem. The first decision model from NVIDIA makes fast, accurate choices from a set of options you define. It makes routine calls quickly, including security checks before an agent acts, which makes agents more efficient and more secure. Its probabilities let your application hand low-confidence calls to a larger model or a person.
+
+Tasks: Agents, Decision Making, Text classification, Text Reranking
+
+Code: https://github.com/nvidia/model-distillation-finetuning-recipes</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hydra: Scaling Multi-Agent Reinforcement Learning for Research</title>
+      <link>https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf</link>
+      <guid isPermaLink="true">https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf</guid>
+      <description>Open-ended research is the next frontier for reasoning agents. On the live web, agents must navigate ambiguity, weigh conflicting evidence, and deeply investigate under tight cost and latency constraints. This paper introduces Hydra, a scalable asynchronous multi-agent reinforcement learning (RL) system for research. Teams of agents run web searches and parse pages in a code-execution sandbox and coordinate through direct peer messaging. Starting from a 321B-parameter GLM-5.3-Flash base model, Hydra is trained on a web curriculum of open-ended tasks verified directly against retrieved web sources, with large-scale asynchronous RL. Hydra substantially advances the quality–cost Pareto frontier across research benchmarks, including WANDR, DSQA-300, and BrowseComp-300. Independent evaluation from Vals AI also shows generalization to research tasks in unseen domains such as finance and law, with Hydra reaching the Pareto frontier on Legal Research Bench v2, ranking first among open-weight models. Scaling RL for research additionally reveals key insights that standard text-reasoning recipes miss: (i) a trained low-effort model can outperform the untrained base model at max effort; (ii) a joint latency and tool cost penalty reduces multi-agent runtime and leads to emergent organizational behavior as RL training scales; (iii) pricing web tools and model tokens on one scale while filtering tied rollout groups keeps deep research from being cut short by cost penalties; and (iv) at larger total token budgets, one policy trained across reasoning efforts outperforms a separate policy for each effort.
+
+Tasks: Deep Research Agents, Multi-Agent Reinforcement Learning, Reinforcement Learning
+
+Code: https://github.com/perplexityai/hydra</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising</title>
+      <link>https://arxiv.org/abs/2612.29037</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.29037</guid>
+      <description>Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduce computation while preserving control performance? We introduce DirectAct, a deterministic approach that preserves the architecture of both the conditioning backbone and the action expert. We set the projected action content embeddings to zero and directly supervise the full action chunk using robot demonstrations. DirectAct requires a single forward pass, with no noise sampling, velocity integration, or teacher distillation. We compare action generation methods in two Mixture-of-Transformers (MoT) models, Fast-WAM and a π-style VLA based on π_{0.5}. We match training data and budgets within each setting and retain the video prediction objective in Fast-WAM. On Fast-WAM/RoboTwin, both one-step integration of conventional flow matching and MeanFlow trail the ten-step baseline by over 12 percentage points in mean success rate, whereas DirectAct falls short by less than 0.25 points. On π-style VLA/LIBERO, DirectAct trails the best method by just 0.5 percentage points. With Fast-WAM, DirectAct and ten-step flow matching achieve similar mean success rates across four real-world Franka tasks. On RoboTwin, DirectAct also reaches high closed-loop success rates earlier in training than the ten-step baseline. In controlled multi-route tests, DirectAct achieves comparable or higher closed-loop success than ten-step flow matching when each scene has one demonstrated route. Relative to ten-step flow matching, DirectAct speeds up the action expert by 7.74 to 9.47times and the full policy by 1.19 to 1.98times at a similar cost per training update. In both architectures, direct prediction combines strong control performance with efficient learning and inference without iterative denoising.
+
+Authors: Yuanhao Guo, Junhao Tan, Hejun Zhang, Boxuan Dong, Bin Xiao, Junyi Hu, Zhenxiong Tan, Weihao Yu
+
+Tasks: Robotics, World Models
+
+Code: https://github.com/iPPLab/DirectAct</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</title>
+      <link>https://arxiv.org/abs/2612.29160</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.29160</guid>
+      <description>Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.
+
+Authors: Zhixuan Liu, Ziyue Xu, Yixing Zhang, Zhuoyu Wu, Yufan Deng, Ruiyang Si, Kewei Zhang, Zhen Dong, Yuqi Su, Daquan Zhou
+
+Tasks: Agents, Tool Calling, Web Search Agents
+
+Code: https://github.com/dagroup-pku/espa</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>JevAgent: Bringing Decision Models into Agent Systems</title>
+      <link>https://arxiv.org/abs/2612.26255</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26255</guid>
+      <description>Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and the latency of sequential token generation restricts their applicability to tasks that demand rapid responses. To investigate whether agents can respond quickly while performing long-horizon tasks effectively, we propose JevAgent, which for the first time introduces Jev to select the next action in an interactive environment through a single forward pass, emulating System 1 decision-making. We first build Jev by replacing the vocabulary prediction head of a pretrained Vision-Language Model with a linear decision head. Then the Jev model is fine-tuned on general vision-language understanding tasks to develop preliminary decision-making capabilities, and further trained on single step decisions from expert trajectories to adapt interactive tasks. Finally, reinforcement learning is applied using task-level rewards to improve long-horizon sequential action selection, with importance sampling over decision steps to reduce the computational cost of policy updates. Extensive experiments show that JevAgent ranks first in four of the six BALROG games, and also outperforms leading mobile GUI agents in step accuracy on AndroidControl and task success rate on AndroidWorld. These results highlight the potential of Jev-based agent systems for interactive tasks.
+
+Authors: Tao Zhang, Ziqi Zhang, Zongyang Ma, Kang Rong, Yuxin Yang, Nian Liu, Bing Li, Chunfeng Yuan, Dongnuan Cai, Yifan Sun, Fengyun Rao, Jing Lyu, Weiming Hu
+
+Tasks: Agents, Computer Use Agents, Decision Making, Long-Horizon Agents, Reasoning, Reinforcement Learning
+
+Code: https://github.com/taoszhang/JevAgent</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence</title>
+      <link>https://arxiv.org/abs/2612.26966</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26966</guid>
+      <description>Releasing Agensh 1.5, our latest scalable, self-organized multi-agent harness. Our most exciting finding is that Agensh 1.5 pushes forward the cost-performance Pareto frontier at scale. This adds another perspective to the finding in Agensh 1.0: the number of agents is a new dimension of test-time scaling.
+
+Authors: Ting Song, Zhihao Zhan, Li Dong, Shundi Wu, Maoquan Wang, Hanze Dong, Xinxing Xu, Shaohan Huang, Rao Fu, Shengyu Fu, Yan Xia, Furu Wei
+
+Tasks: Coding Agents, Harness Engineering, Long-Horizon Agents, Multi-Agent Systems
+
+Code: https://github.com/microsoft/agensh</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Caramel-2, a voice model that runs on your MacBook</title>
@@ -167,19 +245,6 @@ Code: https://github.com/sdkyuanpanda/FWEM</description>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</title>
-      <link>https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/</link>
-      <guid isPermaLink="true">https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/</guid>
-      <description>Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually relevant? Should this request go to a larger model or get escalated to a person? Each one is a bounded choice from a short list of options, and they multiply with every step. If a large language model has to reason through and write out every one of those answers, your agent gets slower and more expensive with each decision.
-
-NVIDIA Nemotron 3.5 Decision —an open, customizable 8B model that’s available today—addresses this problem. The first decision model from NVIDIA makes fast, accurate choices from a set of options you define. It makes routine calls quickly, including security checks before an agent acts, which makes agents more efficient and more secure. Its probabilities let your application hand low-confidence calls to a larger model or a person.
-
-Tasks: Agents, Decision Making, Text classification, Text Reranking
-
-Code: https://github.com/nvidia-nemo/nemotron</description>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</title>
       <link>https://arxiv.org/abs/2612.27713</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.27713</guid>
@@ -190,69 +255,6 @@ Authors: Jian Hu, Yifan Zhang, Binfeng Xu, Hao Zhang, Linglin Jing, Shaokun Zhan
 Tasks: Coding Agents, Reinforcement Learning, Tool Calling
 
 Code: https://github.com/NVIDIA-NeMo/labs-molt</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>PEAR-Go: Learning to Use Robots Efficiently</title>
-      <link>https://arxiv.org/abs/2612.29072</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.29072</guid>
-      <description>Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.
-
-Authors: Zigeng Chen, Zhenxiong Tan, Ruonan Yu, Xinchao Wang
-
-Tasks: Agents, Reasoning, Reinforcement Learning, Robotics
-
-Code: https://github.com/czg1225/PEAR-Go</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation</title>
-      <link>https://arxiv.org/abs/2612.27215</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.27215</guid>
-      <description>Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality. To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time. Project Page: https://research.nvidia.com/labs/genair/causal-pdd
-
-Authors: Chao Liu, Ying Shen, Shaowei Liu, Julius Berner, Amirmojtaba Sabour, Liyuan Zhu, Alex Trevithick, Rafał Karp, Enting Liu, Shalini De Mello, Ismini Lourentzou, Arash Vahdat
-
-Tasks: Video generation
-
-Code: https://github.com/NVlabs/fastgen</description>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Theta: A Foundation Model of Neural Networks</title>
-      <link>https://arxiv.org/abs/2612.25075</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.25075</guid>
-      <description>Today's neural networks learn from text, images, or code. We introduce Theta, a foundation model that learns from neural networks themselves by encoding and decoding their weights directly. Theta is a family of transformer autoencoders (200M, 1B, and 3B parameters), each pretrained without labels on 170B weight tokens from 50,000 open-weight models, which we curate from a pool of more than 3.2 million models on Hugging Face. It compresses the weights of an arbitrary network 2x into a smooth, differentiable latent space and decodes latents back into functional weights. Although Theta is only pretrained with a reconstruction objective, it shows several capabilities out of the box: (i) Embedding, (ii) Reconstruction and refinement, and (iii) Latent optimization. Larger Theta models are better on most tasks, and at equal compute a larger model helps more than more training tokens.
-
-Authors: Boris Knyazev, Urban Lutz, Damian Falk, David Jin, Aron Asefaw, Léo Meynent, Moritz Grävinghoff, Tobias Ettling, Konstantinos Tzevelekakis, Rico Städeli, Damian Borth
-
-Tasks: Embedding models, Image Classification, Language Modeling
-
-Code: https://github.com/weightspacelabs/theta</description>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Phonon just got 5x smaller: three new open-source models</title>
-      <link>https://gradium.ai/blog/phonon-gets-smaller-dec-2026</link>
-      <guid isPermaLink="true">https://gradium.ai/blog/phonon-gets-smaller-dec-2026</guid>
-      <description>Three open-source Phonon TTS models from 11.5 MB, lighter and more accurate, with no server and no network. Use your own cloned or designed voice.
-
-Tasks: Text-to-speech
-
-Code: https://github.com/gradium-ai/xn-ptts</description>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence</title>
-      <link>https://arxiv.org/abs/2612.29238</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.29238</guid>
-      <description>World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.
-
-Authors: Juanxi Tian, Jiadong Hou, Xin Lin, Baiang Li, Boxue Yang, Hanqing Wang, Zhenhao Zhang, Haitian Zheng, Zhifei Zhang, Truong Nguyen, Jianfei Yang, Yeying Jin, Ming-Hsuan Yang, Felix Heide, Wei Xiong, Enze Xie, Wanhua Li
-
-Tasks: 3D generation, Video generation, World Models
-
-Code: https://github.com/OpenEnvision/WorldAtlas</description>
       <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
