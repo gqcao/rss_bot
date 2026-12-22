@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Tue, 22 Dec 2026 10:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:00:00 GMT</lastBuildDate>
     <item>
       <title>NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</title>
       <link>https://arxiv.org/abs/2612.29645</link>
@@ -69,15 +69,17 @@ Code: https://github.com/SuhZhang/AsyncRUA</description>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models</title>
-      <link>https://research.meta.ai/blog/muse-glimmer-1-5</link>
-      <guid isPermaLink="true">https://research.meta.ai/blog/muse-glimmer-1-5</guid>
-      <description>Today, we’re introducing Muse Glimmer 1.5, a 30-billion-parameter dense multimodal language model that achieves best-in-class agentic and coding performance on a Mac or PC with a single consumer GPU. It’s the same efficient architecture as Muse Glimmer 1.0, but delivers performance previously only possible with hundreds of billions of parameters. Muse Glimmer 1.5 marks a major leap in agentic and coding capability, reasons more efficiently with fewer tool calls, and runs faster on local hardware, making it the best locally deployable model of its size.
+      <title>Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents</title>
+      <link>https://arxiv.org/abs/2612.35146</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.35146</guid>
+      <description>We study how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model using online reinforcement learning (RL) in simulation and demonstrated zero-shot transfer to real robots. However, when we applied the same approach to Qwen3.5-4B on LIBERO, the model succeeded in only 4 of 1,952 attempts, too few for a single policy update. To address this cold-start problem, we introduce Datum, a simple approach to supervised fine-tuning (SFT) that requires neither human demonstrations nor a stronger teacher model. Datum uses simulator state to generate scripted demonstrations that provide supervision for both reasoning and actions. We augment these demonstrations to help the agent generalize across action representations and recover from execution errors. Surprisingly, SFT alone enabled Datum-4B to match PEAR-27B on LIBERO (74.3% vs. 74.4% success) using about 1/880 of PEAR's estimated training compute on this benchmark. Datum-4B also transferred zero-shot to a real robot while largely retaining its general capabilities. Further online RL raised LIBERO success to 80.6%, with the largest gains on multi-stage tasks that combined familiar skills. Our findings suggest that online RL can improve the reliability of skills learned from demonstrations, while acquiring new skills from task rewards alone remains challenging.
 
-Tasks: Agents, Code Generation, Coding Agents, Computer Use Agents, Language Modeling, Scientific Reasoning, Visual Grounding
+Authors: Chubin Zhang, Zhibin Wang, He Zhu, Xingrui Yu, Yikai Zhao, Yuhan Chen, Bo An, Lingkai Kong
 
-Code: https://github.com/meta-models/muse-inference</description>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+Tasks: Reinforcement Learning, Robotics
+
+Code: https://github.com/bennidict23/Datum-4B</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>FLiTo: Fast High-Fidelity 3D Generation via Image Supervision</title>
@@ -91,6 +93,17 @@ Tasks: 3D generation
 
 Code: https://github.com/apple-aiml-research/ml-flito</description>
       <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models</title>
+      <link>https://research.meta.ai/blog/muse-glimmer-1-5</link>
+      <guid isPermaLink="true">https://research.meta.ai/blog/muse-glimmer-1-5</guid>
+      <description>Today, we’re introducing Muse Glimmer 1.5, a 30-billion-parameter dense multimodal language model that achieves best-in-class agentic and coding performance on a Mac or PC with a single consumer GPU. It’s the same efficient architecture as Muse Glimmer 1.0, but delivers performance previously only possible with hundreds of billions of parameters. Muse Glimmer 1.5 marks a major leap in agentic and coding capability, reasons more efficiently with fewer tool calls, and runs faster on local hardware, making it the best locally deployable model of its size.
+
+Tasks: Agents, Code Generation, Coding Agents, Computer Use Agents, Language Modeling, Scientific Reasoning, Visual Grounding
+
+Code: https://github.com/meta-models/muse-inference</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels</title>
@@ -113,6 +126,45 @@ Tasks: Deep Research Agents, Multi-Agent Reinforcement Learning, Reinforcement L
 
 Code: https://github.com/perplexityai/hydra</description>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis</title>
+      <link>https://arxiv.org/abs/2612.28290</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.28290</guid>
+      <description>Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL round brings it to 73.1%. Cirrus-Search-35B achieves 95.5% on fixed-corpus BrowseComp-Plus. With live search, it scores 85.6% on BrowseComp, 55.4% on text-only HLE with tools, and 88.0% on DeepSearchQA, placing it among the leading search agents with at most 35B parameters. Its multi-agent configuration, Cirrus-Search-35B-M, raises these scores to 89.1%, 59.4%, and 90.9%, respectively, rivaling many frontier models.
+
+Authors: Siqi Miao, Xuehan Xiong, YouBao Tang, Bo Wu, Pan Li, Ting Yu
+
+Tasks: Deep Research Agents, Multi-Hop Question Answering, Reinforcement Learning, Web Search Agents
+
+Code: https://github.com/cirrus-agents/cirrus-search</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>MiaodaBench: Benchmarking End-to-End Application Construction</title>
+      <link>https://arxiv.org/abs/2612.32326</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.32326</guid>
+      <description>Coding agents increasingly build complete applications from natural-language prompts, yet existing benchmarks evaluate function synthesis, repository issue fixing, or single-page web generation under holistic preference, leaving end-to-end delivery of runnable, well-designed applications unmeasured. We present MiaodaBench, distilled under strict desensitization and deduplication from production traffic of Miaoda, a commercial no-code application-generation platform, across five categories: web apps, tools, games, mini programs, and mobile apps. MiaodaBench provides (i) 184 tasks from anonymized user requests, each pairing the raw query with a structured Product Requirements Document (PRD), an operational rubric, and a difficulty tier (D1-D4); (ii) a containerized construction harness reimplementing Code Arena with sealed, restorable artifacts; and (iii) an interactive dual-axis reward agent scoring usability via live browser operation and aesthetics via a versioned nine-dimension (47-item) rubric distilled from production design reviews. MiaodaBench jointly evaluates functional usability and visual aesthetics under reproducible criteria without collapsing them into a single composite score. Across nine frontier models, four metrics crown three different leaders: Qwen3.8-Max on excellent rate (60.9%), Kimi K3 on usable rate (91.3%), and Qwen3.8-Flash on aesthetic mean and pass rate (84.90, 39.7%). Task difficulty rather than category decides rankings: both axes drop sharply at the D3 -&gt; D4 cliff, where cross-model usability spread widens from 8.5 to 45.5 points, while 55.6% of aesthetic discrimination stems from one positive dimension measuring deliberate visual highlights over defect avoidance. We release the task suite, harness, reward agent, and evaluation artifacts.
+
+Authors: Daxiang Dong, Haoran Wang, Chunhua Luo, Haifeng Zhang, Yuxuan Li, Hengshan Liu, Xiao Su, Wenyu Zhang, Lun Tian, Mingyang Dai, Longwei Li, Cheng Ju, Wei Tang, Guqi Peng, Guangxiang Zhu, Jianmin Wu
+
+Tasks: Coding Agents
+
+Code: https://github.com/baidubce/Miaoda-Bench</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching</title>
+      <link>https://arxiv.org/abs/2612.29130</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.29130</guid>
+      <description>Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns frozen text-to-video models into controllable stereo video generators. Our key observation is that depth estimated from intermediate video predictions stabilizes early in sampling, before fine appearance details emerge. This enables us to branch a right view from the left view's ongoing sampling trajectory through depth-guided latent warping, leaving most sampling steps available to synthesize newly visible regions. To maintain agreement as both views develop, we introduce a donor chain: periodic refreshes align shared surfaces with the evolving left view while preserving the right branch's own predictions in disoccluded regions. This mechanism supports concurrent sampling without modifying the generator's weights or architecture. The same approach converts existing videos to stereo through inversion, with direct control over stereo separation in both tasks. Experiments on Wan 2.1 and LTX-2.3 demonstrate the method's applicability across video backbones. On Wan 2.1, StereoGraft achieves the best stereo-quality and right-view image-quality scores among the evaluated methods at all four tested disparity settings in both tasks. Compared with the closest training-free baseline, it reduces multi-view inconsistency by 18-22% in real-video conversion, and generates stereo videos from text in less than half the time.
+
+Authors: Israel Ben David, Noam Issachar, Matan Levy, Dani Lischinski
+
+Tasks: Video generation
+
+Code: https://github.com/IsraelBenDavid/StereoGraft</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>AuraWorld: An Agent Harness for Self-Evolving Code to World</title>
@@ -178,32 +230,6 @@ Code: https://github.com/PolyU-VCLab/StreamDuo</description>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis</title>
-      <link>https://arxiv.org/abs/2612.28290</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.28290</guid>
-      <description>Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL round brings it to 73.1%. Cirrus-Search-35B achieves 95.5% on fixed-corpus BrowseComp-Plus. With live search, it scores 85.6% on BrowseComp, 55.4% on text-only HLE with tools, and 88.0% on DeepSearchQA, placing it among the leading search agents with at most 35B parameters. Its multi-agent configuration, Cirrus-Search-35B-M, raises these scores to 89.1%, 59.4%, and 90.9%, respectively, rivaling many frontier models.
-
-Authors: Siqi Miao, Xuehan Xiong, YouBao Tang, Bo Wu, Pan Li, Ting Yu
-
-Tasks: Deep Research Agents, Multi-Hop Question Answering, Reinforcement Learning, Web Search Agents
-
-Code: https://github.com/cirrus-agents/cirrus-search</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>MiaodaBench: Benchmarking End-to-End Application Construction</title>
-      <link>https://arxiv.org/abs/2612.32326</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.32326</guid>
-      <description>Coding agents increasingly build complete applications from natural-language prompts, yet existing benchmarks evaluate function synthesis, repository issue fixing, or single-page web generation under holistic preference, leaving end-to-end delivery of runnable, well-designed applications unmeasured. We present MiaodaBench, distilled under strict desensitization and deduplication from production traffic of Miaoda, a commercial no-code application-generation platform, across five categories: web apps, tools, games, mini programs, and mobile apps. MiaodaBench provides (i) 184 tasks from anonymized user requests, each pairing the raw query with a structured Product Requirements Document (PRD), an operational rubric, and a difficulty tier (D1-D4); (ii) a containerized construction harness reimplementing Code Arena with sealed, restorable artifacts; and (iii) an interactive dual-axis reward agent scoring usability via live browser operation and aesthetics via a versioned nine-dimension (47-item) rubric distilled from production design reviews. MiaodaBench jointly evaluates functional usability and visual aesthetics under reproducible criteria without collapsing them into a single composite score. Across nine frontier models, four metrics crown three different leaders: Qwen3.8-Max on excellent rate (60.9%), Kimi K3 on usable rate (91.3%), and Qwen3.8-Flash on aesthetic mean and pass rate (84.90, 39.7%). Task difficulty rather than category decides rankings: both axes drop sharply at the D3 -&gt; D4 cliff, where cross-model usability spread widens from 8.5 to 45.5 points, while 55.6% of aesthetic discrimination stems from one positive dimension measuring deliberate visual highlights over defect avoidance. We release the task suite, harness, reward agent, and evaluation artifacts.
-
-Authors: Daxiang Dong, Haoran Wang, Chunhua Luo, Haifeng Zhang, Yuxuan Li, Hengshan Liu, Xiao Su, Wenyu Zhang, Lun Tian, Mingyang Dai, Longwei Li, Cheng Ju, Wei Tang, Guqi Peng, Guangxiang Zhu, Jianmin Wu
-
-Tasks: Coding Agents
-
-Code: https://github.com/baidubce/Miaoda-Bench</description>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>NanoRelive: Interactive Video Replay in Real Time</title>
       <link>https://arxiv.org/abs/2612.27224</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.27224</guid>
@@ -228,32 +254,6 @@ Tasks: 3D Reconstruction, 3D understanding, Camera Pose Estimation, Depth estima
 
 Code: https://github.com/Wang-pengfei/WorldMirror-3</description>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</title>
-      <link>https://arxiv.org/abs/2612.29160</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.29160</guid>
-      <description>Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.
-
-Authors: Zhixuan Liu, Ziyue Xu, Yixing Zhang, Zhuoyu Wu, Yufan Deng, Ruiyang Si, Kewei Zhang, Zhen Dong, Yuqi Su, Daquan Zhou
-
-Tasks: Agents, Tool Calling, Web Search Agents
-
-Code: https://github.com/dagroup-pku/espa</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Ichnia: From General to Medical Deep Research</title>
-      <link>https://arxiv.org/abs/2612.34550</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.34550</guid>
-      <description>Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations. We introduce Ichnia, a family of 35B-A3B agents for general (Ichnia-base) and medical (Ichnia-med) deep research. To preserve key information across context compression, both agents maintain a structured research state that records candidate answers, supporting and conflicting evidence, and open questions. Each state update is checked against tool outputs to maintain consistency and source traceability. Training combines supervised fine-tuning and reinforcement learning on multi-step research tasks, with trajectories selected for factual accuracy, evidence support, and search quality. Ichnia-med additionally draws on medical literature curated for relevance and timeliness and receives specialized training in medical evidence synthesis. Ichnia-base led agents below 40B parameters across six general benchmarks, scoring 88.1% on BrowseComp and 63.5% on the text-only subset of Humanity's Last Exam with tools. Ichnia-med scored 52.4/100 on MedProbeBench for guideline generation and 20.8/100 on GuideEvo-Bench for guideline revision, leading compact agents and outperforming two of three larger open-weight models on each benchmark. Analysis of execution traces showed that Ichnia reformulated queries in response to new clues and adjusted the balance between search and reading across tasks. We will open-source Ichnia-base and release a subset of our training data to support further research on medical evidence synthesis and guideline updates, helping connect emerging medical evidence with clinical practice.
-
-Authors: The Ichnia Project Team
-
-Tasks: Deep Research Agents, Healthcare &amp; Medical AI, Long-Horizon Agents, Reinforcement Learning, Web Search Agents
-
-Code: https://github.com/AQ-MedAI/Ichnia</description>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
