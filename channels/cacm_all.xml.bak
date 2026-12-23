@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org/</link>
 	<description></description>
-	<lastBuildDate>Wed, 23 Dec 2026 14:27:46 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 23 Dec 2026 15:55:26 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,167 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>Do We Need Machines That Ask Why?</title>
+		<link>https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/</link>
+					<comments>https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/#respond</comments>
+		
+		<dc:creator><![CDATA[Yoav Wald]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 15:55:26 +0000</pubDate>
+				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=815551</guid>
+
+					<description><![CDATA[<p>Problems that appear to demand causal reasoning are often resolved by scaling data or improving data-driven methods.</p>
+<p>The post <a href="https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/">Do We Need Machines That Ask Why?</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<article>
+<div class="body" lang="en">
+<section id="sec1" class="sec">
+<p id="p-1"><i>“We think we do not have knowledge of a thing until we have grasped its why, that is to say, its cause.” —</i>Aristotle, <em>Physics</em></p>
+<p id="p-2">Many have emphasized causality as central to human thought. Causal inference, the scientific discipline that studies cause-effect relations has driven advances in medicine, economics, and public policy. However, surprisingly, it has played little role in recent progress in machine learning and AI. We have built machines that can converse naturally and follow subtle requests, such as locating tailored quotes to begin Opinion columns,<a class="footnote-link xref xref-fn" href="#FNa" data-jats-rid="FNa" data-jats-ref-type="fn"><sup>a</sup></a> even though most of the causal understanding they have comes indirectly from imitating how humans write. This raises the question of whether causality needs to play a role in AI at all.</p>
+<p id="p-3">In this Opinion column, we argue that problems that appear to demand causal reasoning are often resolved by scaling data or improving data-driven methods. For now, these approaches tend to yield higher returns than encoding causal structure, especially in domains such as vision and language where data is abundant. However, causal thinking is already indispensable in key areas of AI: when the cost of data is high, when mistakes carry serious consequences, or when human knowledge must be injected to guide generalization. To make causal reasoning broadly useful, we must learn to document what causal knowledge matters and develop tools to integrate it into model development at scale.</p>
+</section>
+<section id="sec2" class="sec">
+<h2 class="heading">Data vs. Knowledge in the Generalization Problem</h2>
+<p id="p-4">To weigh in on whether “operationalizing” ideas from causality can benefit AI, we should understand what type of capabilities are expected to improve by such efforts, and what type of technical solutions are developed within this framework. Researchers have written extensively about what causality can offer AI in general,<a class="reference-link xref xref-bibr" href="#B13" data-jats-ref-type="bibr" data-jats-rid="B13"><sup>13</sup></a> and in specific application domains like medicine.<a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a> Causal language is enthusiastically adopted in the explainable AI community, where researchers understood the value of showing how interventions on features affect the model&#8217;s output instead of showing which features simply correlate with them.<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a> These days it is central to the mechanistic interpretability subfield of explainable AI.<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a> In this Opinion column, however, we discuss whether causality should play a role in developing models. We focus on the problem of ensuring AI predictions remain accurate beyond their training data as a case study, and hold that variations of the takeaways apply to other problems involving AI and causality. For the purpose of this column, we consider a broad definition of what it means to use causal thinking in AI. It includes either supplying an AI directly with causal knowledge, for example, graph structures that entail sets of causal statements of the form “A listens to B” such as smoking affects lung cancer; or with statistical rules following from causal models that humans have. For instance, knowing that children of the same parents tend to have more similarities than people who are not related. We will discuss more concrete examples from AI in what follows.</p>
+<p id="p-5"><b>The generalization problem.</b> Today&#8217;s machine learning systems are often described as correlation machines or stochastic parrots, which are purely data-driven. Undesired behaviors that can be attributed to their data-driven nature were commonly observed through their development, and insights gleaned from them motivated better machine learning algorithms that try to go beyond the observed data. For example, research dating back to the 1990s showed risk prediction models trained on data from the ICU predicts patients with asthma as having lower risk for pneumonia.<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> This pattern exists in the data since asthma patients are treated more aggressively to prevent pneumonia, but it is a poor decision to act upon these predictions and deprioritize the treatment of asthma patients. Throughout the late 2010s, simple and intuitive examples of this type of spurious correlations were still quite common. The first row of Figure <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">1</a> shows an example from<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> where the state-of-the-art object recognition system at the time fails to detect a cow since it is on the beach, whereas the development dataset mainly had images taken at geographical locations where cows appear on grassy backgrounds.</p>
+<figure id="F1" class="fig" data-jats-position="float">
+<div class="image-container"><img decoding="async" class="graphic" title="Figure. 1. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3808234_fig01_753cd1.jpg" alt="" data-image-id="F1" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure. 1. </span> <span class="p">Failure examples related to spurious correlations and invariance, that were naturally solved by advancing non-causal approaches. Cow image from Beery et al.;<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> camel images generated using AI.</span></p>
+<div class="figcaption-footer"> </div>
+</figcaption></figure>
+<p id="p-7">Causality, whether in the form of potential outcomes framework or Pearl&#8217;s structural causal models, provides a formal language to describe how the world changes under interventions. Surely, a system with appropriate causal knowledge will be able to anticipate that risk levels of asthma patients will change if we de-prioritize them in our treatment policy, and that foreground object detection should be invariant to the background of the image. This type of intuition prompted the development of more interpretable, and more robust-to-interventions models, respectively.</p>
+<p id="p-8">There are many ways to introduce causal knowledge into a system. Asking experts, such as doctors in the pneumonia risk prediction example, to describe their knowledge in some formal or natural language, and provide this description as context to a machine learning algorithm; Partitioning the existing data into environments where correlations, such as between background and animal, change across groups (for example, different geographic regions). Instability flags these links as spurious, and specialized learning algorithms can be designed to produce prediction rules that rely only on stable correlations;<a class="reference-link xref xref-bibr" href="#B14" data-jats-ref-type="bibr" data-jats-rid="B14"><sup>14</sup></a> or developing techniques that generate synthetic data, possibly with the help of generative AI, to create a dataset where the spurious correlation between the object and background is broken. For example, creating images of the same animal with various backgrounds.</p>
+<p id="p-9">Although these approaches to introducing causal knowledge seem compelling, the empirical results are often mixed. In deep learning, there are many considerations that go into producing a model, and they often have a larger effect on generalization to new scenarios than using one of the specialized causally motivated techniques. We further expand on this point.</p>
+<section id="sec3" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>The Overwhelming Success of Data and Optimization.</strong>  Let us look at a few simple examples of generalization failures due to spurious correlations from the literature, described in Figure <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">1</a>, all were solved without appealing to causal thinking.</p>
+<p id="p-11">The cow-on-the-beach example discussed earlier could be solved by training on more diverse datasets. As expected, running the example image in the table through the same AI platform used in Beery et al. <a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> who documented this mistake, we see that cow is among the top labels.<a class="footnote-link xref xref-fn" href="#FNb" data-jats-rid="FNb" data-jats-ref-type="fn"><sup>b</sup></a></p>
+<p id="p-12">The second row of Figure <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">1</a> is an example used by one of the authors in a late-2024 tutorial. Camels live primarily in arid deserts, but in snowy regions such as the Gobi desert, only two-humped camels are found, making one-humped camels in snow rare in training data. At the time, asking AI systems to generate a one-humped camel in snow resulted in a two-humped camel, likely due to the correlation between snowy backgrounds and two-humped camels. Fast forward a few months, when most systems changed how they integrate text and images, and these errors became much less frequent. Earlier systems learned to match compressed representations of images with compressed representations of text; newer systems process text and images together as a unified sequence from the start. This demonstrates that even when some images are rare, architectural advances unrelated to causal reasoning or invariance can increase data efficiency and generalize better.</p>
+<p id="p-13">Finally, let us consider a problem from Lewis and Mitchell<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> concerning failure modes of LLMs in what the authors call “counter to data” reasoning. The LLM is presented with a transformation <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mi>m</mi><mi>n</mi><mi>o</mi><mo>→</mo><mi>k</mi><mi>m</mi><mi>n</mi><mi>o</mi></mrow></math></span>, that is, the first letter is shifted one letter backward in the alphabet, and is requested to perform this transformation on another sequence, for example, <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mi>r</mi><mi>s</mi><mi>t</mi><mo>→</mo><mo>?</mo></mrow></math></span>. The authors prompted LLMs to solve the task using a permuted alphabet. Arguably, understanding alphabets should enable a machine to answer questions involving such permutations. LLMs failed (while humans do not), producing answers based on the standard alphabet rather than the permuted one (see Figure 1, third row). We ran the code for this task with a newer model, GPT-o3-mini, which returned nearly perfect answers. The main difference between these models is “reasoning at test time.” The reasoning model ranks the quality of responses and is allowed to generate extra text on its way to the final answer, to achieve a higher scoring response. Test time computation is a major paradigm shift in LLMs that unlocked many capabilities, yet it is difficult to argue that it introduces some structural knowledge about language that goes beyond the data.</p>
+<p id="p-14">These simple examples point at a wider pattern, where many intuitive generalization failures that are attributed to phenomena such as spurious correlations, are quickly solved by tools that do not involve causal thinking. With abundant training data, some of these problems are not entirely “new”. Scaling up the dataset increases coverage of less common cases, like cows on beaches, which helps the model avoid overfitting to spurious correlations like the cow-grass association. Other problems, though relatively rare in the training set, can still be learned through advances in architecture and optimization, such as “reasoning” in o3, which better exploit large and diverse datasets. These problems and more complex generalization challenges can also be tackled by the causally motivated methods we discussed previously. Theory suggests these methods could reduce data requirements and mitigate the steep costs of training large models. Moreover, it shows that some problems, such as classical examples like Simpson&#8217;s paradox,<a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a> require causal structure. They cannot be resolved by collecting more of the same data, even in infinite amounts. However, issues like Simpson&#8217;s paradox rarely arise in the tasks where scaling has proven most successful (for example, image classification, language modeling), and the cost benefits of causal methods remain difficult to realize at scale. As a result, the efficacy and simplicity of scaling data have outweighed these considerations, and it is simply not the path that has been followed.</p>
+<p id="p-15">Leo Breiman described two cultures of statistical modeling, where the first, closer to the world of statistics, is focused on describing the data-generating process, and the second, machine learning, develops algorithms driven by a goal to improve prediction metrics.<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a> Arguably, since the publication of his paper, the machine learning culture has been much more influential on AI. Causal learning approaches bake in assumptions about the data generating process into the machine learning workflow, and thus carry over traditions from the statistical modeling culture. At the same time, the favorable results of scaling data and improving optimization have further reinforced the influence of the machine learning culture.</p>
+<p id="p-16">This carries implications for researchers and developers in both cultures. For statisticians in fields such as biostatistics and economics, which are more aligned with the first culture, there are two aspects to consider. First, in data-rich applications, simple scalable methods can be preferable to approaches traditionally favored for their theoretical optimality in small samples. Second, researchers in these fields should engage with AI research by contributing to frontiers such as AI-assisted experimentation. The statistical rigor of causal-inference communities is well positioned to steer “lab-in-the-loop” efforts, where AI aids experimental design and analysis (for example, in drug discovery), or helps generate experimental materials (for example, stimuli for social-science studies), in fruitful directions. For the machine learning culture that has driven much of modern AI, the success of scaling raises a natural question: Do we need to continue pursuing causally motivated approaches to generalization and AI in general?</p>
+</section>
+</section>
+<section id="sec4" class="sec">
+<h2 class="heading">When and How to Use Causal Thinking</h2>
+<p id="p-17">One possible interpretation of data-driven methods&#8217; superior performance is that the return-on-investment for data is much higher vs. that of introducing causal knowledge. This seems to be most pronounced in images and natural language data that is readily available on the Internet. Yet even there, problems such as spurious correlations are not completely mitigated. As the example in Figure <a class="xref xref-fig" href="#F2" data-jats-ref-type="fig" data-jats-rid="F2">2</a> illustrates, deeper cracks emerge in multimodal problems and have also been observed in benchmark evaluations. Identifying such mistake patterns and violations of invariance is an important and entertaining activity.<a class="footnote-link xref xref-fn" href="#FNc" data-jats-rid="FNc" data-jats-ref-type="fn"><sup>c</sup></a> Moreover, and arguably more importantly, in many problems where we wish to introduce AI tools, the cost of data is much higher. Finally, the preceding discussion ignored causal thinking that already goes into model development. Here, we expand on these points.</p>
+<figure id="F2" class="fig" data-jats-position="float">
+<div class="image-container"><img decoding="async" class="graphic" title="Figure 2. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3808234_fig02_2e86ec.jpg" alt="" data-image-id="F2" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure 2. </span> <span class="p">Prompting ChatGPT-5 to count 12 fingers in fabricated images of hands. Realistic hand image © Ademdemir / Dreamstime.com.</span></p>
+<div class="figcaption-footer"> </div>
+</figcaption></figure>
+<p id="p-19"><b>When Causal Thinking Already Works.</b> Even though the methods we referred to for encoding causal knowledge were not widely adopted in general purpose AI, we observe that in challenging prediction problems causal knowledge is often incorporated through various mechanisms, though not always recognized as such. These include <b>architectural inductive biases</b>, such as a component in Alphafold<a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a> that builds on evolutionary homology (shared ancestry as a causal relation), aligning related proteins to improve generalization; <b>creating synthetic data to break spurious correlations</b>, as in Feder et al.<a class="reference-link xref xref-bibr" href="#B4" data-jats-ref-type="bibr" data-jats-rid="B4"><sup>4</sup></a> where causal inference methods are used with generative AI to rewrite medical notes as if authored by different caregivers, removing spurious links between writing style and content; and <b>using curated human feedback rather than passive data collection</b>. In large language models, post-training methods such as reinforcement learning from human feedback (RLHF) rely on datasets where humans actively evaluate multiple outputs and express preferences, rather than passively mimicking internet text. This is a form of interventional data, the gold standard in causal inference, and the success of RLHF underscores the value of such actively curated data.</p>
+<p id="p-20"><b>When the data is not there.</b> The generalization failures in Figure <a class="xref xref-fig" href="#F2" data-jats-ref-type="fig" data-jats-rid="F2">2</a> and footnote d might seem like transient edge cases that scaling will eventually resolve. However, in many important domains, the problem runs deeper: collecting sufficient training data is fundamentally difficult or prohibitively expensive. Consider the problem of material design, such as drug discovery, where many companies are developing AI tools to design small molecules or proteins optimized for therapeutic use. Experiments are costly in this domain, whether they measure the properties of proteins or the response of patients to designed drugs. Generalizing beyond the training data is again a grand challenge since we need to predict things such as how a newly designed protein will bind to a molecule or a cell surface, although by design, it should be structurally different from proteins we observe at training time. Unlike curating diverse natural images, generating diverse molecular structures or clinical trial data poses much steeper barriers. Unsurprisingly, reduced performance on examples that are underrepresented in the data is quite common. Data collection will definitely improve the performance of these tools, but what data should we collect in order to achieve success in this domain? Can we rely on generic architectures and purely data-driven algorithms to get there? We believe that causal thinking has much to contribute in these problems where the cost of data is steep.</p>
+<p id="p-21"><b>When the cost of a mistake is high.</b> The examples of spurious correlations we&#8217;ve discussed, like a cow on a beach, represent benign failures; they are intellectually interesting but carry no real-world consequences. The calculus changes in high-stakes domains such as medicine, autonomous driving, or economic policy, where a model&#8217;s error can lead to physical harm, financial loss, or social inequity. Revisiting the classic example of models that incorrectly associate asthma with a lower risk of pneumonia,<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> the potential for harm is clear. Deploying such a model without understanding the underlying causal mechanism (that is, that asthmatics receive more aggressive care, which <i>causes</i> the lower pneumonia rates) could lead to dangerously misguided clinical decisions. Causal tools help prevent such errors by allowing us to enforce the correct mechanism, for instance, by creating synthetic data to break the spurious link, embedding the causal structure into the model as an inductive bias, or training the model to answer the causal question directly.</p>
+<p id="p-22">These challenges connect to broader debates in AI about the role of explicit symbolic reasoning and world models.<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B12" data-jats-ref-type="bibr" data-jats-rid="B12"><sup>12</sup></a> Causality offers a formalism to make such reasoning principled and systematic. A capability that will prove essential as AI systems move into high-stakes, data-limited domains. To conclude, causality has much to contribute to AI, but realizing that potential requires both conceptual clarity and engineering effort. In the cases where causal thinking already works, two patterns emerge: first, human experts decide what knowledge to encode. For example, just as causality-inspired methods partition existing data into environments, choosing what type of data goes into post-training of large models also introduces knowledge beyond the raw data. Yet these choices, such as the interventions to include in post-training, often rest on developers’ intuitions and remain underdocumented. Second, how this causal knowledge is introduced is crucial. In contrast to a classical statistical view, where encoding knowledge typically means restricting the hypothesis class (for instance by enforcing invariance to background changes), successful approaches tend to modify the training data or embed soft inductive biases into the architecture. They do so while retaining the flexibility of large expressive models and embracing the trial-and-error culture that drives progress in modern machine learning. Both aspects require deeper study and more systematic approaches. Developers should clarify what knowledge they rely on and what data they assume. Researchers should formulate tasks where causal reasoning is not merely helpful but necessary. Examples in this direction include causal understanding benchmarks, robotic manipulation, and causal effects in text. These datasets often combine real data and simulators that help us approximate the performance on “data that is not there,” for instance using generative AI to create benchmarks for spurious correlations. These efforts, supported by policy and infrastructure investment in simulators and experimental data, will help us answer a core question: When do we need machines that reason causally, and how can we build them?</p>
+</section>
+<section id="sec5" class="sec"></section>
+</div>
+<footer class="back"></footer>
+</article>
+<p>The post <a href="https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/">Do We Need Machines That Ask Why?</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		      <dc:creator><![CDATA[Amir Feder]]></dc:creator>
+      <dc:creator><![CDATA[Uri Shalit]]></dc:creator>
+      <dc:creator><![CDATA[Rajesh Ranganath]]></dc:creator>
+<post-id xmlns="com-wordpress:feed-additions:1">815551</post-id>	</item>
+		<item>
+		<title>The Centaur Is Not Dying. It Is Stratifying.</title>
+		<link>https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/</link>
+					<comments>https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/#respond</comments>
+		
+		<dc:creator><![CDATA[Franny Philos Sophia]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 15:34:06 +0000</pubDate>
+				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
+		<category><![CDATA[Computing Profession]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=815869</guid>
+
+					<description><![CDATA[<p>Each industry for which AI automates labor will face a structural ceiling for a specific, identifiable class of tasks.</p>
+<p>The post <a href="https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/">The Centaur Is Not Dying. It Is Stratifying.</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<article>
+<div class="body" lang="en">
+<section id="sec1" class="sec">
+<p id="p-1">In February 2026, Anthropic CEO Dario Amodei predicted the “centaur phase” in the software industry—the phase in which human-AI collaboration outperforms either alone, named for the mythological hybrid of human and horse—would be “very brief.”<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> Drawing on the chess analogy, he noted that human-AI centaurs dominated chess for approximately 20 years after Deep Blue, until machines surpassed centaurs entirely. The software industry, he warned, would follow the same trajectory but faster. In his broader essay “The Adolescence of Technology,”<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> he extended this reasoning to all industries, predicting AI as a “general labor substitute” capable of disrupting 50% of entry-level white-collar jobs within five years.</p>
+<p id="p-2">This Opinion column draws its empirical evidence from the software industry, where the most extensive data on AI-augmented work exists. But the stakes are far wider. As AI automates cognitive labor across all industries—law, finance, healthcare, consulting—each of those industries will encounter the same structural problems the software industry is hitting first. The software industry is not a special case; it is the canary in the coal mine. The analytical framework proposed here is domain-independent and describes a ceiling that every AI-adopting industry will face.</p>
+<p id="p-3">I argue that Amodei’s prediction is half right. Centaurs will indeed vanish in some domains. But at the frontier of cognitive work, the centaur will remain the strongest configuration. The key question is not whether the centaur dies, but where the boundary lies. I propose a simple operational test: If a task’s completion conditions can be fully specified before the task begins, AI will eventually handle it alone; if they cannot, the centaur persists.</p>
+</section>
+<section id="sec2" class="sec">
+<h2 class="heading">The Unifying Principle: Why Chess Is the Wrong Analogy</h2>
+<p id="p-4">The chess analogy fails not because chess is “simple” but because it is a closed system—one with fixed rules, complete information, and an unambiguous objective. In such systems, capability scaling (more compute, better search, larger models) eventually renders human supervision unnecessary. This is the lesson of AlphaZero.</p>
+<p id="p-5">Software development is an open system. Requirements are incomplete, often contradictory, and emerge through the process of implementation itself. Brooks observed in 1987 that the “essential complexity” of software lies in the specification of what to build, not in the mechanics of building it.<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a> Naur argued that programming is fundamentally “theory building”: the program is an artifact, but the real product is the programmer’s mental model of the problem domain.<a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a> When that mental model is lost—when the people who understood why are gone—the program becomes unmaintainable regardless of how well it was written.</p>
+<p id="p-6">But why should we believe these classical observations apply to software specification specifically, rather than to just any hard problem? The answer lies in the formal characteristics of wicked problems, as defined by Rittel and Webber.<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a> A wicked problem has no definitive formulation: every attempt to describe it changes the understanding of what the problem is. It has no stopping rule: there is no objective test for when the solution is “done.” Every solution attempt counts: you cannot experiment costlessly, because each implementation changes the problem landscape. And there is no exhaustive set of potential solutions to enumerate.</p>
+<p id="p-7">Software specification satisfies all four criteria. Implementing a feature reveals requirements that were invisible beforehand (no definitive formulation). Users discover what they actually need by interacting with what was built (no stopping rule). Deployed code creates dependencies, user expectations, and organizational commitments that cannot be undone (every attempt counts). And the space of possible designs for a non-trivial system is effectively infinite, shaped by business context, team capabilities, and technical constraints that interact in ways no specification can fully anticipate (no enumerable solution set). This is not an analogy; it is a direct application of the wicked-problem framework to software.</p>
+<p id="p-8">The distinction between closed and open systems has deep roots across independent intellectual traditions. Schön’s “reflection-in-action” describes the practitioner’s ability to reframe a problem mid-process. Rasmussen’s skill-rule-knowledge framework distinguishes tasks solvable by learned routines from those requiring novel reasoning about goals. These traditions, developed independently across urban planning, professional practice, cognitive engineering, and software engineering, converge on a single point: there exists a class of tasks whose completion conditions cannot be specified in advance, because the act of working on them changes what “completion” means.</p>
+<p id="p-9">This convergence is the foundation for everything that follows. In closed systems, AI alone will win. In open systems, the centaur persists—not as a transitional convenience, but as a structural necessity.</p>
+</section>
+<section id="sec3" class="sec">
+<h2 class="heading">Empirical Evidence: The Organizational Ceiling</h2>
+<p id="p-10">If coding were the entirety of software development, Amodei would be right. But Bain &amp; Company&#8217;s analysis of idea-to-launch cycles (Technology Report 2025) shows that code generation accounts for approximately 25%–35% of the delivery process. A cross-disciplinary survey I conducted—synthesizing 37 independent empirical studies covering 500,000+ developers from 2023–2026—demonstrates that AI-driven individual coding acceleration systematically fails to translate into organizational throughput gains.<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a></p>
+<p id="p-11">The pattern is consistent across every major independent dataset. Google’s DORA 2024 report found delivery stability declining 7.2% per 25% increase in AI adoption, even as individual productivity rose.<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> The largest study (100,000 engineers, 500 companies) concludes that AI is accelerating coding but organizations are not necessarily delivering more value to customers.<a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a> METR’s randomized trial found experienced developers were 19% slower with AI while believing they were 20% faster—a 39-percentage-point perception gap.<a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a> GitClear’s longitudinal analysis of 211 million lines of code found that refactoring—the practice of improving code structure without changing its function—collapsed from 25% of changed lines in 2021 to less than 10% in 2024, while code duplication grew fourfold.<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a> Faros AI’s telemetry from 10,000 developers across 1,255 teams confirmed that high-AI-adoption teams completed 21% more tasks and merged 98% more pull requests, yet PR review time increased up to 91%, indicating that individual acceleration was being absorbed by downstream bottlenecks.<a class="reference-link xref xref-bibr" href="#B4" data-jats-ref-type="bibr" data-jats-rid="B4"><sup>4</sup></a></p>
+<p id="p-12">This perception gap—between individual speed and organizational throughput—is reinforced by how AI capability is measured. The benchmarks used to evaluate AI coding ability (HumanEval, SWE-bench, MBPP, and their variants) overwhelmingly test what I will call fixed-premise tasks: generating code from specifications, fixing isolated bugs, writing unit tests against defined criteria. These are tasks whose completion conditions are fully specified in advance. They are the software equivalent of chess puzzles. The benchmarks do not and cannot measure what I will call premise-defining tasks—the activities that dominate real development: deciding what to build, negotiating conflicting requirements, maintaining architectural coherence across a system that evolves over years. When AI performance is measured exclusively on fixed-premise tasks, the conclusion that “AI is approaching human-level software engineering” follows naturally—but it describes mastery of 25%–35% of the actual delivery process, mistaken for the whole.</p>
+<p id="p-13">Six distinct mechanisms explain why individual coding speed fails to translate into organizational delivery speed, detailed in Sophia:<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a> code quality degradation, review bottleneck inversion, comprehension debt, specification bottleneck exposure, team cognition disruption, and automation complacency. For the purposes of this Opinion column, I set aside the full empirical apparatus and focus on a question that the survey itself does not answer: Is the current productivity ceiling a limitation of today’s AI coding tools that will be resolved as the tools improve? Or does it reflect something more fundamental about software engineering that AI tools—no matter how advanced—will not easily overcome?</p>
+</section>
+<section id="sec4" class="sec">
+<h2 class="heading">Why the Ceiling Is Structural</h2>
+<p id="p-14">I argue the ceiling is structural for a specific, identifiable class of tasks—and temporary for the rest. The distinction can be stated as a simple operational test: Can the task&#8217;s completion conditions be fully specified before the task begins?</p>
+<p id="p-15">If yes, the task is a fixed-premise task. Given a specification, generate code. Given test criteria, verify correctness. Given a schema, query the database. These tasks have determinate inputs and evaluable outputs. AI will master them through scaling, just as it mastered chess.</p>
+<p id="p-16">If no, the task is a premise-defining task. What should the specification say? Are the test criteria correct? Is this the right schema for the business domain? These tasks require what I call “declared reframing”—the conscious, reversible act of changing the premises of a problem while maintaining awareness that the change occurred.<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> This maps directly onto Rittel and Webber’s defining characteristic of wicked problems: the problem is not understood until after a solution has been formulated.<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a></p>
+<p id="p-17">The operational test—whether completion conditions can be specified in advance—is not the same question at every level of detail. A task that appears fixed-premise at a coarse level (“build this feature”) may contain premise-defining sub-tasks (“What does the user actually need?”), and vice versa. The point is not that tasks fall neatly into two bins, but that any given sub-task, at any given moment, is either operating within fixed premises or operating on the premises themselves. Whether AI alone suffices depends on which mode dominates.</p>
+<p id="p-18">Structured dialogue experiments with state-of-the-art models (GPT-5 Pro, Claude 3.5, Gemini 3 Pro, Grok 3) show that no current model can perform declared reframing.<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> All exhibit one of three failure modes: cooperative surrender (abandoning their position when challenged), avoidance (deflecting the question), or post hoc rationalization (constructing justifications after the fact rather than reasoning through the shift). This is not a matter of insufficient training data or parameter count. The Transformer architecture’s core operation—the attention mechanism—computes statistical blending of token representations. When genuine function composition is required—using the result of one reasoning step as the exclusive input to the next—the architecture cannot execute it internally. Chain-of-Thought prompting exists precisely because the architecture must externalize intermediate steps as surface text; it is a workaround for, not a solution to, this limitation.</p>
+<p id="p-19">The integration of these two frameworks—the organizational survey<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a> and the metacognitive analysis<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a>—yields the central claim of this Opinion column:</p>
+<p id="p-20">Among the six mechanisms that prevent individual coding speed from translating into organizational delivery speed, three involve substantial premise-defining components:</p>
+<ul class="list" data-jats-list-type="bullet">
+<li class="list-item">
+<p id="p-21">Comprehension debt (mechanism 3): understanding why a system was designed as it was requires constructing a mental model of the problem domain—a premise-defining activity, because the “correct” model is not given but must be built, tested against reality, and revised.</p>
+</li>
+<li class="list-item">
+<p id="p-22">Specification bottleneck exposure (mechanism 4): translating business intent into system specifications requires iterative reframing—the language of the business and the language of the system must be brought into alignment through a process that changes both.</p>
+</li>
+<li class="list-item">
+<p id="p-23">Team cognition disruption (mechanism 5): maintaining shared mental models across a team requires continuous negotiation of what the system means, not just what it does.</p>
+</li>
+</ul>
+<p id="p-24">The remaining three mechanisms (code quality degradation, review bottleneck inversion, automation complacency) are predominantly fixed-premise: they involve evaluating outputs against given criteria. These may yield to better tooling and improved AI capability. But the premise-defining mechanisms will not yield to scaling alone, because they require the one operation that current architectures cannot perform: stepping outside the current frame to question whether the frame is correct.</p>
+<p id="p-25">To be precise about what this claim does and does not assert: it does not claim that AI can never perform declared reframing. A fundamentally different architecture—one that replaces statistical blending with genuine compositional operations—might achieve this. But such an architecture does not currently exist and would represent not an incremental advance but an architectural discontinuity. To the best of my knowledge, no major AI laboratory’s published research roadmap proposes the specific architectural change that would be required. Until proponents of the position that scaling alone will suffice specify which architectural change would enable compositional metacognition, the structural ceiling stands as the default hypothesis.</p>
+</section>
+<section id="sec5" class="sec">
+<h2 class="heading">The Stratification Model</h2>
+<p id="p-26">The synthesis yields a three-layer model of centaur stratification:</p>
+<p id="p-27"><b>Layer A: AI alone</b>. Tasks whose completion conditions are fully specifiable in advance. Code generation from precise specifications, unit test generation, boilerplate production, syntax-level refactoring. The centaur dies here. Amodei is correct about this layer.</p>
+<p id="p-28"><b>Layer B: Human-oversight centaur</b>. Tasks that are predominantly fixed-premise but contain premise-defining edge cases. Code review, integration testing, performance optimization with architectural constraints. The specification is mostly clear, but judgment is needed at the boundaries. The centaur persists here but may thin over time as AI tooling improves.</p>
+<p id="p-29"><b>Layer C: Human-led centaur</b>. Tasks dominated by premise-defining activity—where the goals themselves must be discovered, questioned, and revised. System architecture, product specification, domain modeling, organizational coordination. The centaur is the strongest configuration at this layer, and will remain so as long as AI lacks the ability to reframe its own premises.</p>
+<p id="p-30">The boundary between layers is not fixed across domains or time. As AI improves, some tasks will migrate from B to A. But migration from C to B requires an architectural advance, not merely a scaling advance—a point the chess analogy obscures precisely because chess contained no Layer C tasks to begin with.</p>
+<p id="p-31">The critical organizational implication is that AI adoption does not reduce headcount—it redistributes it upward through the layers. Engineers whose work was primarily Layer A become quality specialists (Layer B) or product managers and system architects (Layer C). The total human investment remains roughly constant; the job titles change.</p>
+<p id="p-32">Organizations that fail to understand this will hollow out Layer C, producing a dual trap. At the organizational level, they lose the humans who understood why the system was designed as it was. At the codebase level, AI generating code without architectural oversight produces what practitioners call a “Big Ball of Mud”—a sprawling, structureless mass that any veteran engineer recognizes on sight. Someone eventually proposes refactoring it into proper domain-driven design. The room goes quiet. “Technically possible” is the polite way of saying it will cost more than rewriting from scratch—and the people who understood the original domain logic are gone, because you laid them off when AI made coding look easy. Organizational hollowing and codebase decay reinforce each other, and by the time you notice, both are irreversible on any practical timeline.</p>
+</section>
+<section id="sec6" class="sec">
+<h2 class="heading">Discussion</h2>
+<p id="p-33"><b>Limitations.</b> The stratification model proposed here is theoretical, derived from integrating two bodies of work that have not themselves been jointly validated. The operational test for premise-defining tasks—whether completion conditions can be specified in advance—is clear in paradigmatic cases but admits borderline instances. The classification of three mechanisms as “substantially premise-defining” involves analytical judgment that could be contested; in particular, the same mechanism may have fixed-premise and premise-defining components whose relative weight varies by context. Longitudinal studies tracking role transformation and mechanism behavior in AI-adopting organizations would provide valuable empirical grounding.</p>
+<p id="p-34">The structural claim about current architectures is precisely that—a claim about current architectures. A fundamentally different approach to neural computation that achieves genuine compositional metacognition would alter the analysis. No such approach is currently known or publicly proposed, but its future emergence cannot be ruled out.</p>
+<p id="p-35"><b>Broader implications.</b> If centaur stratification is correct, its consequences extend to every industry that adopts AI for cognitive labor. A law firm that automates contract drafting will discover the specification bottleneck: what the contract should say is a premise-defining question that AI cannot resolve alone. A financial institution that automates risk modeling will face comprehension debt: when no one understands why the model is structured as it is, no one can judge when it fails. A hospital that automates diagnosis will encounter automation complacency in its most dangerous form. In each case, the organization will need the same total investment in human expertise—redirected from execution to specification, verification, and judgment. The software industry is merely experiencing this structural shift first, because it adopted AI coding tools first.</p>
+</section>
+<section id="sec7" class="sec">
+<h2 class="heading">Conclusion</h2>
+<p id="p-36">Amodei’s centaur termination thesis is correct for closed systems and fixed-premise tasks. It is incorrect for open systems and premise-defining tasks. The centaur does not die uniformly—it stratifies. The boundary is operationally identifiable: tasks whose completion conditions can be fully specified in advance will migrate to AI alone; tasks whose completion conditions emerge through the work itself will remain centaur territory.</p>
+<p id="p-37">This is not a temporary condition awaiting sufficient scaling. It is a structural consequence of the gap between what current architectures compute and what metacognition requires—a gap that, to the best of my knowledge, no published research roadmap proposes to close.</p>
+<p id="p-38">The computing community should prepare not for the death of the centaur, but for its metamorphosis.</p>
+</section>
+</div>
+<footer class="back"></footer>
+</article>
+<p>The post <a href="https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/">The Centaur Is Not Dying. It Is Stratifying.</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">815869</post-id>	</item>
+		<item>
 		<title>Addressing the Challenges of Agentic AI Coding</title>
 		<link>https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/</link>
 					<comments>https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/#respond</comments>
@@ -954,339 +1115,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">815877</post-id>	</item>
-		<item>
-		<title>Agile Vibe Coding: Developing Software Responsibly and With Confidence</title>
-		<link>https://cacm.acm.org/blogcacm/agile-vibe-coding-developing-software-responsibly-and-with-confidence/</link>
-					<comments>https://cacm.acm.org/blogcacm/agile-vibe-coding-developing-software-responsibly-and-with-confidence/#respond</comments>
-		
-		<dc:creator><![CDATA[Orit Hazzan]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 20:57:47 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Computing Profession]]></category>
-		<category><![CDATA[Software Engineering and Programming Languages]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?p=816210</guid>
-
-					<description><![CDATA[<p>A proposed framework aims to help novice vibe coders build an application with GenAI and manage its development.</p>
-<p>The post <a href="https://cacm.acm.org/blogcacm/agile-vibe-coding-developing-software-responsibly-and-with-confidence/">Agile Vibe Coding: Developing Software Responsibly and With Confidence</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Generative AI (GenAI) has made software development accessible to people who have never learned to program. Through natural-language interaction with AI tools, users can describe an idea, request code, modify features, and build applications without necessarily understanding the programming languages or software engineering principles underlying them. This emerging practice, commonly referred to as vibe<em> </em>coding, opens new opportunities for creativity, innovation, and problem-solving.</p>
-
-
-
-<p class="wp-block-paragraph">Yet, the ability to generate software does not necessarily mean the ability to develop software responsibly. Applications may contain errors, lose data, expose sensitive information, or fail to meet users&#8217; needs. As development becomes more accessible, the question is no longer only how to build an application with GenAI, but also how to manage its development.</p>
-
-
-
-<p class="wp-block-paragraph">We propose Agile Vibe Coding as a practical approach to addressing this challenge. It combines the accessibility of GenAI-assisted development with selected Agile software development practices, offering novice vibe coders a framework for developing applications systematically, evaluating their work, responding to changing needs, and taking responsibility for the software they create.</p>
-
-
-
-<p class="wp-block-paragraph">This idea emerged from Annick Janson&#8217;s experience developing an application to help parents prepare for meetings concerning their children&#8217;s educational needs. Orit Hazzan, who has researched, taught, and written about Agile software development for many years, examines Annick&#8217;s development process through the Agile lens.</p>
-
-
-
-<p class="wp-block-paragraph">Together, their perspectives offer a practical illustration of how Agile practices can help people approach vibe coding with greater confidence and responsibility.</p>
-
-
-
-<h3 class="wp-block-heading">The Application: Supporting Parents Preparing for Educational Meetings</h3>
-
-
-
-<p class="wp-block-paragraph">Preparing for meetings about a child&#8217;s educational needs can be emotionally demanding. Parents may need to navigate unfamiliar procedures, communicate concerns, advocate for their children, and make decisions while managing uncertainty.</p>
-
-
-
-<p class="wp-block-paragraph">Annick set out to develop an application that would help parents prepare for these meetings. Rather than simply providing information, the application was designed to help parents organize their thoughts, identify priorities, rehearse conversations, and develop a practical meeting plan. The application is available at: <a href="https://www.nowandnext.org/resources/sandbox/acm-blog-be-the-ceo-of-your-iep">https://www.nowandnext.org/resources/sandbox/acm-blog-be-the-ceo-of-your-iep</a></p>
-
-
-
-<p class="wp-block-paragraph">The application evolved through four iterations. During its development, Annick addressed different needs and challenges, including usability, the preparation of meeting materials, and the importance of ensuring that parents could retain their work.</p>
-
-
-
-<p class="wp-block-paragraph">This development story illustrates an important point: even when GenAI makes it possible to build an application relatively quickly, development still involves decisions, trade-offs, testing, prioritization, and reconsideration of earlier choices.</p>
-
-
-
-<h3 class="wp-block-heading">Agile Vibe Coding: An Agile Lens on Vibe Coding</h3>
-
-
-
-<p class="wp-block-paragraph">Agile software development is based on principles and practices such as short iterations, continuous feedback and testing, collaboration, adaptation, customer involvement, and the delivery of working software.</p>
-
-
-
-<p class="wp-block-paragraph">Our analysis of Annick’s development process indicates that they can be particularly relevant to novice vibe coders. It does not require novice developers to adopt a complete Agile methodology, establish formal ceremonies, or master software engineering terminology. Instead, it offers a set of practical practices that can guide the development process.</p>
-
-
-
-<p class="wp-block-paragraph">Annick&#8217;s development experience provides an opportunity to examine how these practices can manifest in vibe coding and how they can guide others. The application was developed through four iterations, each contributing to its evolving functionality and design. Table 1 presents the main features of each iteration, along with the Agile practices manifested during its development. Throughout the blog, we use <em>iteration</em> in its established Agile sense to refer to a development cycle, and <em>version</em> to refer to a specific state of the application, identified by its version number.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Table 1. Overview of Annick&#8217;s Development Iterations and the Agile Practices Manifested</strong></p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Iteration #</strong><strong></strong></td><td><strong>Date</strong></td><td><strong>Length</strong></td><td><strong>Versions</strong></td><td><strong>Main features</strong></td><td><strong>Agile practices manifested</strong></td></tr></thead><tbody><tr><td>1. Building the core journey</td><td>Thursday 15 October</td><td>Under 2 hours (1 h 54 min)</td><td>v1 to v6</td><td>Five-stage journey: confidence rating, Signature Strengths, goal building, Rehearsal room and game plan; goals grouped by area; Action Board; reliable saving; refinements</td><td>Rapid iterative development <br>Incremental development Continuous feedback Continuous testing Immediate bug fixing <br>User acceptance testing (UAT) <br>Empathy-driven development <br>Emergent requirements Backlog management Continuous prioritization Simplicity and usability Quality assurance <br>Risk management Adaptability <br>Continuous deployment of new versions (in the development sense) Autonomous development Flexible work and development environment</td></tr><tr><td>2. Safety, privacy, and a Spanish version</td><td>Monday 19 October</td><td>About 3 hours 40 min</td><td>v7 to v11; Spanish v1 to v4</td><td>Nickname and privacy guidance; &#8216;Copy everything&#8217;; About panel; major rebuild of the strengths and goal stages; state-specific Spanish version</td><td>Iterative Development Incremental delivery Continuous improvement Refactoring and restructuring <br>User-centered design Prioritization of user value Progressive elaboration Localization and inclusivity Built-in quality and risk management <br>Support for user autonomy</td></tr><tr><td>3. Explaining the module visually</td><td>Tuesday 20 October</td><td>17 minutes</td><td>Anatomy diagram; tree (English and Spanish)</td><td>Companion visuals for facilitators, funders and partners</td><td>Incremental development Continuous improvement Stakeholder engagement Transparency <br>User-centered communication <br>Product evolution Empowerment and knowledge transfer <br>Value-driven development</td></tr><tr><td>4. No parent leaves without saving</td><td>Sunday 1 November</td><td>One version</td><td>v12</td><td>Automatic copy and stop screen; the child&#8217;s voice; editable meeting opening; shorter goal screen on phones; six-month follow-up</td><td>Continuous improvement User-centered design Prioritization of user value Quality assurance <br>Risk mitigation <br>Usability and simplicity Adaptive design <br>User autonomy and personalization Inclusive and participatory design Progressive elaboration Continuous refinement of the user journey</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">After fifteen days and approximately seven hours of development, Annick completed the first release of the application. On Sunday, November 1, she delivered version 12, marking the end of Release 1. In this version, she addressed an important concern: ensuring that no parent leaves without saving their work. The application automatically copied the parent&#8217;s work upon completion and displayed a stop screen asking the parent to paste it into an email before proceeding.</p>
-
-
-
-<p class="wp-block-paragraph">This change illustrates how development priorities can shift as the developer becomes increasingly aware of the consequences of application use. Saving work was not merely another feature; it addressed the risk of losing material that parents might have invested time, effort, and emotional energy in preparing.</p>
-
-
-
-<p class="wp-block-paragraph">The example also illustrates a central Agile principle: development is not simply a process of adding functionality. It is a process of continuously reconsidering what matters most to users and responding accordingly.</p>
-
-
-
-<h3 class="wp-block-heading">Agile Practices for Vibe Coding</h3>
-
-
-
-<p class="wp-block-paragraph">Annick&#8217;s story illustrates how Agile practices can inform vibe coding. The following practices, some manifested in her development process and others offered as guidance, can help novice vibe coders develop more systematically.</p>
-
-
-
-<h4 class="wp-block-heading">1. Develop Iteratively: Start Small and Evolve</h4>
-
-
-
-<p class="wp-block-paragraph">Rather than attempting to build a complete application in a single prompt, develop it incrementally. Start with a basic working version and introduce changes one at a time.</p>
-
-
-
-<p class="wp-block-paragraph">Each iteration provides an opportunity to interact with the application, identify shortcomings, and decide what to improve next. This approach makes development more manageable and helps the developer maintain an understanding of how the application evolves.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: Ask GenAI to implement one meaningful change at a time. Test the change before moving on to the next feature.</p>
-
-
-
-<h4 class="wp-block-heading">2. Test Continuously: Do Not Trust the Code Just Because It Works Once</h4>
-
-
-
-<p class="wp-block-paragraph">AI-generated code is not necessarily correct. A feature that works in one situation may fail in another, and a new change may disrupt existing functionality.</p>
-
-
-
-<p class="wp-block-paragraph">Testing should therefore accompany development throughout the process. Check whether features work as intended, explore different inputs and situations, and revisit previously working features after making changes.</p>
-
-
-
-<p class="wp-block-paragraph">GenAI can help generate test scenarios, identify potential problems, and suggest ways to test an application. However, the developer remains responsible for evaluating whether the tests are meaningful and whether the application behaves as intended.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: After every change, test the new functionality and at least some previously working functionality. Do not rely exclusively on the AI&#8217;s claim that the change has been completed successfully.</p>
-
-
-
-<h4 class="wp-block-heading">3. Integrate Continuously: Protect What Already Works</h4>
-
-
-
-<p class="wp-block-paragraph">Adding functionality to an application is not independent of its existing components. Changes may introduce inconsistencies, break existing features, or create unintended consequences.</p>
-
-
-
-<p class="wp-block-paragraph">In professional software engineering, continuous integration refers to frequently integrating code changes and checking that the integrated software remains functional. For novice vibe coders, the principle can be adapted: integrate small changes into the working application and check that the application still operates as expected.</p>
-
-
-
-<p class="wp-block-paragraph">Maintaining versioned copies or backups of working versions is also important. When a change introduces a problem, the developer should be able to recover rather than risk losing the application or its functionality.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: Before making a substantial change, preserve a working version. After integrating the change, test the application as a whole, not just the newly added feature.</p>
-
-
-
-<h4 class="wp-block-heading">4. Listen to Feedback: Requirements Evolve</h4>
-
-
-
-<p class="wp-block-paragraph">Developers do not always know what an application needs to do at the outset. Requirements may emerge through interaction with the application, conversations with users, or the discovery of new problems.</p>
-
-
-
-<p class="wp-block-paragraph">Vibe coding makes it relatively easy to modify an application as new ideas emerge. Agile development provides a complementary perspective: these changes should be guided by feedback and purposeful evaluation, rather than by adding features indiscriminately.</p>
-
-
-
-<p class="wp-block-paragraph">When possible, invite potential users to interact with the application. Their feedback may reveal difficulties, missing functionality, or priorities that the developer had not considered.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: After each iteration, ask what the application does well, what is confusing, what is missing, and what should be addressed next.</p>
-
-
-
-<h4 class="wp-block-heading">5. Prioritize: Decide What Matters Most</h4>
-
-
-
-<p class="wp-block-paragraph">GenAI can suggest many additional features, improvements, and redesigns. The challenge is not simply to implement these suggestions but to decide which ones are worth implementing.</p>
-
-
-
-<p class="wp-block-paragraph">Agile development emphasizes prioritization based on value, needs, and constraints. A novice vibe coder can maintain a simple list of desired features, problems, and improvements, and use it to decide what to address in the next iteration.</p>
-
-
-
-<p class="wp-block-paragraph">Annick&#8217;s version 12 illustrates this principle. Ensuring that parents could retain their work became a priority because the consequences of losing it mattered more than simply adding another feature.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: Maintain a short list of possible improvements. Before implementing a suggestion, consider its value, urgency, risks, and impact on existing functionality.</p>
-
-
-
-<h4 class="wp-block-heading"><strong>6. Refactor: Improve Without Losing What Works</strong></h4>
-
-
-
-<p class="wp-block-paragraph">As an application evolves, its code and structure may become unnecessarily complicated. Earlier design decisions may no longer be the best ones, and functionality may be easier to maintain or implement through a different structure. Refactoring involves improving the internal structure of software without changing its intended functionality.</p>
-
-
-
-<p class="wp-block-paragraph">Vibe coders can ask GenAI to simplify code, reorganize components, or suggest alternative implementations. Refactoring can make an application easier to understand, maintain, and further develop. However, it may also inadvertently disrupt existing functionality, so changes should be introduced carefully and followed by testing.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: Periodically ask GenAI to review the application and suggest ways to simplify or reorganize it without changing its functionality. Implement refactoring incrementally, preserve a working version, and test that existing functionality still works as intended.</p>
-
-
-
-<h4 class="wp-block-heading">7. Develop Responsibly: Keep the Human in the Loop</h4>
-
-
-
-<p class="wp-block-paragraph">Developing an application involves responsibility beyond making it work. Applications may handle sensitive information, influence decisions, or affect people who depend on them.</p>
-
-
-
-<p class="wp-block-paragraph">Novice vibe coders should consider privacy, security, accessibility, usability, reliability, and the potential consequences of application failure. These considerations should not be postponed until the end of development.</p>
-
-
-
-<p class="wp-block-paragraph">GenAI can help identify potential risks and suggest mitigation strategies, but it cannot replace the developer&#8217;s responsibility to evaluate the application and the context in which it will be used.</p>
-
-
-
-<p class="wp-block-paragraph">Practical tip: At every iteration, ask not only whether the application works, but also whether it is appropriate, safe, understandable, and reliable enough for its intended use.</p>
-
-
-
-<h3 class="wp-block-heading">Vibe Coding with Confidence</h3>
-
-
-
-<p class="wp-block-paragraph">Generative AI lowers the barrier to building software, allowing anyone with an idea to create functional tools. Yet accessibility alone does not guarantee that an application is safe, reliable, or truly helpful to the people who use it.</p>
-
-
-
-<p class="wp-block-paragraph">Agile Vibe Coding bridges this gap. By pairing the speed of GenAI with lightweight Agile habits—iterating in small steps, testing continuously, listening to feedback, and prioritizing user safety—novice developers can bring structure to their creativity. As Annick’s journey shows, successful development is rarely about adding more features; it is about recognizing what matters most to users and taking responsibility for their experience.</p>
-
-
-
-<p class="wp-block-paragraph">Ultimately, Agile Vibe Coding is not about imposing rigid engineering rules on creative exploration. While AI helps generate the code, Agile principles help guide the decisions behind it, empowering a new generation of builders to create software with both confidence and care.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?w=350" alt="Orit Hazzan" class="wp-image-760168" srcset="https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2024/08/082624.BLOG_.Orit-Hazzan-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><strong><em>Orit</em> <em>Hazzan</em></strong><em>&nbsp;is a professor at Israel&#8217;s Technion’s Faculty of Education in Science and Technology. Her research focuses on computer science, software engineering, and data science education. Additional details about Hazzan’s professional work can be found on&nbsp;</em><a href="https://protect.checkpoint.com/v2/r02/___https:/orithazzan.net.technion.ac.il/___.YzJlOmJlaXRiZXJsOmM6b2ZmaWNlMzY1X2VtYWlsc19hdHRhY2htZW50OjlhNmJkYWNkNTAxNjEwYTJkOWU1N2VlMGI3ZDNhMDMwOjc6YjkwODo3ODI1MGYxZDlmMmEzN2MxMTlmOTliMzZlMDA2NjIwYmUyOTdmMzE3ZDg3ZjNjZjc5MDA5ODllYmQyODMxNjU2OnA6VDpG">her website</a><em>; her email is&nbsp;</em><a href="mailto:oritha@ed.technion.ac.il"><em>oritha@technion.ac.il</em></a><em>.&nbsp;</em><strong><em>&nbsp;</em></strong></p>
-
-
-
-<figure class="wp-block-image"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/12/Annick-Janson.120226.BLOG-350.jpg" alt="Annick Janson" class="wp-image-816747" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Annick-Janson.120226.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/12/Annick-Janson.120226.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/12/Annick-Janson.120226.BLOG-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><strong><em>Annick</em> <em>Janson</em></strong> <em>is a clinical psychologist and an associate at Victoria University of Wellington in New Zealand. Through her work with vulnerable families, she&nbsp;co-founded the Fast Track Inclusion Trust (</em><a href="http://www.ftitrust.org"><em>www.ftitrust.org</em></a><em>) and</em> <a href="http://www.nowandnext.org"><em>Now and Next</em></a> <em>programs facilitated with over 5,000 professionals, families, and youth in eight countries.&nbsp;Her email is</em> <a href="mailto:annick@ftitrust.org"><em>annick@ftitrust.org</em></a>.</p>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://cacm.acm.org/blogcacm/agile-vibe-coding-developing-software-responsibly-and-with-confidence/">Agile Vibe Coding: Developing Software Responsibly and With Confidence</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/blogcacm/agile-vibe-coding-developing-software-responsibly-and-with-confidence/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		      <dc:creator><![CDATA[Annick Janson]]></dc:creator>
-<post-id xmlns="com-wordpress:feed-additions:1">816210</post-id>	</item>
-		<item>
-		<title>Encouraging Autonomy In AI Agents</title>
-		<link>https://cacm.acm.org/opinion/encouraging-autonomy-in-ai-agents/</link>
-					<comments>https://cacm.acm.org/opinion/encouraging-autonomy-in-ai-agents/#respond</comments>
-		
-		<dc:creator><![CDATA[Kate Liapun]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 18:15:22 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Computing Applications]]></category>
-		<category><![CDATA[Computing Profession]]></category>
-		<category><![CDATA[Data and Information]]></category>
-		<category><![CDATA[Software Engineering and Programming Languages]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=816905</guid>
-
-					<description><![CDATA[<p>It’s better to have a checkpoint to gauge an agent's path than to have a quick outcome that is peppered with errors.</p>
-<p>The post <a href="https://cacm.acm.org/opinion/encouraging-autonomy-in-ai-agents/">Encouraging Autonomy In AI Agents</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[<article>
-<div class="body" lang="en">
-<section id="sec1" class="sec">
-<p id="p-1"><b>Kate Liapun<br /></b><b>How Human Approvals Make AI Agents More Autonomous<br /></b><b>DOI:</b> <strong>10.1145/3861061<br /></strong><a class="ext-link" href="https://bit.ly/4BwO8eW" data-jats-ext-link-type="uri"><strong>https://bit.ly/4BwO8eW</strong></a></p>
-<p id="p-5">The premise of the agentic AI argument was that humans could sit back and let AI handle repetitive tasks that were consuming someone’s time. This brought in greater efficiency and also allowed a worker to devote time and energies to tasks that required greater critical thinking and creativity. However, during my work as a data engineer at Dwelly—a U.K. proptech scaling through acquisitions—I came across a recurring issue that made me rethink my stance.</p>
-<p id="p-6">I’d been migrating client data from older estate agencies’ CRMs to that of Dwelly. The source CRM contained two fields, “lettings negotiator” and “property manager.” In the U.K. letting market, the first refers to the person handling the rental process, while the second manages the property after it has been let. These fields existed in our target system as well, and the AI proposed to map them. Since I was privy to conversations with the agency during onboarding, I remembered hearing an explanation that these fields were filled with wrong values since they hadn’t really been in use. With that in mind, I rejected the agent’s proposed mapping and told it to proceed with the rest, which it did correctly.</p>
-<p id="p-7">Although on surface such checkpoints might seem like they are taking away an agent’s autonomy, they do the opposite because one is more comfortable with an outcome they can trust. It’s better to have a checkpoint to gauge what path the agent is on and have complete, accurate results than to have a quick outcome that seems legitimate but is peppered with errors someone has to fish out later.</p>
-</section>
-<section id="sec2" class="sec">
-<h2 class="heading">What Would Have Happened Without the Checkpoint?</h2>
-<p id="p-8">Let’s consider what would happen if I hadn’t intervened. The agent would have proceeded with the mapping and the agency eventually would have discovered that the “lettings negotiator” and “property manager” values were wrong. Someone would then have had to trace the issue back and clean up the consequences of that data elsewhere. Multiply this across an entire migration and one can end up with operationally useless tables. Even worse, if the mistake is not caught those values may be used to make business decisions. So the job of the data engineer would have been doubled: operate the AI agent, trace its decisions, zero in on the mistake, let it run again, then double-check once more. That makes the argument of efficiency truly redundant.</p>
-<p id="p-9">I see this failure play out across different enterprises. An AI agent is tested in isolation and it works superbly. But once it is deployed into real-time operations, it simply becomes too costly to keep up with all the supervision, refinement, and expensive reasoning, as described in a McKinsey survey report.<a class="footnote-link xref xref-fn" href="#fn1" data-jats-rid="fn1" data-jats-ref-type="fn"><sup>a</sup></a> Gartner has also predicted<a class="footnote-link xref xref-fn" href="#fn2" data-jats-rid="fn2" data-jats-ref-type="fn"><sup>b</sup></a> that more than 40% of agentic AI projects will be canceled by the end of 2027 because of similar issues with rising costs, unclear value, and weak risk controls. The most thorough findings can be found in MIT’s Project NANDA<a class="footnote-link xref xref-fn" href="#fn3" data-jats-rid="fn3" data-jats-ref-type="fn"><sup>c</sup></a>, which looked at the state of AI in business and found through surveys that while AI adoption has been high, transformation has been rare because AI tools have not integrated well into existing workflows. I must rebut some of these arguments because working at a proptech, we are in fact using AI to optimize operations<a class="footnote-link xref xref-fn" href="#fn4" data-jats-rid="fn4" data-jats-ref-type="fn"><sup>d</sup></a> and enabling a sector like lettings with tech, which has allowed automation of maintenance and payments that, in turn, improve the operations of an industry notorious for its response time.</p>
-</section>
-<section id="sec3" class="sec">
-<h2 class="heading">Approval Changed What I Was Willing to Automate</h2>
-<p id="p-10">Without a checkpoint, I would be reluctant to let the agent delete or update the mappings because the consequences of that would simply be too high. With the approval in place, any time the agent approached a part that required business judgement, I could step in. I find this to be a more realistic and useful form of autonomy than simply allowing unrestricted action. As a recent paper on bounded autonomy<a class="footnote-link xref xref-fn" href="#fn5" data-jats-rid="fn5" data-jats-ref-type="fn"><sup>e</sup></a> makes the case, removing safeguards only creates hallucinated success whereas approval checkpoints create practical, complete results in fewer turns. They did so by creating twenty-five scenario trials spanning seven failure families. The evaluation was small and limited to the authors’ own application, so I would not generalize too far from it, but the results match what I have seen in practice: safeguards can improve the conditions under which an agent operates rather than simply slow it down.</p>
-</section>
-<section id="sec4" class="sec">
-<h2 class="heading">Approval Does Only Half of the Heavy Lifting</h2>
-<p id="p-11">It doesn’t all come down to an operator manually accepting or rejecting changes. The agent must operate through predefined database operations. By giving it a narrow set of tools, it can only lead to predefined outcomes that are considered safe. Therefore, an agent still has to decide from its given tool set and supply relevant values, but it cannot modify a database on its own. Even if an agent makes a bad call in this bounded architecture, it will not be catastrophic. Most agent failures are small actions that look alright locally but cause problems elsewhere, and this is exactly where narrow tools can help us. In sum, the approval step handles the business judgment, while the tool design handles the technical boundary. I would not trust either one by itself.</p>
-</section>
-<section id="sec5" class="sec">
-<h2 class="heading">The Two Different Failure Modes</h2>
-<p id="p-12">It’s important to distinguish the type of failure one is facing with agents. The CRM case showed me that not every case has the same cause. For example, in my case the issue was missing context. The agent could not know what the agency had told me because the information was absent from the system. Once I supplied that fact, the agent understood the correction and carried it through.</p>
-<p id="p-13">There are also cases where there is a reasoning-capacity problem. I ran into this problem when I asked the agent to compare several rows of data across ten columns and identify the underlying pattern. It struggled and sometimes could not identify it at all. This is supported by a RelationalFactQA study<a class="footnote-link xref xref-fn" href="#fn6" data-jats-rid="fn6" data-jats-ref-type="fn"><sup>f</sup></a> on retrieving relational facts from tables which concluded that performance deteriorated as the dimensionality of the requested output increased. On more complex relational outputs, the models evaluated in the study did not exceed roughly 25% factual accuracy. Such failures can only be resolved structurally. Tasks must be narrowed down, decomposed, or followed by an independent verification pass. If a model has exceeded its reasoning capacity, it will not benefit from greater context.</p>
-<p id="p-14">It is important to properly identify the type of failure because the conflation of them leads to bad system design. One could end up over-explaining to an agent that simply does not have the capacity to perform that task. Or one could end up over-engineering verification problems for an agent that just needed more context. In the end, automation is supposed to make operations smoother as long as we recognize what exactly we are working with.</p>
-</section>
-<section id="sec6" class="sec">
-<h2 class="heading">A Changed Approach</h2>
-<p id="p-15">As a data engineer, I used to do these mappings manually before there were AI agents. By building this agent, I saved a lot of time from repetitive tasks and could focus on other problems in the migration pipeline. But I have also become more deliberate about how much responsibility I give an agent. For the parts of the workflow where decisions can change due to business context, I always add human approval to them. I use scoped tools instead of giving the agent unfettered system access. I also recognize the type of failure problem I run into before prescribing a solution. Instead of simply pushing forward with expanding an agent’s scope, my approach is now to assess whether a system can contain the risk of an agent’s doing. This has proven to be a much more useful way for me to benefit from agentic efficiency while also ensuring the safety of the data we work with.</p>
-<p id="p-16"><b>Disclosure:</b> While this post is entirely written by me, I used AI to look up sources to back my data and challenge my thoughts. I assume the structure might be flagged for being similar to an output generated by an LLM. Also, most of the sources were provided to me by AI, which I then read by myself and incorporated into this post. Some sources I added on my own.</p>
-</section>
-<section id="sec7" class="sec"></section>
-</div>
-</article>
-<p>The post <a href="https://cacm.acm.org/opinion/encouraging-autonomy-in-ai-agents/">Encouraging Autonomy In AI Agents</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/opinion/encouraging-autonomy-in-ai-agents/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">816905</post-id>	</item>
 	</channel>
 </rss>
