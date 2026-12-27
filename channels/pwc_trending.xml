@@ -4,20 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Sun, 27 Dec 2026 19:00:00 GMT</lastBuildDate>
-    <item>
-      <title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</title>
-      <link>https://arxiv.org/abs/2612.41432</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41432</guid>
-      <description>Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.
-
-Authors: Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan
-
-Tasks: Procedural Generalization, Reasoning
-
-Code: https://github.com/mbzuai-oryx/LoopedWSP</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
+    <lastBuildDate>Sun, 27 Dec 2026 20:00:00 GMT</lastBuildDate>
     <item>
       <title>PixRenderer: VAE-Free Streaming Generative Reference Rendering</title>
       <link>https://arxiv.org/abs/2612.41443</link>
@@ -43,6 +30,136 @@ Tasks: Long Context
 
 Code: https://github.com/hashgrid-labs/kvbits</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</title>
+      <link>https://arxiv.org/abs/2612.41432</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41432</guid>
+      <description>Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.
+
+Authors: Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan
+
+Tasks: Procedural Generalization, Reasoning
+
+Code: https://github.com/mbzuai-oryx/LoopedWSP</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache</title>
+      <link>https://arxiv.org/abs/2612.35527</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.35527</guid>
+      <description>Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding. Adaptive reuse reuses a working set and triggers a correction only when the query shifts substantially, but faces two bottlenecks in large batches of distinct requests: (1) unaligned per-request corrections amplify batch-level correction rates sharply with batch size (13.98% to 83.50% from B=1 to B=32 at 15K in a ShadowKV-based adaptive port, and 15.87% to 88.97% at 60K in FreeKV); and (2) in FreeKV, speculative recall overlap with computation collapses from 71.50% (B=1) to 3.60% (B=32), exposing 96.40% of recall on the critical path. Meanwhile, adjacent queries select largely overlapping tokens, and retrieving every other step matches per-step top-1 predictions on 99.4% of decoding steps. We introduce StrideKV, which retrieves KV entries once every s steps on a fixed schedule shared across the batch. Retrieval steps select entries using the current query, while intervening steps reuse the GPU-resident working set across all requests simultaneously, eliminating selection, CPU-to-GPU transfer, and synchronization stalls. Across four models on 128K RULER and LongBench v2, StrideKV (s=2) matches ShadowKV accuracy closely (within 0.60 points on average on RULER and 0.34 points on LongBench v2), while improving A100 decoding throughput by 34.4-66.0% over ShadowKV across 60K-244K contexts and outperforming same-backend adaptations of LServe, TokenSelect, RefreshKV, and FreeKV by 4.5-26.2x at 60K (B=48).
+
+Authors: Bin Xiao, Yuanhao Guo, Li Yuan, Yonghong Tian, Weihao Yu
+
+Tasks: Long Context
+
+Code: https://github.com/iPPLab/StrideKV</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</title>
+      <link>https://arxiv.org/abs/2612.35593</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.35593</guid>
+      <description>Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.
+
+Authors: Chang Nie, Xiaoyu Liu, Yuhao Ji, Shaoqi Dong, Yuxuan Du, Chaoyou Fu
+
+Tasks: Computer Use Agents, Full-Duplex Spoken Dialogue, Image Understanding, Long-Horizon Agents, Omni models
+
+Code: https://github.com/MiG-NJU/MiniSkydive</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>States Before Pixels: Large-scale Text-to-Video Generation in Representation Space</title>
+      <link>https://arxiv.org/abs/2612.35523</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.35523</guid>
+      <description>Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with the higher dimensionality of video representations posing additional challenges. In this paper, we demonstrate that native video representations can serve as effective modeling targets for large-scale, open-domain text-to-video generation. Our approach, WorldFlow, separates world-state modeling from visual rendering: a text-conditioned flow model first generates latent world states directly in native V-JEPA space, and a second-stage flow model then renders these states into high-quality videos in VAE space. This design retains the learned semantic structure of pretrained video representations as the basis for generation, while allowing fine visual details to be synthesized in a space designed for reconstruction. To enable effective diffusion-transformer denoising in this high-dimensional representation space, we systematically study its geometry and prediction parameterization. We find that by conducting Riemannian flow matching on the native representation manifold with v-prediction, high-dimensional video representations can be effectively modeled without introducing additional compression. Extensive experiments demonstrate that WorldFlow achieves high-quality text-to-video generation. Beyond RGB, the same generated world states can be readily rendered into well-aligned multimodal outputs such as depth, optical flow, segmentation, and human pose. These results demonstrate the feasibility of generating unified world states containing appearance, semantics, geometry, and dynamics within a shared representation.
+
+Authors: Tianxing Wu, Yuanzheng Ci, Kaixin Ding, Xin Tao, Pengfei Wan, Ziwei Liu
+
+Tasks: Video generation, World Models
+
+Code: https://github.com/KlingAIResearch/WorldFlow</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</title>
+      <link>https://arxiv.org/abs/2612.37755</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.37755</guid>
+      <description>Do looped vision models need self-attention? No. One of the longstanding limitations of convolution is its local receptive field. While global self-attention allows distant parts of an image to interact in a single layer, a conventional ConvNet typically requires many layers to do the same. Looping offers a simple solution. By repeatedly applying the same local filters, the receptive field grows with every pass, with no additional layers or parameters. We introduce Looped ConvNeXt, a ConvNeXt V2 backbone in which we choose, stage by stage, how many distinct blocks to learn and how often to apply them. At comparable parameter counts, Looped ConvNeXt outperforms the strongest ViT we evaluate on ImageNet-1K at every pass count from one to six. At roughly 10 GFLOPs per image, our 12M-parameter model achieves 81.53% top-1 accuracy, compared with 79.50% for the looped ViT. Under DINO self-supervision, our 3.39M-parameter backbone achieves higher $k$-NN accuracy (67.72% vs. 66.66%) with 38% fewer inference FLOPs. For class-conditional ImageNet generation at $256 \times 256$, our 104M-parameter ConvNeXt outperforms a parameter-matched looped SiT both without classifier-free guidance (18.93 vs. 24.97) and with guidance (3.80 vs. 4.67).
+
+Authors: Chaohao Yang, Jin Hong Moon, Anand Bhattad
+
+Tasks: Image Classification, Image generation
+
+Code: https://github.com/louiscroix/looped-convnext</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Intellect-4</title>
+      <link>https://arxiv.org/abs/2612.35428</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.35428</guid>
+      <description>How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.
+
+Authors: Prime Intellect Team, Konstantin Ntounas, Mika Senghaas, Daniel Auras, Xuan-Phi Nguyen, Fares Obeid, Garrett Goon, Florian Brand, Seth Karten, Sebastian Müller, Elie Bakouch, Mario Sieg, Alex Zhang, Radhika Gaonkar, Eli Gottlieb, Kyle Wong, Parker Pettit, Anirudh Ravichandran, Brendan Rappazzo, Ilija Lichkovski, Hubert Pyskło, Christian Reetz, Will Brown, Damian Barabonkov, Stu Cao, Andrew Kirillov, Simon Kirsten, Aiman Ismail, Sai Krishna, Scott Cabrinha, Minh Hoang, Kevin Thomas, Chi McIsaac, Jannik Straube, Johannes Hagemann, Vincent Weisser, Sami Jaghouar
+
+Tasks: Agents, Coding Agents, Long-Horizon Agents, Reinforcement Learning, Safety and Grounding, Tool Calling, Web Search Agents
+
+Code: https://github.com/PrimeIntellect-ai/prime-agent</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Harness: One Agent Harness for Anything that Acts</title>
+      <link>https://arxiv.org/abs/2612.39739</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.39739</guid>
+      <description>Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The Harness, an open platform in which one harness turns a foundation model into a policy for any embodiment. Every decision is ordered code, then learned policy, then language model: the model writes programs that perceive, act, and check their own results; programs call learned action models as bounded skills; agent-written guards react at every step without querying the model; and a fixed shield checks every command. Models, skills, tools, embodiments, and benchmarks enter through configuration. In its Max setting, The Harness reaches 72.12 Score (64.58% SR) across all 34 non-Open RoboDojo tasks in four dimensions using compiled skill programs with SAM 3 perception and joint control, and achieves 59.4% success on OSWorld (+13.0 pp over 46.4% for the GUI policy alone). In Minecraft, starting from an empty inventory on an unseen seed with zero game commands, The Harness defeats the Ender Dragon in a single run in 46 min 02 s with zero deaths, with its reflex tree responding in 0.001 s median against 2.25 s for a median model reply.
+
+Authors: Sihan Xu, Zilin Wang, Hui Shen, Zhengjie Xu, Weiyang Jin, Yuwei Niu, Ye Li, Jiechen Zhang, Yinpei Dai, Yunhao Luo, Wenhao Chai, Xuweiyi Chen, Ziwei Liu, Stella X. Yu
+
+Tasks: Agents, Computer Use Agents, Harness Engineering, Long-Horizon Agents, Robotics
+
+Code: https://github.com/evolvinglmms-lab/the-harness</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents</title>
+      <link>https://arxiv.org/abs/2612.37516</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.37516</guid>
+      <description>Robot-Use Agents (RUAs) pair a foundation model with a software harness of code, skills, and memory, enabling iterative self-improvement through physical trial and error. Existing robotics benchmarks mainly compare models under one fixed harness or examine self-improvement within a single system, leaving open how competing harnesses transfer beyond their practice environments. We introduce RUA-Arena, a harness-centric benchmark for embodied recursive self-improvement that compares seven harnesses on three base models across four robots and eight indoor scenes, totaling 4,410 evaluation episodes drawn from 539 verified instances. Under a Practice rightarrow Freeze rightarrow Transfer protocol, six adaptive harnesses and a zero-shot baseline are evaluated across five targeted shifts in scene, object, task rule, instruction, and embodiment, plus a compositional split, under RGB-only observation and isolated verification. Our evaluations show that self-improvement transfers strongly on capable base models, where the best adaptive harness reaches 68.9% held-out success, but stalls on weaker ones. The leading harness also shifts across base models and under wall-clock time constraints. The project page and leaderboard are available at https://xwzhang221.github.io/RUA-Arena/.
+
+Authors: Xingwu Zhang, Jingyi Zhang, Yuxi Wei, Fan Feng, Duanyang Du, Changxu Wei, Zhiyu Zheng, Dongzhou Cheng, Xiaojuan Qi, Jiangning Zhang, Jiaxing Huang
+
+Tasks: Domain Generalization, Robotics
+
+Code: https://github.com/xwzhang221/RUA-Arena</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement</title>
+      <link>https://arxiv.org/abs/2612.35112</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.35112</guid>
+      <description>Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To address this, we present med-e1, a plugin library that pairs stepwise clinical skills with 15 tools for consulting 75 reference sources, and the evolution engine that built it through plugin-level recursive self-improvement. Specifically, a step proposer reads a task agent's sessions and edits the plugins, using sources that human supply on request, and validation tasks periodically decide whether the edited library is kept or rolled back. An outer proposer further revises the strategy that guides later step proposers, which lets the evolution mechanism evolve itself. The engine also guards against fitting plugins to individual tasks and isolates roles and services. Evolved with Qwen3.8-27B, med-e1 consistently improves the agent on MedXpertQA, HealthBench Professional, and MentalHealthBench over the same agent without plugins. The evolved plugins also transfer to base models from several other model families. These results show that integrating generalizable medical plugins is an effective way to improve the performance of medical agents. We release the engine and the plugin library, and hope to build an open ecosystem of action infrastructure for medical agents together with the community.
+
+Authors: Huihui Xu, Lei Chen, Pengcheng Chen, YiRong Chen, Zhongxing Chen, Ziyang Chen, Ye Du, Qi Duan, Huachen Gao, Shujian Gao, Yun Gu, Xiaolong Hu, Jinhai Huang, Changkai Ji, Yuanfeng Ji, Mingyang Jiang, Jialu Li, Kexin Li, Tianbin Li, Wei Li, Xiaomeng Li, Buwen Liang, Cheng Liang, Wenjian Lin, Xinyao Liu, Sisuo Lyv, Chenglong Ma, Yuanpeng Nie, Rui Ning, Yifan Qi, Xiaoxiao Qin, Zhiwei Shang, Jie Shi, Shanshan Song, Bowen Tan, Cheng Tang, Wenhao Tang, Hongqiu Wang, Shujun Wang, Siqi Wang, Zheng Wang, Jinxuan Xiahou, Xiaobin Xu, Jiangtao Yan, Qiujuan Yan, Mei Yang, Guoli Zhao, Ziyan Huang, Junjun He, Yizhou Yu
+
+Tasks: Agents, Harness Engineering, Healthcare &amp; Medical AI, Medical Question Answering
+
+Code: https://github.com/uni-medical/med-e1</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model</title>
+      <link>https://arxiv.org/abs/2612.38306</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.38306</guid>
+      <description>Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the model raises three questions. How much to model: only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it. When to look: only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out. What to keep: the model itself, which is persistent and stays with the scene, so later tasks start from what is already known. On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest robot-use agent with the same agent model, and takes 37% less time per episode. The gain holds with a weaker open-weights agent model, with which WorldRUA takes 58% fewer environment steps than the same baseline on LIBERO-PRO. Relative to the stronger model, the weaker one doubles the model calls but adds only a tenth more environment steps: its extra trial and error stays in the world model, off the robot. On a real dual-arm robot, the same system completes 8 of 12 trials across three multi-stage tasks without human intervention, against 5 for the best prior robot-use agent, and scene memory makes later tasks in a familiar scene 1.7x faster.
+
+Authors: Guangyang Wu, Zhibin Qin, Wenting Luan, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu
+
+Tasks: Agents, Coding Agents, Robotics, World Models
+
+Code: https://github.com/WURO-AI/WorldRUA</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Introducing OpenAI Voyager</title>
@@ -95,71 +212,6 @@ Code: https://github.com/evolvinglmms-lab/llava-onevision-2.5</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>States Before Pixels: Large-scale Text-to-Video Generation in Representation Space</title>
-      <link>https://arxiv.org/abs/2612.35523</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.35523</guid>
-      <description>Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with the higher dimensionality of video representations posing additional challenges. In this paper, we demonstrate that native video representations can serve as effective modeling targets for large-scale, open-domain text-to-video generation. Our approach, WorldFlow, separates world-state modeling from visual rendering: a text-conditioned flow model first generates latent world states directly in native V-JEPA space, and a second-stage flow model then renders these states into high-quality videos in VAE space. This design retains the learned semantic structure of pretrained video representations as the basis for generation, while allowing fine visual details to be synthesized in a space designed for reconstruction. To enable effective diffusion-transformer denoising in this high-dimensional representation space, we systematically study its geometry and prediction parameterization. We find that by conducting Riemannian flow matching on the native representation manifold with v-prediction, high-dimensional video representations can be effectively modeled without introducing additional compression. Extensive experiments demonstrate that WorldFlow achieves high-quality text-to-video generation. Beyond RGB, the same generated world states can be readily rendered into well-aligned multimodal outputs such as depth, optical flow, segmentation, and human pose. These results demonstrate the feasibility of generating unified world states containing appearance, semantics, geometry, and dynamics within a shared representation.
-
-Authors: Tianxing Wu, Yuanzheng Ci, Kaixin Ding, Xin Tao, Pengfei Wan, Ziwei Liu
-
-Tasks: Video generation, World Models
-
-Code: https://github.com/KlingAIResearch/WorldFlow</description>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement</title>
-      <link>https://arxiv.org/abs/2612.35112</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.35112</guid>
-      <description>Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To address this, we present med-e1, a plugin library that pairs stepwise clinical skills with 15 tools for consulting 75 reference sources, and the evolution engine that built it through plugin-level recursive self-improvement. Specifically, a step proposer reads a task agent's sessions and edits the plugins, using sources that human supply on request, and validation tasks periodically decide whether the edited library is kept or rolled back. An outer proposer further revises the strategy that guides later step proposers, which lets the evolution mechanism evolve itself. The engine also guards against fitting plugins to individual tasks and isolates roles and services. Evolved with Qwen3.8-27B, med-e1 consistently improves the agent on MedXpertQA, HealthBench Professional, and MentalHealthBench over the same agent without plugins. The evolved plugins also transfer to base models from several other model families. These results show that integrating generalizable medical plugins is an effective way to improve the performance of medical agents. We release the engine and the plugin library, and hope to build an open ecosystem of action infrastructure for medical agents together with the community.
-
-Authors: Huihui Xu, Lei Chen, Pengcheng Chen, YiRong Chen, Zhongxing Chen, Ziyang Chen, Ye Du, Qi Duan, Huachen Gao, Shujian Gao, Yun Gu, Xiaolong Hu, Jinhai Huang, Changkai Ji, Yuanfeng Ji, Mingyang Jiang, Jialu Li, Kexin Li, Tianbin Li, Wei Li, Xiaomeng Li, Buwen Liang, Cheng Liang, Wenjian Lin, Xinyao Liu, Sisuo Lyv, Chenglong Ma, Yuanpeng Nie, Rui Ning, Yifan Qi, Xiaoxiao Qin, Zhiwei Shang, Jie Shi, Shanshan Song, Bowen Tan, Cheng Tang, Wenhao Tang, Hongqiu Wang, Shujun Wang, Siqi Wang, Zheng Wang, Jinxuan Xiahou, Xiaobin Xu, Jiangtao Yan, Qiujuan Yan, Mei Yang, Guoli Zhao, Ziyan Huang, Junjun He, Yizhou Yu
-
-Tasks: Agents, Harness Engineering, Healthcare &amp; Medical AI, Medical Question Answering
-
-Code: https://github.com/uni-medical/med-e1</description>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Intellect-4</title>
-      <link>https://arxiv.org/abs/2612.35428</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.35428</guid>
-      <description>How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.
-
-Authors: Prime Intellect Team, Konstantin Ntounas, Mika Senghaas, Daniel Auras, Xuan-Phi Nguyen, Fares Obeid, Garrett Goon, Florian Brand, Seth Karten, Sebastian Müller, Elie Bakouch, Mario Sieg, Alex Zhang, Radhika Gaonkar, Eli Gottlieb, Kyle Wong, Parker Pettit, Anirudh Ravichandran, Brendan Rappazzo, Ilija Lichkovski, Hubert Pyskło, Christian Reetz, Will Brown, Damian Barabonkov, Stu Cao, Andrew Kirillov, Simon Kirsten, Aiman Ismail, Sai Krishna, Scott Cabrinha, Minh Hoang, Kevin Thomas, Chi McIsaac, Jannik Straube, Johannes Hagemann, Vincent Weisser, Sami Jaghouar
-
-Tasks: Agents, Coding Agents, Long-Horizon Agents, Reinforcement Learning, Safety and Grounding, Tool Calling, Web Search Agents
-
-Code: https://github.com/primeintellect-ai/verifiers</description>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model</title>
-      <link>https://arxiv.org/abs/2612.38306</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.38306</guid>
-      <description>Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the model raises three questions. How much to model: only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it. When to look: only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out. What to keep: the model itself, which is persistent and stays with the scene, so later tasks start from what is already known. On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest robot-use agent with the same agent model, and takes 37% less time per episode. The gain holds with a weaker open-weights agent model, with which WorldRUA takes 58% fewer environment steps than the same baseline on LIBERO-PRO. Relative to the stronger model, the weaker one doubles the model calls but adds only a tenth more environment steps: its extra trial and error stays in the world model, off the robot. On a real dual-arm robot, the same system completes 8 of 12 trials across three multi-stage tasks without human intervention, against 5 for the best prior robot-use agent, and scene memory makes later tasks in a familiar scene 1.7x faster.
-
-Authors: Guangyang Wu, Zhibin Qin, Wenting Luan, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu
-
-Tasks: Agents, Coding Agents, Robotics, World Models
-
-Code: https://github.com/WURO-AI/WorldRUA</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</title>
-      <link>https://arxiv.org/abs/2612.39766</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.39766</guid>
-      <description>Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/
-
-Authors: Yuxuan Zhang, Yiwen Xie, Haoxiang Cao, Shaoyong Li, Hao Zhang, Dingjie Song, Junwen Miao, Tianlin Qu, Xinyang Bai, Yuxuan Wu, Jiarong Liang, Songcheng Cai, Qiulin Shang, Qiqi Lin, Rui-Jie Zhu, Cong Wei, Ruoxi Ning, Ziyang Wu, Yubo Wang, Cheng Luo, Haowen Xue, Yanfu Chen, Yulin Qiu, Liya Zhu, Zonglin Wu, Yipeng Zhu, Xinrui Qin, Xiangchao Chen, Zelin Zhao, Zining Huang, Yueyang Wang, Zehao Jin, Wenlong Deng, Jingyuan Zhang, Mingyang Gao, Jingzhe Ding, Xingwei Qu, Jiajun Shi, Keming Wu, Ziyan Jiang, Weicheng Gu, Xian Wu, Xueguang Ma, Wentao Ma, Yi Lu, Yuyu Zhang, Jimmy Lin, Haodong Duan, Rui Meng, Ge Zhang, Dongfu Jiang, Wenhu Chen, Ping Nie, Shen Yan, Kelsey R. Allen
-
-Tasks: Agents, Code Generation, Coding Agents, Computer Use Agents, Long-Horizon Agents
-
-Code: https://github.com/TIGER-AI-Lab/WebsiteBench</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction</title>
       <link>https://arxiv.org/abs/2612.35478</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.35478</guid>
@@ -170,19 +222,6 @@ Authors: Xudong Jiang, Philipp Lindenberger, Paul-Edouard Sarlin, Silvano Gallia
 Tasks: 3D Reconstruction, 3D understanding, Camera Pose Estimation, Depth estimation, Image Matching
 
 Code: https://github.com/cvg/dmap</description>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?</title>
-      <link>https://arxiv.org/abs/2612.33947</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.33947</guid>
-      <description>Coding agents have made substantial progress in bug fixing and feature development, yet their ability to independently build complete, real-world software remains insufficiently evaluated. Existing benchmarks either rely on predefined codebases and specifications, restrict black-box reconstruction to CLI tools, or evaluate isolated UI rendering rather than complete end-to-end workflows. To close this gap, we introduce ProgramBench Pro, a benchmark of 37 mature applications spanning 5 categories: full-stack web, browser front-end, desktop document, desktop media, and terminal TUI. Agents explore reference software through a black-box interface and build an independent implementation within eight hours, without access to source code, feature lists, or hidden tests. Evaluation is organized into episodes, each covering one complete usage scenario: an agentic verifier judges frontend behavior, deterministic scripts check backend state, and an episode earns credit only if all of its checkpoints pass. Across 21 model-effort combinations of 11 frontier models, the best score is 69.1, and 7 models score below 35 at their best configurations, indicating that current models still fall well short of independently developing complete software. Further trajectory analysis and ablations show that models overlook complex behavioral variants, struggle to develop desktop applications that rely on visual interaction, and frequently misjudge remaining time and completion. Multi-agent orchestration that combines parallel exploration, distributed implementation, and differential verification improves behavioral coverage. Overall, ProgramBench Pro provides a unified benchmark for studying real-world application development, long-horizon planning, and reliable self-verification.
-
-Authors: Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang, Chengxing Xie, Wenyi Li, Zheng Jiang, Erle Zhu, Junxiao Yang, Bo Zhang, Mingyu Su, Mingju Gao, Yizhe Chi, Xiangyang Wang, Youjie Zheng, Kaicheng Yang, Tianwei Luo, Xinyu Liu, Hengchang Liu, Junhao Wang, Yuchen Fan, Bingxiang He, Cheng Qian, Shulin Tian, Sitian Tu, Haonian Ji, Huichi Zhou, Mengyue Yang, Lingrui Mei, Huaxiu Yao, Kaisen Yang, Calvin Xiao, Huan-ang Gao
-
-Tasks: Coding Agents, Long-Horizon Agents, Multi-Agent Systems
-
-Code: https://github.com/Einsia/ProgramBench-Pro</description>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -199,63 +238,30 @@ Code: https://github.com/Yuanhong-Zheng/proxyeditor</description>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Neutrino-2: Frontier 26B Reasoning in 4.8 GB</title>
-      <link>https://www.fermionresearch.com/research/neutrino-2/</link>
-      <guid isPermaLink="true">https://www.fermionresearch.com/research/neutrino-2/</guid>
-      <description>Neutrino-2 compresses a 26.4B looped reasoning model 11× down to 4.8 GB while keeping 98.8% of the official release's accuracy, running at over 100 tok/s (102.1 tok/s sustained) on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context in 6.3 GB of RAM with Fermion-KV.
+      <title>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</title>
+      <link>https://arxiv.org/abs/2612.39766</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.39766</guid>
+      <description>Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/
 
-Tasks: Long Context, Reasoning
+Authors: Yuxuan Zhang, Yiwen Xie, Haoxiang Cao, Shaoyong Li, Hao Zhang, Dingjie Song, Junwen Miao, Tianlin Qu, Xinyang Bai, Yuxuan Wu, Jiarong Liang, Songcheng Cai, Qiulin Shang, Qiqi Lin, Rui-Jie Zhu, Cong Wei, Ruoxi Ning, Ziyang Wu, Yubo Wang, Cheng Luo, Haowen Xue, Yanfu Chen, Yulin Qiu, Liya Zhu, Zonglin Wu, Yipeng Zhu, Xinrui Qin, Xiangchao Chen, Zelin Zhao, Zining Huang, Yueyang Wang, Zehao Jin, Wenlong Deng, Jingyuan Zhang, Mingyang Gao, Jingzhe Ding, Xingwei Qu, Jiajun Shi, Keming Wu, Ziyan Jiang, Weicheng Gu, Xian Wu, Xueguang Ma, Wentao Ma, Yi Lu, Yuyu Zhang, Jimmy Lin, Haodong Duan, Rui Meng, Ge Zhang, Dongfu Jiang, Wenhu Chen, Ping Nie, Shen Yan, Kelsey R. Allen
 
-Code: https://github.com/fermionresearch/collider</description>
+Tasks: Agents, Code Generation, Coding Agents, Computer Use Agents, Long-Horizon Agents
+
+Code: https://github.com/TIGER-AI-Lab/WebsiteBench</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache</title>
-      <link>https://arxiv.org/abs/2612.35527</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.35527</guid>
-      <description>Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding. Adaptive reuse reuses a working set and triggers a correction only when the query shifts substantially, but faces two bottlenecks in large batches of distinct requests: (1) unaligned per-request corrections amplify batch-level correction rates sharply with batch size (13.98% to 83.50% from B=1 to B=32 at 15K in a ShadowKV-based adaptive port, and 15.87% to 88.97% at 60K in FreeKV); and (2) in FreeKV, speculative recall overlap with computation collapses from 71.50% (B=1) to 3.60% (B=32), exposing 96.40% of recall on the critical path. Meanwhile, adjacent queries select largely overlapping tokens, and retrieving every other step matches per-step top-1 predictions on 99.4% of decoding steps. We introduce StrideKV, which retrieves KV entries once every s steps on a fixed schedule shared across the batch. Retrieval steps select entries using the current query, while intervening steps reuse the GPU-resident working set across all requests simultaneously, eliminating selection, CPU-to-GPU transfer, and synchronization stalls. Across four models on 128K RULER and LongBench v2, StrideKV (s=2) matches ShadowKV accuracy closely (within 0.60 points on average on RULER and 0.34 points on LongBench v2), while improving A100 decoding throughput by 34.4-66.0% over ShadowKV across 60K-244K contexts and outperforming same-backend adaptations of LServe, TokenSelect, RefreshKV, and FreeKV by 4.5-26.2x at 60K (B=48).
+      <title>ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?</title>
+      <link>https://arxiv.org/abs/2612.33947</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.33947</guid>
+      <description>Coding agents have made substantial progress in bug fixing and feature development, yet their ability to independently build complete, real-world software remains insufficiently evaluated. Existing benchmarks either rely on predefined codebases and specifications, restrict black-box reconstruction to CLI tools, or evaluate isolated UI rendering rather than complete end-to-end workflows. To close this gap, we introduce ProgramBench Pro, a benchmark of 37 mature applications spanning 5 categories: full-stack web, browser front-end, desktop document, desktop media, and terminal TUI. Agents explore reference software through a black-box interface and build an independent implementation within eight hours, without access to source code, feature lists, or hidden tests. Evaluation is organized into episodes, each covering one complete usage scenario: an agentic verifier judges frontend behavior, deterministic scripts check backend state, and an episode earns credit only if all of its checkpoints pass. Across 21 model-effort combinations of 11 frontier models, the best score is 69.1, and 7 models score below 35 at their best configurations, indicating that current models still fall well short of independently developing complete software. Further trajectory analysis and ablations show that models overlook complex behavioral variants, struggle to develop desktop applications that rely on visual interaction, and frequently misjudge remaining time and completion. Multi-agent orchestration that combines parallel exploration, distributed implementation, and differential verification improves behavioral coverage. Overall, ProgramBench Pro provides a unified benchmark for studying real-world application development, long-horizon planning, and reliable self-verification.
 
-Authors: Bin Xiao, Yuanhao Guo, Li Yuan, Yonghong Tian, Weihao Yu
+Authors: Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang, Chengxing Xie, Wenyi Li, Zheng Jiang, Erle Zhu, Junxiao Yang, Bo Zhang, Mingyu Su, Mingju Gao, Yizhe Chi, Xiangyang Wang, Youjie Zheng, Kaicheng Yang, Tianwei Luo, Xinyu Liu, Hengchang Liu, Junhao Wang, Yuchen Fan, Bingxiang He, Cheng Qian, Shulin Tian, Sitian Tu, Haonian Ji, Huichi Zhou, Mengyue Yang, Lingrui Mei, Huaxiu Yao, Kaisen Yang, Calvin Xiao, Huan-ang Gao
 
-Tasks: Long Context
+Tasks: Coding Agents, Long-Horizon Agents, Multi-Agent Systems
 
-Code: https://github.com/iPPLab/StrideKV</description>
+Code: https://github.com/Einsia/ProgramBench-Pro</description>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Scene-to-Scene Translation in 3D with Video Generative Priors</title>
-      <link>https://arxiv.org/abs/2612.36757</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.36757</guid>
-      <description>Scene-to-scene translation seeks to alter a 3D scene's appearance consistently across viewpoints, yet collecting paired multi-view editing data at scale remains a bottleneck. We present S2S3D, a unified framework that pairs an image editor for editing sparse anchor views with a shared video generative prior for multi-view propagation. Our key insight is that fitting edited anchors to a decolorized Gaussian scene casts multi-view propagation as geometry-conditioned video completion, enabling us to fine-tune the video prior only on unedited videos. Throughout generation, the Gaussian scene serves as an evolving spatial memory: with geometry fixed, it accumulates generated appearance across clips and renders updated views to condition subsequent clips. Finally, joint geometry and appearance fitting consolidates the generated video into a renderable scene. Without task-specific retraining, S2S3D matches specialized methods across artistic stylization, interior redesign, environmental changes, and lighting modification. Project Page: https://yuheng.ink/project-page/scene-to-scene/.
-
-Authors: Yuheng Liu, Xinke Li, Lingxiao Li, Ning Yu, Xiaohui Xie, Paul Debevec, Roshni Cooper, Yiwei Zhao
-
-Tasks: Style Transfer, Video Inpainting
-
-Code: https://github.com/yuhengliu02/scene-to-scene</description>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</title>
-      <link>https://arxiv.org/abs/2612.38977</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.38977</guid>
-      <description>When specialist models share a pretrained checkpoint, their weights reveal what changed but rarely which inputs depend on each change. Naive parameter averaging and weight-only objectives struggle when specialist updates overlap across domains and vary widely in norm, while activation-only regressions risk amplifying drift along poorly sampled directions. CalibFlow combines a weight-based proxy with prompt activations to identify where to match each specialist through alignment-adaptive mixing, and can include the pretrained model (Base) as a zero-target boundary domain on unlabeled general prompts. Width-normalized finite-time spectral flow preserves Base on the joint kernel and bounds drift in weakly constrained directions, while a restarted second pass from the same update gives greater weight to specialists with larger relative pilot errors. Across four pretrained base models spanning two architecture families and merging settings ranging from 4 to 16 experts, CalibFlow outperforms competitive baselines in both general-capability retention and specialist absorption without task-specific hyperparameter retuning.
-
-Authors: Yan Hong, Ziheng Peng, Yujie Zhou, Zhihao Chen, Jun Lan, Huijia Zhu, Weiqiang Wang, Jianfu Zhang
-
-Code: https://github.com/inclusionAI/Uni-merge</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ZONOS3-Small: Advanced TTS, ASR and Omni Model</title>
-      <link>https://www.zyphra.com/our-work/zonos3-small</link>
-      <guid isPermaLink="true">https://www.zyphra.com/our-work/zonos3-small</guid>
-      <description>Introducing ZONOS3-Small, a Mixture-of-Experts (MoE) audio-language model with 61 billion total parameters and 3.9 billion active. It handles text-to-speech (TTS), automatic speech recognition (ASR), and general audio understanding in a single model. ZONOS3-Small TTS provides a new state of the art for controllable TTS delivery allowing voice agents to understand and express themselves in more nuanced ways without giving up the benefits of cascaded systems. We are releasing ZONOS3-Small Apache 2.0 and are excited to see how it's used to advance human computer interaction!
-
-Tasks: Audio Captioning, Audio Generation, Audio understanding, Automatic Speech Recognition, Omni models, Speech-to-Speech, Speech Translation, Text-to-speech, Voice cloning
-
-Code: https://github.com/zyphra/zonos3-small</description>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
