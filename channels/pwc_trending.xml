@@ -4,7 +4,20 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Mon, 28 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <item>
+      <title>World2Code: Rethinking the Role of Video Diffusion in Code World Models</title>
+      <link>https://arxiv.org/abs/2612.41084</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41084</guid>
+      <description>Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. However, their reliance on detailed geometric proxies makes complex dynamics costly to model and often reduces video models to passive renderers. We introduce World2Code, a framework that integrates coarse-conditioned or freely generated video with inverse code world modeling to achieve both world controllability and generative flexibility. Our key idea is to leverage video models for world creation and dynamic event generation, while using executable code to maintain persistent states and govern causal interactions. Starting from a real-world, coarse-conditioned, or freely generated video, World2Code recovers an executable world with editable physical properties, interaction rules, and autonomous agent policies through geometric reconstruction, semantic reasoning, and physics-based verification. During world evolution, we introduce coarse-grained event proxies that allow video models to synthesize complex motions, interactions, and secondary effects without explicitly modeling every detail. Inspired by recursive self-improvement (RSI), we establish a feedback loop between video generation and inverse world modeling, progressively converting generated content into explicitly controllable world states. Qualitative results across diverse scenes demonstrate that World2Code transforms monocular videos into interactive 3D worlds supporting free exploration, causal interventions, and rich dynamic generation.
+
+Authors: Xuechen Wang, Yangguang Zhang, Yanming Yang, Bingshan Hu, Wenguan Wang, Weiwei Xu, CHI ZHANG
+
+Tasks: 3D Reconstruction, Agents, Video generation, World Models
+
+Code: https://github.com/westlake-agi-lab/world2code</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</title>
       <link>https://arxiv.org/abs/2612.40502</link>
@@ -16,6 +29,141 @@ Authors: Lucian Bicsi
 Tasks: Long Context
 
 Code: https://github.com/hashgrid-labs/kvbits</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
+      <link>https://arxiv.org/abs/2612.41456</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41456</guid>
+      <description>Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.
+
+Authors: Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai
+
+Tasks: 3D Reconstruction, 3D understanding, Camera Pose Estimation, Depth estimation, Spatial Understanding, Streaming Video Understanding
+
+Code: https://github.com/H-EmbodVis/Uspace</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Neutrino-2: Frontier 26B Reasoning in 4.8 GB</title>
+      <link>https://www.fermionresearch.com/research/neutrino-2/</link>
+      <guid isPermaLink="true">https://www.fermionresearch.com/research/neutrino-2/</guid>
+      <description>Neutrino-2 compresses a 26.4B looped reasoning model 11× down to 4.8 GB while keeping 98.8% of the official release's accuracy, running at over 100 tok/s (102.1 tok/s sustained) on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context in 6.3 GB of RAM with Fermion-KV.
+
+Tasks: Long Context, Reasoning
+
+Code: https://github.com/fermionresearch/collider</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</title>
+      <link>https://arxiv.org/abs/2612.38897</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.38897</guid>
+      <description>High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video bitstream to select the most active block at each spatial location across frames, ensuring full spatial coverage within a fixed visual token budget. During streaming inference, fork-and-commit duplex inference architecture allows the parent stream to continuously process incoming frames while a forked decoder generates a response, which is then committed to the parent stream's memory. With codec-based tokenization, OV2.5-9B outperforms Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks. On 10 benchmarks, it matches or exceeds Qwen3.5-9B's best score with a 2.3--24.1times reduction in visual token count. For streaming video understanding, OV2.5-9B achieves an overall score of 72.0 on OVO-Bench, outperforming MOSS-VL-11B (70.2). On RefSpatial-Bench, a spatial referring benchmark for robotics, OV2.5-9B surpasses Qwen3.5-9B by 21.4 points (61.4 vs. 40.0). At an input rate of 1 fps, fork-and-commit reduces peak frame delay during 2,048-token responses from 25.2s to 187ms. We release our code, data, and model weights to facilitate future research.
+
+Authors: Yin Xie, Yunyao Yan, Weisong Liu, Feilong Tang, Zijun Li, Kaicheng Yang, Yize Liu, Weiyang Jin, Xinjie Zhang, Xiaoyi Zhang, Xiangru Chen, Yifei Shen, Han Wang, Senqiao Yang, Ming Hu, Xiang An, Manyuan Zhang, Liangchen Liu, Ruqi Huang, Zheyu Yang, Zhangquan Chen, Yuwei Niu, Bin Qin, Zimin Ran, Sihan Xu, Zerui Chen, Xiuwei Zhao, Changrui Chen, Dehua Song, Keming Wu, De Song, Mengdi Xu, Zongyuan Ge, Ziwei Liu, Ziyong Feng, Jiankang Deng
+
+Tasks: Computer Use Agents, Image Understanding, Spatial Understanding, Streaming Video Understanding, Video Question Answering, Video Temporal Grounding, Video Understanding
+
+Code: https://github.com/evolvinglmms-lab/llava-onevision-2.5</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ALBUM: Asset Localization By Unified Matching</title>
+      <link>https://arxiv.org/abs/2612.39740</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.39740</guid>
+      <description>We introduce ALBUM, a feed-forward model for instance-level geometric reconstruction from multi-view RGB images, point prompts, and an asset library. Each reconstructed object is represented by a library asset placed in a shared scene coordinate frame using predicted 7-DoF pose (translation, rotation, and scale). The network unifies asset retrieval and layout estimation in one model for instance-level spatial understanding. The model aggregates multi-view visual and geometric features into a shared instance representation for asset retrieval and layout estimation. It matches this representation with candidate references to select an asset, then uses the selected asset's canonical references to estimate its layout. Inference requires no per-scene optimization, and scene and asset features can be reused across queries. This reference-based design allows users to replace the asset library at inference time without fine-tuning the model. To train the model, we augment existing datasets with 6,961 curated textured assets and 100K constructed scene layouts. On ALBUM-Bench, our method improves exact-asset recognition over retrieval baselines and layout accuracy over generative and pose-estimation baselines. On Scan2CAD, given ground-truth point prompts and scene-specific CAD candidates, our model achieves 42.7\% class-averaged and 48.4\% instance-averaged alignment accuracy. Qualitative results on Replica, 3D-FRONT, and ScanNet++ further demonstrate generalization to unseen scenes and assets with user-provided libraries. Project page: https://gaohchen.github.io/ALBUM
+
+Authors: Huachen Gao, Xin Zhang, Youjia Zhang, Sibo Wu, Wending Zhou, Binbin Liu, Anpei Chen
+
+Tasks: 3D Reconstruction, 6D Pose Estimation, Spatial Understanding
+
+Code: https://github.com/Inception3D/ALBUM</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs</title>
+      <link>https://arxiv.org/abs/2612.40750</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40750</guid>
+      <description>Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space O(N) latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space U from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage 3.14times (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by +7.59 dB. It speeds video up to 4.12times on NPU (and across all 3D routes on A800) with native compositing.
+
+Authors: Zihao He, Songhua Liu
+
+Tasks: Image generation, Video generation
+
+Code: https://github.com/RedRoman/unilatent</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PixRenderer: VAE-Free Streaming Generative Reference Rendering</title>
+      <link>https://arxiv.org/abs/2612.41443</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41443</guid>
+      <description>Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.
+
+Authors: Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin, Junchao Huang, Lutao Jiang, Yuchao Gu, Xin Wang, Mike Zheng Shou
+
+Tasks: Video generation
+
+Code: https://github.com/Enderfga/PixRenderer</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>LLM-jp-Live-v1: Japanese Full-duplex Spoken Dialogue Model</title>
+      <link>https://github.com/llm-jp/llm-jp-live-v1</link>
+      <guid isPermaLink="true">https://github.com/llm-jp/llm-jp-live-v1</guid>
+      <description>LLM-jp-Live-v1 is a full-duplex spoken dialogue model for Japanese. It is built on the Japanese large language model LLM-jp-4-8B-Instruct. While listening to the user's speech in 80 ms steps, it generates the system's text and speech at the same time, also in 80 ms steps. No external turn segmentation is needed: a single model handles backchannels, stopping when interrupted, and resuming when the user falls silent.
+
+Tasks: Full-Duplex Spoken Dialogue, Speech-to-Speech
+
+Code: https://github.com/llm-jp/llm-jp-live-v1</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DM1-Flash: Towards Dexterous Intelligence</title>
+      <link>https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</link>
+      <guid isPermaLink="true">https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</guid>
+      <description>Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision-language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm.
+
+Tasks: Robotics
+
+Code: https://github.com/dexmal/opendm</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Harness: One Agent Harness for Anything that Acts</title>
+      <link>https://arxiv.org/abs/2612.39739</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.39739</guid>
+      <description>Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The Harness, an open platform in which one harness turns a foundation model into a policy for any embodiment. Every decision is ordered code, then learned policy, then language model: the model writes programs that perceive, act, and check their own results; programs call learned action models as bounded skills; agent-written guards react at every step without querying the model; and a fixed shield checks every command. Models, skills, tools, embodiments, and benchmarks enter through configuration. In its Max setting, The Harness reaches 72.12 Score (64.58% SR) across all 34 non-Open RoboDojo tasks in four dimensions using compiled skill programs with SAM 3 perception and joint control, and achieves 59.4% success on OSWorld (+13.0 pp over 46.4% for the GUI policy alone). In Minecraft, starting from an empty inventory on an unseen seed with zero game commands, The Harness defeats the Ender Dragon in a single run in 46 min 02 s with zero deaths, with its reflex tree responding in 0.001 s median against 2.25 s for a median model reply.
+
+Authors: Sihan Xu, Zilin Wang, Hui Shen, Zhengjie Xu, Weiyang Jin, Yuwei Niu, Ye Li, Jiechen Zhang, Yinpei Dai, Yunhao Luo, Wenhao Chai, Xuweiyi Chen, Ziwei Liu, Stella X. Yu
+
+Tasks: Agents, Computer Use Agents, Harness Engineering, Long-Horizon Agents, Robotics
+
+Code: https://github.com/evolvinglmms-lab/the-harness</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video</title>
+      <link>https://sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515</link>
+      <guid isPermaLink="true">https://sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515</guid>
+      <description>SenseTime (0020.HK) has launched SenseNova Decision 4B, a lightweight, open-source multimodal decision-making model. The model can process text, images, and video and make decisions in milliseconds based on natural language instructions. Its applications include helping prevent AI agents from taking unintended actions, identifying specific moments in long videos and conducting product quality inspections.
+
+Tasks: Agents, Decision Making, Video classification, Video Temporal Grounding, Video Understanding, Visual Grounding
+
+Code: https://github.com/opensensenova/sensenova-decision</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>RSIBench: Can AI Agents Improve Their Own Harnesses?</title>
+      <link>https://arxiv.org/abs/2612.41450</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41450</guid>
+      <description>Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/
+
+Authors: Yuxuan Zhang, Haoxiang Cao, Weicheng Gu, Weichu Xie, Hao Zhang, Yiwen Xie, Zhishang Xiang, Junwen Miao, Dingjie Song, Zining Huang, Liya Zhu, Jiarong Liang, Cong Wei, Rui-Jie Zhu, Ruoxi Ning, Haohang Huang, Xuan Lu, Wenlong Deng, Jingzhe Ding, Yifu Luo, Zehao Jin, Zelin Zhao, Hao Yu, Shukai Liu, Siwei Wu, Zhiheng Lyu, Jiajun Shi, Yu Wang, Yueyang Wang, Yuxuan Wu, Jingyuan Zhang, Han Zhou, Penghui Du, Xingwei Qu, Haodong Duan, Ziyang Wu, Cheng Luo, Jun Feng, Yuyu Zhang, Mohan Zhang, Xiaoyu Shen, Yaxin Du, Chengyi Yang, Zhiling Yan, Yuwen Li, Haotian Luo, Xian Wu, Jiajun Wu, Shaoyong Li, Yipeng Zhu, Zhengkang Guo, Tuney Zheng, Jian Yang, Yuhao Wu, Chenghua Lin, Ge Zhang, Dongfu Jiang, Ping Nie, Rui Meng, Wenhu Chen, Shen Yan, Kelsey R. Allen
+
+Tasks: Coding Agents, Harness Engineering, Long-Horizon Agents
+
+Code: https://github.com/AgentExams/RSIBench</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -58,19 +206,6 @@ Code: https://github.com/facebookresearch/memor</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
-      <link>https://arxiv.org/abs/2612.41456</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41456</guid>
-      <description>Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.
-
-Authors: Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai
-
-Tasks: 3D Reconstruction, 3D understanding, Camera Pose Estimation, Depth estimation, Spatial Understanding, Streaming Video Understanding
-
-Code: https://github.com/H-EmbodVis/Uspace</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?</title>
       <link>https://arxiv.org/abs/2612.37522</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.37522</guid>
@@ -82,91 +217,6 @@ Tasks: Robotics
 
 Code: https://github.com/captain-robotics/mobile-manipulation-survey</description>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video</title>
-      <link>https://sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515</link>
-      <guid isPermaLink="true">https://sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515</guid>
-      <description>SenseTime (0020.HK) has launched SenseNova Decision 4B, a lightweight, open-source multimodal decision-making model. The model can process text, images, and video and make decisions in milliseconds based on natural language instructions. Its applications include helping prevent AI agents from taking unintended actions, identifying specific moments in long videos and conducting product quality inspections.
-
-Tasks: Agents, Decision Making, Video classification, Video Temporal Grounding, Video Understanding, Visual Grounding
-
-Code: https://github.com/opensensenova/sensenova-decision</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>PixRenderer: VAE-Free Streaming Generative Reference Rendering</title>
-      <link>https://arxiv.org/abs/2612.41443</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41443</guid>
-      <description>Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.
-
-Authors: Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin, Junchao Huang, Lutao Jiang, Yuchao Gu, Xin Wang, Mike Zheng Shou
-
-Tasks: Video generation
-
-Code: https://github.com/Enderfga/PixRenderer</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>World2Code: Rethinking the Role of Video Diffusion in Code World Models</title>
-      <link>https://arxiv.org/abs/2612.41084</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41084</guid>
-      <description>Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. However, their reliance on detailed geometric proxies makes complex dynamics costly to model and often reduces video models to passive renderers. We introduce World2Code, a framework that integrates coarse-conditioned or freely generated video with inverse code world modeling to achieve both world controllability and generative flexibility. Our key idea is to leverage video models for world creation and dynamic event generation, while using executable code to maintain persistent states and govern causal interactions. Starting from a real-world, coarse-conditioned, or freely generated video, World2Code recovers an executable world with editable physical properties, interaction rules, and autonomous agent policies through geometric reconstruction, semantic reasoning, and physics-based verification. During world evolution, we introduce coarse-grained event proxies that allow video models to synthesize complex motions, interactions, and secondary effects without explicitly modeling every detail. Inspired by recursive self-improvement (RSI), we establish a feedback loop between video generation and inverse world modeling, progressively converting generated content into explicitly controllable world states. Qualitative results across diverse scenes demonstrate that World2Code transforms monocular videos into interactive 3D worlds supporting free exploration, causal interventions, and rich dynamic generation.
-
-Authors: Xuechen Wang, Yangguang Zhang, Yanming Yang, Bingshan Hu, Wenguan Wang, Weiwei Xu, CHI ZHANG
-
-Tasks: 3D Reconstruction, Agents, Video generation, World Models
-
-Code: https://github.com/westlake-agi-lab/world2code</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</title>
-      <link>https://arxiv.org/abs/2612.37755</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.37755</guid>
-      <description>Do looped vision models need self-attention? No. One of the longstanding limitations of convolution is its local receptive field. While global self-attention allows distant parts of an image to interact in a single layer, a conventional ConvNet typically requires many layers to do the same. Looping offers a simple solution. By repeatedly applying the same local filters, the receptive field grows with every pass, with no additional layers or parameters. We introduce Looped ConvNeXt, a ConvNeXt V2 backbone in which we choose, stage by stage, how many distinct blocks to learn and how often to apply them. At comparable parameter counts, Looped ConvNeXt outperforms the strongest ViT we evaluate on ImageNet-1K at every pass count from one to six. At roughly 10 GFLOPs per image, our 12M-parameter model achieves 81.53% top-1 accuracy, compared with 79.50% for the looped ViT. Under DINO self-supervision, our 3.39M-parameter backbone achieves higher $k$-NN accuracy (67.72% vs. 66.66%) with 38% fewer inference FLOPs. For class-conditional ImageNet generation at $256 \times 256$, our 104M-parameter ConvNeXt outperforms a parameter-matched looped SiT both without classifier-free guidance (18.93 vs. 24.97) and with guidance (3.80 vs. 4.67).
-
-Authors: Chaohao Yang, Jin Hong Moon, Anand Bhattad
-
-Tasks: Image Classification, Image generation
-
-Code: https://github.com/louiscroix/looped-convnext</description>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Neutrino-2: Frontier 26B Reasoning in 4.8 GB</title>
-      <link>https://www.fermionresearch.com/research/neutrino-2/</link>
-      <guid isPermaLink="true">https://www.fermionresearch.com/research/neutrino-2/</guid>
-      <description>Neutrino-2 compresses a 26.4B looped reasoning model 11× down to 4.8 GB while keeping 98.8% of the official release's accuracy, running at over 100 tok/s (102.1 tok/s sustained) on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context in 6.3 GB of RAM with Fermion-KV.
-
-Tasks: Long Context, Reasoning
-
-Code: https://github.com/fermionresearch/collider</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>DM1-Flash: Towards Dexterous Intelligence</title>
-      <link>https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</link>
-      <guid isPermaLink="true">https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</guid>
-      <description>Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision-language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm.
-
-Tasks: Robotics
-
-Code: https://github.com/dexmal/opendm</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</title>
-      <link>https://arxiv.org/abs/2612.39846</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.39846</guid>
-      <description>We introduce Spatial Coding First Exam, a benchmark for evaluating the native spatial coding capabilities of vision-language models (VLMs) in metric space. The benchmark assesses the ability of VLMs to reconstruct real-world scenes as executable 3D programs across driving, indoor, and tabletop environments, jointly evaluating geometric, semantic, and visual fidelity. Our results show that GPT-6.3 Astra, given a single uncalibrated RGB image, outperforms all five evaluated dedicated depth models in both macro-average AbsRel and δ_1 across six datasets. To establish the practical relevance of spatial coding, we further conduct Sim2Sim2Sim and Real2Sim2Real experiments. Across all three simulated domains, depth-assisted reconstruction reduces mean geometric errors and improves aggregate downstream task success rates compared with RGB-only reconstruction. Real2Sim2Real further demonstrates that trajectories planned in reconstructed scenes can be successfully transferred to physical robotic manipulation tasks. These findings highlight the importance of metric-scale spatial coding for spatial understanding and embodied intelligence.
-
-Authors: Wanshui Gan, Jinghao Yan, Kaixu Chen, Xinyu Lian, Qiao Yu, Junjie Liu, Jinlong Jiang, Yingxiang Xu, Xueyuan Wei, Yixuan Yang, Xudong Xu, Peizhou Cao, Tao Lu, Linna Yin, Zhaoyang Lyu, Tianfan Xue, Bin Zhao, Chunhua Shen, Weinan Zhang
-
-Tasks: 3D Reconstruction, Depth estimation, Robotics, Spatial Understanding
-
-Code: https://github.com/ganwanshui/spatial-coding-first-exam</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Roll-JEPA: Compressing the World Without Losing Control</title>
@@ -183,78 +233,30 @@ Code: https://github.com/teee000/Roll-JEPA</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>JevBot: Embodied Decision Models as Efficient Robot-Use Agents</title>
-      <link>https://arxiv.org/abs/2612.38446</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.38446</guid>
-      <description>Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.
+      <title>ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</title>
+      <link>https://arxiv.org/abs/2612.37755</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.37755</guid>
+      <description>Do looped vision models need self-attention? No. One of the longstanding limitations of convolution is its local receptive field. While global self-attention allows distant parts of an image to interact in a single layer, a conventional ConvNet typically requires many layers to do the same. Looping offers a simple solution. By repeatedly applying the same local filters, the receptive field grows with every pass, with no additional layers or parameters. We introduce Looped ConvNeXt, a ConvNeXt V2 backbone in which we choose, stage by stage, how many distinct blocks to learn and how often to apply them. At comparable parameter counts, Looped ConvNeXt outperforms the strongest ViT we evaluate on ImageNet-1K at every pass count from one to six. At roughly 10 GFLOPs per image, our 12M-parameter model achieves 81.53% top-1 accuracy, compared with 79.50% for the looped ViT. Under DINO self-supervision, our 3.39M-parameter backbone achieves higher $k$-NN accuracy (67.72% vs. 66.66%) with 38% fewer inference FLOPs. For class-conditional ImageNet generation at $256 \times 256$, our 104M-parameter ConvNeXt outperforms a parameter-matched looped SiT both without classifier-free guidance (18.93 vs. 24.97) and with guidance (3.80 vs. 4.67).
 
-Authors: Tianshan Zhang, Arsh Chawla, Akira Zhao, Yue Yang, Hao Tang, Zeyu Zhang
+Authors: Chaohao Yang, Jin Hong Moon, Anand Bhattad
 
-Tasks: Computer Use Agents, Decision Making, Reinforcement Learning, Robotics
+Tasks: Image Classification, Image generation
 
-Code: https://github.com/AIGeeksGroup/JevBot</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate</title>
-      <link>https://arxiv.org/abs/2612.39353</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.39353</guid>
-      <description>We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable evaluation across diverse tasks. We validate Multivac-RSI across multimodal channels (text, image, video, and audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, and 3D simulators). Experiments spanning scientific discovery, computer use, embodied manipulation, and network optimization demonstrate both live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios.
-
-Authors: Guanxu Chen, Qihao Lin, Jingyi Yang, Xiaoya Lu, Xuhao Hu, Bo Zhang, Xia Hu, Zhuan Shi, Jing Shao
-
-Tasks: Computer Use Agents, Robotics
-
-Code: https://github.com/biuboomc/Multivac-RSI</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer</title>
-      <link>https://arxiv.org/abs/2612.37769</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.37769</guid>
-      <description>Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a player the model has not seen. We model the players as individual agents instead, each described by what he usually does and how well: a few statistics and ratings from his club seasons before the tournament. We test this on broadcast tracking of the 2022 FIFA World Cup. At every action on the ball we forecast the type of action, and for a pass the intended receiver, the height and the end point; for a carry, its end point. First, the network reads the scene: where every player is and how he moves, but not who he is. Then the descriptors are added, and each forecast gets its own set of them. In cross-validation over 44 matches and on ten held-out test matches, the descriptors improve the forecast of the action and of the receiver, and both improve even for players the model never saw in training. Broadcast tracking needs one more step: the provider's estimates of players outside the camera view use later frames. We replace them with an honest state, each unseen player standing where he was last seen, which recovers about two fifths of the leaked gain. Finally, a professional analyst judged every action in the 90 minutes of the World Cup final; where he would have chosen another action, the model is less sure of the player's choice too. The code is at https://github.com/andreyshelopugin/WhoIsOnThePitch.
-
-Authors: Andrei Shelopugin, Kirill Klem, Nikita Vasyukhin
-
-Code: https://github.com/andreyshelopugin/WhoIsOnThePitch</description>
+Code: https://github.com/louiscroix/looped-convnext</description>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>ZONOS3-Small: Advanced TTS, ASR and Omni Model</title>
-      <link>https://www.zyphra.com/our-work/zonos3-small</link>
-      <guid isPermaLink="true">https://www.zyphra.com/our-work/zonos3-small</guid>
-      <description>Introducing ZONOS3-Small, a Mixture-of-Experts (MoE) audio-language model with 61 billion total parameters and 3.9 billion active. It handles text-to-speech (TTS), automatic speech recognition (ASR), and general audio understanding in a single model. ZONOS3-Small TTS provides a new state of the art for controllable TTS delivery allowing voice agents to understand and express themselves in more nuanced ways without giving up the benefits of cascaded systems. We are releasing ZONOS3-Small Apache 2.0 and are excited to see how it's used to advance human computer interaction!
+      <title>Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</title>
+      <link>https://arxiv.org/abs/2612.39846</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.39846</guid>
+      <description>We introduce Spatial Coding First Exam, a benchmark for evaluating the native spatial coding capabilities of vision-language models (VLMs) in metric space. The benchmark assesses the ability of VLMs to reconstruct real-world scenes as executable 3D programs across driving, indoor, and tabletop environments, jointly evaluating geometric, semantic, and visual fidelity. Our results show that GPT-6.3 Astra, given a single uncalibrated RGB image, outperforms all five evaluated dedicated depth models in both macro-average AbsRel and δ_1 across six datasets. To establish the practical relevance of spatial coding, we further conduct Sim2Sim2Sim and Real2Sim2Real experiments. Across all three simulated domains, depth-assisted reconstruction reduces mean geometric errors and improves aggregate downstream task success rates compared with RGB-only reconstruction. Real2Sim2Real further demonstrates that trajectories planned in reconstructed scenes can be successfully transferred to physical robotic manipulation tasks. These findings highlight the importance of metric-scale spatial coding for spatial understanding and embodied intelligence.
 
-Tasks: Audio Captioning, Audio Generation, Audio understanding, Automatic Speech Recognition, Omni models, Speech-to-Speech, Speech Translation, Text-to-speech, Voice cloning
+Authors: Wanshui Gan, Jinghao Yan, Kaixu Chen, Xinyu Lian, Qiao Yu, Junjie Liu, Jinlong Jiang, Yingxiang Xu, Xueyuan Wei, Yixuan Yang, Xudong Xu, Peizhou Cao, Tao Lu, Linna Yin, Zhaoyang Lyu, Tianfan Xue, Bin Zhao, Chunhua Shen, Weinan Zhang
 
-Code: https://github.com/zyphra/zonos3-small</description>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait</title>
-      <link>https://arxiv.org/abs/2612.40074</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.40074</guid>
-      <description>Language models leave hidden traces of their traits in data that never mention them. These traces are usually described as statistical patterns with no semantic relation to the trait. Here we show that they carry what the trait means, and that the meaning can be read from the data. We told Qwen3-4B and Llama-3.2-3B that they love one of 28 animals and asked them only to continue lists of three-digit numbers. The heavier the animal, the larger the numbers (r = 0.69 and 0.63 with log body weight). With no animal named, huge things raised the numbers and tiny things lowered them, and emotions, colours and weather were ordered by their warmth and intensity. A preference trained into the weights left a distinct trace for each animal but no order by weight. The order comes from knowledge that the models already hold. In their vocabulary, animal names lie by weight between the words for small and for big things. The sentence about the animal moves the model's state along this axis, and in the last layers the state turns toward large numbers. In Qwen this step passes through a few late attention heads, whereas in Llama the signal arrives by mid-network and the last MLP writes most of it. The same traits showed other sides in other symbols, the order from small to large in clothing sizes and the first letter of the name in DNA-like strings. Output that looks unrelated to a trait can thus say what the trait is about, in the terms that its symbols allow.
+Tasks: 3D Reconstruction, Depth estimation, Robotics, Spatial Understanding
 
-Authors: Keuntae Kim, Beomseok Lee, Yong Suk Choi
-
-Tasks: Language Modeling
-
-Code: https://github.com/kkt94/trait-meaning</description>
+Code: https://github.com/ganwanshui/spatial-coding-first-exam</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation</title>
-      <link>https://arxiv.org/abs/2612.37032</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.37032</guid>
-      <description>Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch-AoE unifies this supervision using measured geometry and touch. We define the Ego Hand Interface (EHI) to represent hand pose, a surface interaction field (SIF), contact, and relative tactile response on a shared hand mesh. We introduce FeelFormer, a model that jointly predicts these fields for both hands from four consecutive RGB frames and camera intrinsics. We train it using hand poses, object motion capture, and tactile glove measurements synchronized with egocentric video. Our public evaluation spans 14 datasets. Bidirectional appearance pairing and regional contrastive learning reduce aligned joint error by 2.0 mm on real gloved video and raise response cIoU by 9.0 percentage points on edited bare-hand video. FeelFormer improves response vIoU over tactile specialists. Two high-precision systems provide geometry and touch for Touch-AoE GT. Qualitative examples on in-the-wild egocentric video show FeelFormer generalizing to novel objects in unseen scenes. We validate the transferability and scaling effects of FeelFormer Annotations for tactile forecasting on a physical dexterous hand. We publicly release FeelFormer, Touch-AoE GT, and FeelFormer Annotations.
-
-Authors: Yifan Yang, Yanlin Jin, Bowen Yang, Yunliang Wang, Zishuo Li, Zhaowen Zhou, Changtao Miao, Zhao Zhang, Qun Zhang, Yingtian Xu, Bo Zhang, Zhe Li, Kai Zhu
-
-Tasks: 3D Pose Estimation, Egocentric Vision, Robotics
-
-Code: https://github.com/ant-research/Touch-AoE</description>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
