@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org/</link>
 	<description></description>
-	<lastBuildDate>Tue, 29 Dec 2026 18:17:09 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 29 Dec 2026 20:32:12 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,136 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>Your Benchmark Is Not Your Book of Business</title>
+		<link>https://cacm.acm.org/blogcacm/your-benchmark-is-not-your-book-of-business/</link>
+					<comments>https://cacm.acm.org/blogcacm/your-benchmark-is-not-your-book-of-business/#respond</comments>
+		
+		<dc:creator><![CDATA[Venkata Krishna Sai Neelisetti]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 20:25:46 +0000</pubDate>
+				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
+		<category><![CDATA[Computing Applications]]></category>
+		<category><![CDATA[Computing Profession]]></category>
+		<category><![CDATA[Data and Information]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?p=816646</guid>
+
+					<description><![CDATA[<p>You don't need a massive eval set; you need an honest one.</p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/your-benchmark-is-not-your-book-of-business/">Your Benchmark Is Not Your Book of Business</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">My initial <em>BLOG@CACM</em> post argued you should <a href="https://cacm.acm.org/blogcacm/fix-the-dropdown-before-you-deploy-the-model/">fix the dropdown</a> before deploying a model. In the second, I wrote about what breaks after a GenAI tool <a href="https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/">is released</a>. Underneath both is a question I&#8217;ve elided: how do you know the model is good enough to ship in the first place?</p>
+
+
+
+<p class="wp-block-paragraph">The answer tends to be the same in most organizations. Take a look at a public leaderboard, grab the model in the top few, run through a handful of examples, and you&#8217;re good to go. Why not? Leaderboards are public, comparable, and for the most part free. But a leaderboard measures how well a model answers someone else&#8217;s questions. Your claims tool only cares about yours.</p>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re embedding an LLM into an insurance process, the most important thing you will build is not the prompt, nor the retrieval system; it will be your own evaluation set.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Why the Leaderboard Can&#8217;t Pick for You</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Public benchmarks excel at one thing: eliminating models. They are far less adept at establishing a model for a given task. There are three reasons for this.</p>
+
+
+
+<p class="wp-block-paragraph">The first problem is saturation. Consider <a href="https://en.wikipedia.org/wiki/MMLU">MMLU</a>, the 57-subject multiple choice test that is still cited in model announcements. Its authors found human expert-level performance to be approximately 89.8%, and high-end models cluster ever more closely around that number. When the top tier of models are differentiated by less than a decimal place, ranking is a poor signal.</p>
+
+
+
+<p class="wp-block-paragraph">The second problem is leakage. Benchmarks are public and the bulk of model training data is also publicly accessible. When researchers constructed a private, fresh instance of <a href="https://www.honeyhive.ai/learn/truthfulqa">TruthfulQA</a>, models regressed as much as 16 percentage points on the private instance relative to the public one. A different group discovered benchmark pollution leading to 14% accuracy inflation. High benchmark performance signifies competence; it can also suggest models have participated in benchmark leakage.</p>
+
+
+
+<p class="wp-block-paragraph">And the third problem, which is our primary concern: the shape of work tested by benchmarks isn&#8217;t the work we want them to do. A benchmark question is typically short, self-contained, with a single answer. Real-world tasks are long form; a question comes bundled with a lengthy file, contradictory assertions, an endorsements heavy policy document, a state regulation that upends the entire thesis. And oftentimes the proper answer to a question is &#8220;the file is silent,&#8221; an answer rarely rewarded by benchmarks.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>What a Useful Insurance Eval Set Looks Like</strong></p>
+
+
+
+<p class="wp-block-paragraph">No, you don&#8217;t need a massive eval set; you need an honest one. A couple hundred well-labeled cases will instruct you far more than multiple thousands of sloppily labeled cases. Here&#8217;s what I&#8217;d do to make one:</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Sample, don&#8217;t curate</strong>. Randomly pull cases across lines of business, states, and claim types so the sample resembles your overall book. Then enrich the dataset with more challenging material: files that have gone to litigation, multi-party claims, large catastrophe losses, files with handwritten notes, <a href="https://www.investopedia.com/terms/f/first-notice-loss-fnol.asp">FNOLs</a> that are not in English. If your dataset only contains files that are straightforward to classify, it will only tell you about those types of files.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The users of the dataset should define the labels</strong>, not the data team trying to infer what a high-quality response might be, but senior adjusters and case examiners. When two experts disagree on a case, flag the case and the disagreement. Such flags indicate real ambiguity in the case, as opposed to errors in the predictive model.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Include cases without answers.</strong> There should be instances where the correct label is &#8216;this information is not available in the file.&#8217; Using these cases helps you evaluate if the model will leave blank or use a default value.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Keep it private, keep it fresh.</strong> Hold the eval set like exam keys. You wouldn&#8217;t paste exam keys into a vendor&#8217;s sandbox or a public workflow, right? They are data, and compromised data measures nothing. Rotate a portion quarterly, mixing in recent cases from adjusters&#8217; overrides, that post&#8217;s feedback loop, in eval.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Version the data like code.</strong> Use specific versions for each model, prompt, or retrieval change. Without versions, you&#8217;ll never know if a better score came from a smarter model or a more lenient test.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Score What Actually Costs You</strong></h3>
+
+
+
+<p class="wp-block-paragraph">A single accuracy number treats all errors equally; in insurance, they&#8217;re not. A model saying &#8220;I&#8217;m stumped by this file&#8221; has already cost you a couple minutes. A model confidently mis-answering a coverage question is how you&#8217;ll end up with a lawsuit. I&#8217;d be more granular and consider a few factors.</p>
+
+
+
+<p class="wp-block-paragraph">Separate confidently-wrong from &#8220;uneducated guess,&#8221; the former being vastly worse. Check the grounding: facts need to be linked to pages, or to lines in the file. An answer with no corresponding citation fails. Run each case a few times; for answers that flip, and are consistent in answer, wait for your adjusters.</p>
+
+
+
+<p class="wp-block-paragraph">Then drill into the results. Don&#8217;t just look at the average score; break it out by line of business, by state, and by claim type. A model might perform well on average, but be egregiously wrong on a particular state&#8217;s intricacies or a particular kind of loss, and you&#8217;ll hear from that specific segment.</p>
+
+
+
+<p class="wp-block-paragraph">I would use an LLM to grade an LLM. For long, open-ended responses, it&#8217;s really the only scalable approach; but don&#8217;t be lazy. Test your grader against a set of human-graded examples before settling on it, and continue to test it periodically. An un-calibrated grader will spew a ton of confidence without any basis.</p>
+
+
+
+<p class="wp-block-paragraph">You&#8217;re not trying for a single metric. You&#8217;re trying for a map of the model&#8217;s territory: where it&#8217;s safe to operate, where a human oversight is needed, and where it should be kept out altogether.</p>
+
+
+
+<h3 class="wp-block-heading"><strong><br></strong><strong>The Short Version</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Leaderboards can suggest which models are worth a look, but it&#8217;s your own eval set that will let you sleep at night when an inspector, a claimant, or your own adjuster asks you why it said what it said. Building this set is slow, unglamorous work. It&#8217;s also the nearest thing to a real competitive advantage in this space because no one can download it.</p>
+
+
+
+<p class="wp-block-paragraph">So my question to all who are trialing LLMs in insurance: how large is your eval set and who labels it?</p>
+
+
+
+<p class="wp-block-paragraph"><br><strong>Disclosure</strong>: Generative AI tools were used in the preparation of this blog post to assist with language refinement and editorial improvements. The author reviewed and revised the content and takes full responsibility for the accuracy, originality, and final presentation of the post&#8217;s content.<br><br></p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?w=350" alt="Venkata Krishna Sai Neelisetti" class="wp-image-814496" srcset="https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em><strong>Venkata Krishna Sai Neelisetti</strong> is a Generative AI Product Analyst at a large property and casualty insurer based in the U.S. The views expressed in this post are solely his own. Examples have been anonymized to remove references to the insurer.</em></p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/your-benchmark-is-not-your-book-of-business/">Your Benchmark Is Not Your Book of Business</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/blogcacm/your-benchmark-is-not-your-book-of-business/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">816646</post-id>	</item>
+		<item>
 		<title>A DOCX Export Can Leave Collaboration State Behind</title>
 		<link>https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/</link>
 					<comments>https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/#respond</comments>
@@ -89,7 +219,7 @@
 
 
 
-<figure class="wp-block-image"><img fetchpriority="high" decoding="async" width="2000" height="1188" src="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg" alt="Figure, AWms DOCX " class="wp-image-817554" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg 2000w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=300,178 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=768,456 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1024,608 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1536,912 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1600,950 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=620,368 620w" sizes="(max-width: 2000px) 100vw, 2000px" /></figure>
+<figure class="wp-block-image"><img decoding="async" width="2000" height="1188" src="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg" alt="Figure, AWms DOCX " class="wp-image-817554" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg 2000w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=300,178 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=768,456 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1024,608 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1536,912 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1600,950 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=620,368 620w" sizes="(max-width: 2000px) 100vw, 2000px" /></figure>
 
 
 
@@ -212,7 +342,7 @@
 
 
 
-<figure class="wp-block-image"><img decoding="async" width="1700" height="659" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg" alt="Singh, Figure 1, Multiagent tax" class="wp-image-817498" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=300,116 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=768,298 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1024,397 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1536,595 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1600,620 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=620,240 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="1700" height="659" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg" alt="Singh, Figure 1, Multiagent tax" class="wp-image-817498" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=300,116 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=768,298 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1024,397 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1536,595 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1600,620 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=620,240 620w" sizes="auto, (max-width: 1700px) 100vw, 1700px" /></figure>
 
 
 
@@ -1160,73 +1290,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">816912</post-id>	</item>
-		<item>
-		<title>Do We Need Machines That Ask Why?</title>
-		<link>https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/</link>
-					<comments>https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/#respond</comments>
-		
-		<dc:creator><![CDATA[Yoav Wald]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 15:55:26 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=815551</guid>
-
-					<description><![CDATA[<p>Problems that appear to demand causal reasoning are often resolved by scaling data or improving data-driven methods.</p>
-<p>The post <a href="https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/">Do We Need Machines That Ask Why?</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[<article>
-<div class="body" lang="en">
-<section id="sec1" class="sec">
-<p id="p-1"><i>“We think we do not have knowledge of a thing until we have grasped its why, that is to say, its cause.” —</i>Aristotle, <em>Physics</em></p>
-<p id="p-2">Many have emphasized causality as central to human thought. Causal inference, the scientific discipline that studies cause-effect relations has driven advances in medicine, economics, and public policy. However, surprisingly, it has played little role in recent progress in machine learning and AI. We have built machines that can converse naturally and follow subtle requests, such as locating tailored quotes to begin Opinion columns,<a class="footnote-link xref xref-fn" href="#FNa" data-jats-rid="FNa" data-jats-ref-type="fn"><sup>a</sup></a> even though most of the causal understanding they have comes indirectly from imitating how humans write. This raises the question of whether causality needs to play a role in AI at all.</p>
-<p id="p-3">In this Opinion column, we argue that problems that appear to demand causal reasoning are often resolved by scaling data or improving data-driven methods. For now, these approaches tend to yield higher returns than encoding causal structure, especially in domains such as vision and language where data is abundant. However, causal thinking is already indispensable in key areas of AI: when the cost of data is high, when mistakes carry serious consequences, or when human knowledge must be injected to guide generalization. To make causal reasoning broadly useful, we must learn to document what causal knowledge matters and develop tools to integrate it into model development at scale.</p>
-</section>
-<section id="sec2" class="sec">
-<h2 class="heading">Data vs. Knowledge in the Generalization Problem</h2>
-<p id="p-4">To weigh in on whether “operationalizing” ideas from causality can benefit AI, we should understand what type of capabilities are expected to improve by such efforts, and what type of technical solutions are developed within this framework. Researchers have written extensively about what causality can offer AI in general,<a class="reference-link xref xref-bibr" href="#B13" data-jats-ref-type="bibr" data-jats-rid="B13"><sup>13</sup></a> and in specific application domains like medicine.<a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a> Causal language is enthusiastically adopted in the explainable AI community, where researchers understood the value of showing how interventions on features affect the model&#8217;s output instead of showing which features simply correlate with them.<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a> These days it is central to the mechanistic interpretability subfield of explainable AI.<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a> In this Opinion column, however, we discuss whether causality should play a role in developing models. We focus on the problem of ensuring AI predictions remain accurate beyond their training data as a case study, and hold that variations of the takeaways apply to other problems involving AI and causality. For the purpose of this column, we consider a broad definition of what it means to use causal thinking in AI. It includes either supplying an AI directly with causal knowledge, for example, graph structures that entail sets of causal statements of the form “A listens to B” such as smoking affects lung cancer; or with statistical rules following from causal models that humans have. For instance, knowing that children of the same parents tend to have more similarities than people who are not related. We will discuss more concrete examples from AI in what follows.</p>
-<p id="p-5"><b>The generalization problem.</b> Today&#8217;s machine learning systems are often described as correlation machines or stochastic parrots, which are purely data-driven. Undesired behaviors that can be attributed to their data-driven nature were commonly observed through their development, and insights gleaned from them motivated better machine learning algorithms that try to go beyond the observed data. For example, research dating back to the 1990s showed risk prediction models trained on data from the ICU predicts patients with asthma as having lower risk for pneumonia.<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> This pattern exists in the data since asthma patients are treated more aggressively to prevent pneumonia, but it is a poor decision to act upon these predictions and deprioritize the treatment of asthma patients. Throughout the late 2010s, simple and intuitive examples of this type of spurious correlations were still quite common. The first row of Figure <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">1</a> shows an example from<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> where the state-of-the-art object recognition system at the time fails to detect a cow since it is on the beach, whereas the development dataset mainly had images taken at geographical locations where cows appear on grassy backgrounds.</p>
-<figure id="F1" class="fig" data-jats-position="float">
-<div class="image-container"><img decoding="async" class="graphic" title="Figure. 1. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3808234_fig01_753cd1.jpg" alt="" data-image-id="F1" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure. 1. </span> <span class="p">Failure examples related to spurious correlations and invariance, that were naturally solved by advancing non-causal approaches. Cow image from Beery et al.;<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> camel images generated using AI.</span></p>
-<div class="figcaption-footer"> </div>
-</figcaption></figure>
-<p id="p-7">Causality, whether in the form of potential outcomes framework or Pearl&#8217;s structural causal models, provides a formal language to describe how the world changes under interventions. Surely, a system with appropriate causal knowledge will be able to anticipate that risk levels of asthma patients will change if we de-prioritize them in our treatment policy, and that foreground object detection should be invariant to the background of the image. This type of intuition prompted the development of more interpretable, and more robust-to-interventions models, respectively.</p>
-<p id="p-8">There are many ways to introduce causal knowledge into a system. Asking experts, such as doctors in the pneumonia risk prediction example, to describe their knowledge in some formal or natural language, and provide this description as context to a machine learning algorithm; Partitioning the existing data into environments where correlations, such as between background and animal, change across groups (for example, different geographic regions). Instability flags these links as spurious, and specialized learning algorithms can be designed to produce prediction rules that rely only on stable correlations;<a class="reference-link xref xref-bibr" href="#B14" data-jats-ref-type="bibr" data-jats-rid="B14"><sup>14</sup></a> or developing techniques that generate synthetic data, possibly with the help of generative AI, to create a dataset where the spurious correlation between the object and background is broken. For example, creating images of the same animal with various backgrounds.</p>
-<p id="p-9">Although these approaches to introducing causal knowledge seem compelling, the empirical results are often mixed. In deep learning, there are many considerations that go into producing a model, and they often have a larger effect on generalization to new scenarios than using one of the specialized causally motivated techniques. We further expand on this point.</p>
-<section id="sec3" class="inline-headings-section">
-<p data-jats-content-type="inline-heading"><strong>The Overwhelming Success of Data and Optimization.</strong>  Let us look at a few simple examples of generalization failures due to spurious correlations from the literature, described in Figure <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">1</a>, all were solved without appealing to causal thinking.</p>
-<p id="p-11">The cow-on-the-beach example discussed earlier could be solved by training on more diverse datasets. As expected, running the example image in the table through the same AI platform used in Beery et al. <a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> who documented this mistake, we see that cow is among the top labels.<a class="footnote-link xref xref-fn" href="#FNb" data-jats-rid="FNb" data-jats-ref-type="fn"><sup>b</sup></a></p>
-<p id="p-12">The second row of Figure <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">1</a> is an example used by one of the authors in a late-2024 tutorial. Camels live primarily in arid deserts, but in snowy regions such as the Gobi desert, only two-humped camels are found, making one-humped camels in snow rare in training data. At the time, asking AI systems to generate a one-humped camel in snow resulted in a two-humped camel, likely due to the correlation between snowy backgrounds and two-humped camels. Fast forward a few months, when most systems changed how they integrate text and images, and these errors became much less frequent. Earlier systems learned to match compressed representations of images with compressed representations of text; newer systems process text and images together as a unified sequence from the start. This demonstrates that even when some images are rare, architectural advances unrelated to causal reasoning or invariance can increase data efficiency and generalize better.</p>
-<p id="p-13">Finally, let us consider a problem from Lewis and Mitchell<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> concerning failure modes of LLMs in what the authors call “counter to data” reasoning. The LLM is presented with a transformation <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mi>m</mi><mi>n</mi><mi>o</mi><mo>→</mo><mi>k</mi><mi>m</mi><mi>n</mi><mi>o</mi></mrow></math></span>, that is, the first letter is shifted one letter backward in the alphabet, and is requested to perform this transformation on another sequence, for example, <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mi>r</mi><mi>s</mi><mi>t</mi><mo>→</mo><mo>?</mo></mrow></math></span>. The authors prompted LLMs to solve the task using a permuted alphabet. Arguably, understanding alphabets should enable a machine to answer questions involving such permutations. LLMs failed (while humans do not), producing answers based on the standard alphabet rather than the permuted one (see Figure 1, third row). We ran the code for this task with a newer model, GPT-o3-mini, which returned nearly perfect answers. The main difference between these models is “reasoning at test time.” The reasoning model ranks the quality of responses and is allowed to generate extra text on its way to the final answer, to achieve a higher scoring response. Test time computation is a major paradigm shift in LLMs that unlocked many capabilities, yet it is difficult to argue that it introduces some structural knowledge about language that goes beyond the data.</p>
-<p id="p-14">These simple examples point at a wider pattern, where many intuitive generalization failures that are attributed to phenomena such as spurious correlations, are quickly solved by tools that do not involve causal thinking. With abundant training data, some of these problems are not entirely “new”. Scaling up the dataset increases coverage of less common cases, like cows on beaches, which helps the model avoid overfitting to spurious correlations like the cow-grass association. Other problems, though relatively rare in the training set, can still be learned through advances in architecture and optimization, such as “reasoning” in o3, which better exploit large and diverse datasets. These problems and more complex generalization challenges can also be tackled by the causally motivated methods we discussed previously. Theory suggests these methods could reduce data requirements and mitigate the steep costs of training large models. Moreover, it shows that some problems, such as classical examples like Simpson&#8217;s paradox,<a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a> require causal structure. They cannot be resolved by collecting more of the same data, even in infinite amounts. However, issues like Simpson&#8217;s paradox rarely arise in the tasks where scaling has proven most successful (for example, image classification, language modeling), and the cost benefits of causal methods remain difficult to realize at scale. As a result, the efficacy and simplicity of scaling data have outweighed these considerations, and it is simply not the path that has been followed.</p>
-<p id="p-15">Leo Breiman described two cultures of statistical modeling, where the first, closer to the world of statistics, is focused on describing the data-generating process, and the second, machine learning, develops algorithms driven by a goal to improve prediction metrics.<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a> Arguably, since the publication of his paper, the machine learning culture has been much more influential on AI. Causal learning approaches bake in assumptions about the data generating process into the machine learning workflow, and thus carry over traditions from the statistical modeling culture. At the same time, the favorable results of scaling data and improving optimization have further reinforced the influence of the machine learning culture.</p>
-<p id="p-16">This carries implications for researchers and developers in both cultures. For statisticians in fields such as biostatistics and economics, which are more aligned with the first culture, there are two aspects to consider. First, in data-rich applications, simple scalable methods can be preferable to approaches traditionally favored for their theoretical optimality in small samples. Second, researchers in these fields should engage with AI research by contributing to frontiers such as AI-assisted experimentation. The statistical rigor of causal-inference communities is well positioned to steer “lab-in-the-loop” efforts, where AI aids experimental design and analysis (for example, in drug discovery), or helps generate experimental materials (for example, stimuli for social-science studies), in fruitful directions. For the machine learning culture that has driven much of modern AI, the success of scaling raises a natural question: Do we need to continue pursuing causally motivated approaches to generalization and AI in general?</p>
-</section>
-</section>
-<section id="sec4" class="sec">
-<h2 class="heading">When and How to Use Causal Thinking</h2>
-<p id="p-17">One possible interpretation of data-driven methods&#8217; superior performance is that the return-on-investment for data is much higher vs. that of introducing causal knowledge. This seems to be most pronounced in images and natural language data that is readily available on the Internet. Yet even there, problems such as spurious correlations are not completely mitigated. As the example in Figure <a class="xref xref-fig" href="#F2" data-jats-ref-type="fig" data-jats-rid="F2">2</a> illustrates, deeper cracks emerge in multimodal problems and have also been observed in benchmark evaluations. Identifying such mistake patterns and violations of invariance is an important and entertaining activity.<a class="footnote-link xref xref-fn" href="#FNc" data-jats-rid="FNc" data-jats-ref-type="fn"><sup>c</sup></a> Moreover, and arguably more importantly, in many problems where we wish to introduce AI tools, the cost of data is much higher. Finally, the preceding discussion ignored causal thinking that already goes into model development. Here, we expand on these points.</p>
-<figure id="F2" class="fig" data-jats-position="float">
-<div class="image-container"><img decoding="async" class="graphic" title="Figure 2. " src="https://cacm.acm.org/wp-content/uploads/2026/11/3808234_fig02_2e86ec.jpg" alt="" data-image-id="F2" data-image-type="figure" /></div><figcaption><span class="caption-label">Figure 2. </span> <span class="p">Prompting ChatGPT-5 to count 12 fingers in fabricated images of hands. Realistic hand image © Ademdemir / Dreamstime.com.</span></p>
-<div class="figcaption-footer"> </div>
-</figcaption></figure>
-<p id="p-19"><b>When Causal Thinking Already Works.</b> Even though the methods we referred to for encoding causal knowledge were not widely adopted in general purpose AI, we observe that in challenging prediction problems causal knowledge is often incorporated through various mechanisms, though not always recognized as such. These include <b>architectural inductive biases</b>, such as a component in Alphafold<a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a> that builds on evolutionary homology (shared ancestry as a causal relation), aligning related proteins to improve generalization; <b>creating synthetic data to break spurious correlations</b>, as in Feder et al.<a class="reference-link xref xref-bibr" href="#B4" data-jats-ref-type="bibr" data-jats-rid="B4"><sup>4</sup></a> where causal inference methods are used with generative AI to rewrite medical notes as if authored by different caregivers, removing spurious links between writing style and content; and <b>using curated human feedback rather than passive data collection</b>. In large language models, post-training methods such as reinforcement learning from human feedback (RLHF) rely on datasets where humans actively evaluate multiple outputs and express preferences, rather than passively mimicking internet text. This is a form of interventional data, the gold standard in causal inference, and the success of RLHF underscores the value of such actively curated data.</p>
-<p id="p-20"><b>When the data is not there.</b> The generalization failures in Figure <a class="xref xref-fig" href="#F2" data-jats-ref-type="fig" data-jats-rid="F2">2</a> and footnote d might seem like transient edge cases that scaling will eventually resolve. However, in many important domains, the problem runs deeper: collecting sufficient training data is fundamentally difficult or prohibitively expensive. Consider the problem of material design, such as drug discovery, where many companies are developing AI tools to design small molecules or proteins optimized for therapeutic use. Experiments are costly in this domain, whether they measure the properties of proteins or the response of patients to designed drugs. Generalizing beyond the training data is again a grand challenge since we need to predict things such as how a newly designed protein will bind to a molecule or a cell surface, although by design, it should be structurally different from proteins we observe at training time. Unlike curating diverse natural images, generating diverse molecular structures or clinical trial data poses much steeper barriers. Unsurprisingly, reduced performance on examples that are underrepresented in the data is quite common. Data collection will definitely improve the performance of these tools, but what data should we collect in order to achieve success in this domain? Can we rely on generic architectures and purely data-driven algorithms to get there? We believe that causal thinking has much to contribute in these problems where the cost of data is steep.</p>
-<p id="p-21"><b>When the cost of a mistake is high.</b> The examples of spurious correlations we&#8217;ve discussed, like a cow on a beach, represent benign failures; they are intellectually interesting but carry no real-world consequences. The calculus changes in high-stakes domains such as medicine, autonomous driving, or economic policy, where a model&#8217;s error can lead to physical harm, financial loss, or social inequity. Revisiting the classic example of models that incorrectly associate asthma with a lower risk of pneumonia,<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> the potential for harm is clear. Deploying such a model without understanding the underlying causal mechanism (that is, that asthmatics receive more aggressive care, which <i>causes</i> the lower pneumonia rates) could lead to dangerously misguided clinical decisions. Causal tools help prevent such errors by allowing us to enforce the correct mechanism, for instance, by creating synthetic data to break the spurious link, embedding the causal structure into the model as an inductive bias, or training the model to answer the causal question directly.</p>
-<p id="p-22">These challenges connect to broader debates in AI about the role of explicit symbolic reasoning and world models.<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B12" data-jats-ref-type="bibr" data-jats-rid="B12"><sup>12</sup></a> Causality offers a formalism to make such reasoning principled and systematic. A capability that will prove essential as AI systems move into high-stakes, data-limited domains. To conclude, causality has much to contribute to AI, but realizing that potential requires both conceptual clarity and engineering effort. In the cases where causal thinking already works, two patterns emerge: first, human experts decide what knowledge to encode. For example, just as causality-inspired methods partition existing data into environments, choosing what type of data goes into post-training of large models also introduces knowledge beyond the raw data. Yet these choices, such as the interventions to include in post-training, often rest on developers’ intuitions and remain underdocumented. Second, how this causal knowledge is introduced is crucial. In contrast to a classical statistical view, where encoding knowledge typically means restricting the hypothesis class (for instance by enforcing invariance to background changes), successful approaches tend to modify the training data or embed soft inductive biases into the architecture. They do so while retaining the flexibility of large expressive models and embracing the trial-and-error culture that drives progress in modern machine learning. Both aspects require deeper study and more systematic approaches. Developers should clarify what knowledge they rely on and what data they assume. Researchers should formulate tasks where causal reasoning is not merely helpful but necessary. Examples in this direction include causal understanding benchmarks, robotic manipulation, and causal effects in text. These datasets often combine real data and simulators that help us approximate the performance on “data that is not there,” for instance using generative AI to create benchmarks for spurious correlations. These efforts, supported by policy and infrastructure investment in simulators and experimental data, will help us answer a core question: When do we need machines that reason causally, and how can we build them?</p>
-</section>
-<section id="sec5" class="sec"></section>
-</div>
-<footer class="back"></footer>
-</article>
-<p>The post <a href="https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/">Do We Need Machines That Ask Why?</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/opinion/do-we-need-machines-that-ask-why/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		      <dc:creator><![CDATA[Amir Feder]]></dc:creator>
-      <dc:creator><![CDATA[Uri Shalit]]></dc:creator>
-      <dc:creator><![CDATA[Rajesh Ranganath]]></dc:creator>
-<post-id xmlns="com-wordpress:feed-additions:1">815551</post-id>	</item>
 	</channel>
 </rss>
