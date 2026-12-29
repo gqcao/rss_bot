@@ -4,72 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Tue, 29 Dec 2026 19:00:00 GMT</lastBuildDate>
-    <item>
-      <title>RSIBench: Can AI Agents Improve Their Own Harnesses?</title>
-      <link>https://arxiv.org/abs/2612.41450</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41450</guid>
-      <description>Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/
-
-Authors: Yuxuan Zhang, Haoxiang Cao, Weicheng Gu, Weichu Xie, Hao Zhang, Yiwen Xie, Zhishang Xiang, Junwen Miao, Dingjie Song, Zining Huang, Liya Zhu, Jiarong Liang, Cong Wei, Rui-Jie Zhu, Ruoxi Ning, Haohang Huang, Xuan Lu, Wenlong Deng, Jingzhe Ding, Yifu Luo, Zehao Jin, Zelin Zhao, Hao Yu, Shukai Liu, Siwei Wu, Zhiheng Lyu, Jiajun Shi, Yu Wang, Yueyang Wang, Yuxuan Wu, Jingyuan Zhang, Han Zhou, Penghui Du, Xingwei Qu, Haodong Duan, Ziyang Wu, Cheng Luo, Jun Feng, Yuyu Zhang, Mohan Zhang, Xiaoyu Shen, Yaxin Du, Chengyi Yang, Zhiling Yan, Yuwen Li, Haotian Luo, Xian Wu, Jiajun Wu, Shaoyong Li, Yipeng Zhu, Zhengkang Guo, Tuney Zheng, Jian Yang, Yuhao Wu, Chenghua Lin, Ge Zhang, Dongfu Jiang, Ping Nie, Rui Meng, Wenhu Chen, Shen Yan, Kelsey R. Allen
-
-Tasks: Coding Agents, Harness Engineering, Long-Horizon Agents
-
-Code: https://github.com/AgentExams/RSIBench</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
-      <link>https://arxiv.org/abs/2612.41456</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41456</guid>
-      <description>Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.
-
-Authors: Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai
-
-Tasks: 3D Reconstruction, 3D understanding, Camera Pose Estimation, Depth estimation, Spatial Understanding, Streaming Video Understanding
-
-Code: https://github.com/H-EmbodVis/Uspace</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</title>
-      <link>https://arxiv.org/abs/2612.40502</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.40502</guid>
-      <description>Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.
-
-Authors: Lucian Bicsi
-
-Tasks: Long Context
-
-Code: https://github.com/hashgrid-labs/kvbits</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>OMNIVIA Technical Report</title>
-      <link>https://arxiv.org/abs/2612.45296</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45296</guid>
-      <description>We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user. Talker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruptions with an 80 ms control step. This tandem architecture makes it possible to expand the assistant's intellectual capabilities without retraining the speech model. The system also supports voice cloning from an audio sample. To train Talker, we developed two large-scale data preparation pipelines: one for annotating natural dialogues and another for generating synthetic full-duplex dialogues with modeled backchannels and interruptions. To optimize dialogue dynamics, we developed a reinforcement learning method based on GRPO with frame-level reward assignment, which improves active listening accuracy and reduces interruption reaction time. INT8 quantization and streaming inference optimizations allow running Talker in real time on a single consumer RTX 3080 GPU with 10 GB of VRAM. On a Russian adaptation of Full-Duplex-Bench-v2, the system achieved an average score of 4.48 out of 5 per turn.
-
-Authors: Maxim Smolyakov, Maxim Metalnikov, Artemiy Tarazanov, Ilya Borovik, Ruslan Kalimullin, Dmitry Vasiliev, Yulia Korovina, Danilo Malbashich, Vitalii Farkhitdinov, Vyacheslav Ivinsky, Victoria Volf, Nikolay Makhalin, Anna Kostikova, Anastasia Mordasheva, Sophia Sadekova, Mikhail Barg, Aleksei Kondrashin, Aleksandra Smolenkova, Aleksei Minin, Alexander Kapitanov
-
-Tasks: Full-Duplex Spoken Dialogue, Omni models, Reinforcement Learning, Speech-to-Speech, Voice cloning
-
-Code: https://github.com/ai-forever/russian-omni-duplex</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>PixRenderer: VAE-Free Streaming Generative Reference Rendering</title>
-      <link>https://arxiv.org/abs/2612.41443</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.41443</guid>
-      <description>Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.
-
-Authors: Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin, Junchao Huang, Lutao Jiang, Yuchao Gu, Xin Wang, Mike Zheng Shou
-
-Tasks: Video generation
-
-Code: https://github.com/Enderfga/PixRenderer</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
+    <lastBuildDate>Tue, 29 Dec 2026 20:00:00 GMT</lastBuildDate>
     <item>
       <title>Memor: Scaling Flexible Memory Decoding for Spatial Intelligence</title>
       <link>https://arxiv.org/abs/2612.38632</link>
@@ -97,6 +32,71 @@ Code: https://github.com/inclusionAI/LLaDA3.0-Live</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>OMNIVIA Technical Report</title>
+      <link>https://arxiv.org/abs/2612.45296</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45296</guid>
+      <description>We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user. Talker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruptions with an 80 ms control step. This tandem architecture makes it possible to expand the assistant's intellectual capabilities without retraining the speech model. The system also supports voice cloning from an audio sample. To train Talker, we developed two large-scale data preparation pipelines: one for annotating natural dialogues and another for generating synthetic full-duplex dialogues with modeled backchannels and interruptions. To optimize dialogue dynamics, we developed a reinforcement learning method based on GRPO with frame-level reward assignment, which improves active listening accuracy and reduces interruption reaction time. INT8 quantization and streaming inference optimizations allow running Talker in real time on a single consumer RTX 3080 GPU with 10 GB of VRAM. On a Russian adaptation of Full-Duplex-Bench-v2, the system achieved an average score of 4.48 out of 5 per turn.
+
+Authors: Maxim Smolyakov, Maxim Metalnikov, Artemiy Tarazanov, Ilya Borovik, Ruslan Kalimullin, Dmitry Vasiliev, Yulia Korovina, Danilo Malbashich, Vitalii Farkhitdinov, Vyacheslav Ivinsky, Victoria Volf, Nikolay Makhalin, Anna Kostikova, Anastasia Mordasheva, Sophia Sadekova, Mikhail Barg, Aleksei Kondrashin, Aleksandra Smolenkova, Aleksei Minin, Alexander Kapitanov
+
+Tasks: Full-Duplex Spoken Dialogue, Omni models, Reinforcement Learning, Speech-to-Speech, Voice cloning
+
+Code: https://github.com/ai-forever/russian-omni-duplex</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</title>
+      <link>https://arxiv.org/abs/2612.40502</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40502</guid>
+      <description>Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.
+
+Authors: Lucian Bicsi
+
+Tasks: Long Context
+
+Code: https://github.com/hashgrid-labs/kvbits</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PixRenderer: VAE-Free Streaming Generative Reference Rendering</title>
+      <link>https://arxiv.org/abs/2612.41443</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41443</guid>
+      <description>Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.
+
+Authors: Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin, Junchao Huang, Lutao Jiang, Yuchao Gu, Xin Wang, Mike Zheng Shou
+
+Tasks: Video generation
+
+Code: https://github.com/Enderfga/PixRenderer</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>RSIBench: Can AI Agents Improve Their Own Harnesses?</title>
+      <link>https://arxiv.org/abs/2612.41450</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41450</guid>
+      <description>Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/
+
+Authors: Yuxuan Zhang, Haoxiang Cao, Weicheng Gu, Weichu Xie, Hao Zhang, Yiwen Xie, Zhishang Xiang, Junwen Miao, Dingjie Song, Zining Huang, Liya Zhu, Jiarong Liang, Cong Wei, Rui-Jie Zhu, Ruoxi Ning, Haohang Huang, Xuan Lu, Wenlong Deng, Jingzhe Ding, Yifu Luo, Zehao Jin, Zelin Zhao, Hao Yu, Shukai Liu, Siwei Wu, Zhiheng Lyu, Jiajun Shi, Yu Wang, Yueyang Wang, Yuxuan Wu, Jingyuan Zhang, Han Zhou, Penghui Du, Xingwei Qu, Haodong Duan, Ziyang Wu, Cheng Luo, Jun Feng, Yuyu Zhang, Mohan Zhang, Xiaoyu Shen, Yaxin Du, Chengyi Yang, Zhiling Yan, Yuwen Li, Haotian Luo, Xian Wu, Jiajun Wu, Shaoyong Li, Yipeng Zhu, Zhengkang Guo, Tuney Zheng, Jian Yang, Yuhao Wu, Chenghua Lin, Ge Zhang, Dongfu Jiang, Ping Nie, Rui Meng, Wenhu Chen, Shen Yan, Kelsey R. Allen
+
+Tasks: Coding Agents, Harness Engineering, Long-Horizon Agents
+
+Code: https://github.com/AgentExams/RSIBench</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
+      <link>https://arxiv.org/abs/2612.41456</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41456</guid>
+      <description>Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.
+
+Authors: Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai
+
+Tasks: 3D Reconstruction, 3D understanding, Camera Pose Estimation, Depth estimation, Spatial Understanding, Streaming Video Understanding
+
+Code: https://github.com/H-EmbodVis/Uspace</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Neutrino-2: Frontier 26B Reasoning in 4.8 GB</title>
       <link>https://www.fermionresearch.com/research/neutrino-2/</link>
       <guid isPermaLink="true">https://www.fermionresearch.com/research/neutrino-2/</guid>
@@ -106,6 +106,19 @@ Tasks: Long Context, Reasoning
 
 Code: https://github.com/fermionresearch/collider</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>FileMem: Remembering Personal Files at the Right Level of Detail</title>
+      <link>https://arxiv.org/abs/2612.42665</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.42665</guid>
+      <description>Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question. We call this mismatch &quot;the level-of-detail gap&quot; and introduce FileMem, a memory system that stores observations at multiple fidelities. For each required claim, FileMem assesses whether an observation is eligible for the claim type and whether its content supports the claim. When evidence is insufficient, it inspects the relevant source region under a cost budget and retains reusable observations for later questions. On HippoCamp, FileMem outperforms all evaluated research baselines in both file retrieval and answer accuracy on the factual-retention task, achieving 65.6 File F1 and 61.4% accuracy with a Qwen3.8-27B backbone. Compared with the closed-source ChatGPT Desktop (GPT-5.2), it nearly doubles File F1 (65.6 vs. 35.3) with answer accuracy within 1.4 percentage points (61.4% vs. 62.8%). Compared with a memory baseline, full FileMem reduces the unsupported-claim rate from 11.7% to 4.9%, and observation reuse reduces query-time perception wall time by 26.7% on a media-heavy question sequence.
+
+Authors: Hoang-Nhat Nguyen, Nguyen Bao Anh, Chen Change Loy
+
+Tasks: Document Understanding, Question Answering, Retrieval, Video Question Answering
+
+Code: https://github.com/synvo-ai/FileMem</description>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence</title>
@@ -147,17 +160,17 @@ Code: https://github.com/tim-siu/cdup</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>FileMem: Remembering Personal Files at the Right Level of Detail</title>
-      <link>https://arxiv.org/abs/2612.42665</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.42665</guid>
-      <description>Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question. We call this mismatch &quot;the level-of-detail gap&quot; and introduce FileMem, a memory system that stores observations at multiple fidelities. For each required claim, FileMem assesses whether an observation is eligible for the claim type and whether its content supports the claim. When evidence is insufficient, it inspects the relevant source region under a cost budget and retains reusable observations for later questions. On HippoCamp, FileMem outperforms all evaluated research baselines in both file retrieval and answer accuracy on the factual-retention task, achieving 65.6 File F1 and 61.4% accuracy with a Qwen3.8-27B backbone. Compared with the closed-source ChatGPT Desktop (GPT-5.2), it nearly doubles File F1 (65.6 vs. 35.3) with answer accuracy within 1.4 percentage points (61.4% vs. 62.8%). Compared with a memory baseline, full FileMem reduces the unsupported-claim rate from 11.7% to 4.9%, and observation reuse reduces query-time perception wall time by 26.7% on a media-heavy question sequence.
+      <title>Contextual Person Search with Extended Identity</title>
+      <link>https://arxiv.org/abs/2612.44197</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44197</guid>
+      <description>Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detection box, although evidence of identity also lies in the context around the box and in the detail within it. Built on a DINOv3 backbone with low-rank adaptation, GLCNet+ uses this context and detail to extend the identity embedding of each person; we call the result its extended identity. Group context, redesigned as a test-time set kernel without learnable parameters, tells look-alikes apart by their companions. Multi-part matching, a new module, fine-tunes two more DINOv3 blocks on the tokens of each person box and compares the detail within it part by part. Identity context trains the embedding against a memory of the training identities, exposing it to how each identity varies. From our earlier work, GLCNet, we retain scene context (where the person is), the idea of group context, and our large-scale movie benchmark, MovieNet-PS. GLCNet+ achieves 75.9 mAP on PRW, 98.5 on CUHK-SYSU, and 61.4 on MovieNet-PS, against 62.0, 97.8, and 47.3 for the strongest previous methods in our comparison. Code is available at https://github.com/ZhengPeng7/GLCNet-Plus.
 
-Authors: Hoang-Nhat Nguyen, Nguyen Bao Anh, Chen Change Loy
+Authors: Peng Zheng, Jie Qin, Yichao Yan, Xiaogang Cheng, Nicu Sebe
 
-Tasks: Document Understanding, Question Answering, Retrieval, Video Question Answering
+Tasks: Person Re-Identification
 
-Code: https://github.com/synvo-ai/FileMem</description>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/ZhengPeng7/GLCNet-plus</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</title>
@@ -173,19 +186,6 @@ Code: https://github.com/evolvinglmms-lab/llava-onevision-2.5</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Contextual Person Search with Extended Identity</title>
-      <link>https://arxiv.org/abs/2612.44197</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44197</guid>
-      <description>Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detection box, although evidence of identity also lies in the context around the box and in the detail within it. Built on a DINOv3 backbone with low-rank adaptation, GLCNet+ uses this context and detail to extend the identity embedding of each person; we call the result its extended identity. Group context, redesigned as a test-time set kernel without learnable parameters, tells look-alikes apart by their companions. Multi-part matching, a new module, fine-tunes two more DINOv3 blocks on the tokens of each person box and compares the detail within it part by part. Identity context trains the embedding against a memory of the training identities, exposing it to how each identity varies. From our earlier work, GLCNet, we retain scene context (where the person is), the idea of group context, and our large-scale movie benchmark, MovieNet-PS. GLCNet+ achieves 75.9 mAP on PRW, 98.5 on CUHK-SYSU, and 61.4 on MovieNet-PS, against 62.0, 97.8, and 47.3 for the strongest previous methods in our comparison. Code is available at https://github.com/ZhengPeng7/GLCNet-Plus.
-
-Authors: Peng Zheng, Jie Qin, Yichao Yan, Xiaogang Cheng, Nicu Sebe
-
-Tasks: Person Re-Identification
-
-Code: https://github.com/ZhengPeng7/GLCNet-plus</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</title>
       <link>https://arxiv.org/abs/2612.41291</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.41291</guid>
@@ -197,6 +197,19 @@ Tasks: Coding Agents
 
 Code: https://github.com/suyoumo/3DGameAgentBench</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome</title>
+      <link>https://arxiv.org/abs/2612.44391</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44391</guid>
+      <description>Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. Benchmarks of gene function and regulatory activity rarely test whether DNA language models can locate each copy and identify those differences.
+  Results: We developed Codar-DNA-Bench with 555 controlled items spanning paralog discrimination, copy localization, rearrangements, haplotype recombination and tandem repeats in human DNA. Six DNA language models with fixed decoders scored 9.41-42.42 out of 100 overall, compared with 82.52 for task-specific algorithms. The best-performing pretrained DNA model, GENERator-3B, distinguished paralogous sequences from controls (AUROC 0.853), whereas the Evo 2 models detected few of the nucleotide differences between copies (mean recall 0.129 and 0.102). None of the models recovered all copy boundaries exactly in any of 100 windows. Alignment did so in 81. After decoder calibration, Evo 2 40B scored 4.18 points below Evo 2 7B (95% confidence interval for 40B minus 7B [-6.49, -1.82]). PEFT LoRA increased Original All-5 from 41.49 to 46.88 for Evo 2 7B. In exploratory comparisons under mixed output budgets, some general-purpose models scored highly on individual tasks. Fixed flanks allowed a length-only rule to locate repeats. For 38 of 100 simulated offspring, multiple histories yielded the same sequence before noise was added.
+  Conclusions: Recognizing related sequences did not ensure accurate localization or variant calling. Codar-DNA-Bench measures these capabilities separately and identifies cases in which the sequence cannot uniquely determine the answer.
+
+Authors: Zhuoxiao Yang, Yifan Fu, Yuen Zeng, Wenhao Fang, Peilin Li, Junye Zhang, Zhangchi Feng, Yangyifei Luo, Yuanlong Yan, Richong Zhang, Jianxin Li
+
+Code: https://github.com/SpeedAI-Lab/Codar-DNA-Bench</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>World2Code: Rethinking the Role of Video Diffusion in Code World Models</title>
@@ -212,17 +225,18 @@ Code: https://github.com/westlake-agi-lab/world2code</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome</title>
-      <link>https://arxiv.org/abs/2612.44391</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44391</guid>
-      <description>Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. Benchmarks of gene function and regulatory activity rarely test whether DNA language models can locate each copy and identify those differences.
-  Results: We developed Codar-DNA-Bench with 555 controlled items spanning paralog discrimination, copy localization, rearrangements, haplotype recombination and tandem repeats in human DNA. Six DNA language models with fixed decoders scored 9.41-42.42 out of 100 overall, compared with 82.52 for task-specific algorithms. The best-performing pretrained DNA model, GENERator-3B, distinguished paralogous sequences from controls (AUROC 0.853), whereas the Evo 2 models detected few of the nucleotide differences between copies (mean recall 0.129 and 0.102). None of the models recovered all copy boundaries exactly in any of 100 windows. Alignment did so in 81. After decoder calibration, Evo 2 40B scored 4.18 points below Evo 2 7B (95% confidence interval for 40B minus 7B [-6.49, -1.82]). PEFT LoRA increased Original All-5 from 41.49 to 46.88 for Evo 2 7B. In exploratory comparisons under mixed output budgets, some general-purpose models scored highly on individual tasks. Fixed flanks allowed a length-only rule to locate repeats. For 38 of 100 simulated offspring, multiple histories yielded the same sequence before noise was added.
-  Conclusions: Recognizing related sequences did not ensure accurate localization or variant calling. Codar-DNA-Bench measures these capabilities separately and identifies cases in which the sequence cannot uniquely determine the answer.
+      <title>Roll-JEPA: Compressing the World Without Losing Control</title>
+      <link>https://arxiv.org/abs/2612.37438</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.37438</guid>
+      <description>Learning compact representations for robot manipulation requires suppressing task-irrelevant variation while preserving information essential for control. We introduce Roll-JEPA, a simple and efficient Joint-Embedding Predictive Architecture for implicit representation compression. Roll-JEPA jointly optimizes two complementary objectives. Future prediction encourages compactness by suppressing unpredictable variations, while action supervision preserves control-relevant information and counteracts representation collapse. This design enables end-to-end training without separate target networks or explicit anti-collapse regularization. Roll-JEPA factorizes future latent prediction into successive updates conditioned on short blocks of expert actions. We establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. We evaluate Roll-JEPA on five simulation benchmarks and two real-world tasks. With 20M parameters at inference, Roll-JEPA achieves 96.7\% success across 40 LIBERO tasks after two hours of training on one RTX~5090. It also achieves 64.3\% on DexJoCo and 86.3\%/83.7\% on RoboTwin~2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79\% while improving success by 4.17 percentage points. Using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact representations of the world.
+  Homepage: https://teee000.github.io/Roll-JEPA/{https://teee000.github.io/Roll-JEPA/} \quad Code: https://github.com/teee000/Roll-JEPA/{https://github.com/teee000/Roll-JEPA}
 
-Authors: Zhuoxiao Yang, Yifan Fu, Yuen Zeng, Wenhao Fang, Peilin Li, Junye Zhang, Zhangchi Feng, Yangyifei Luo, Yuanlong Yan, Richong Zhang, Jianxin Li
+Authors: Fan Yang, Yuting Su, Yuncheng You, Zesen Gan, Fugui Fan, Ningyuan Zhao, Xiaobo Wang, Peiguang Jing
 
-Code: https://github.com/SpeedAI-Lab/Codar-DNA-Bench</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+Tasks: Robotics
+
+Code: https://github.com/teee000/Roll-JEPA</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>DM1-Flash: Towards Dexterous Intelligence</title>
@@ -247,20 +261,6 @@ Tasks: Multi-Agent Systems
 
 Code: https://github.com/hw082/awesome-team-agents</description>
       <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Roll-JEPA: Compressing the World Without Losing Control</title>
-      <link>https://arxiv.org/abs/2612.37438</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.37438</guid>
-      <description>Learning compact representations for robot manipulation requires suppressing task-irrelevant variation while preserving information essential for control. We introduce Roll-JEPA, a simple and efficient Joint-Embedding Predictive Architecture for implicit representation compression. Roll-JEPA jointly optimizes two complementary objectives. Future prediction encourages compactness by suppressing unpredictable variations, while action supervision preserves control-relevant information and counteracts representation collapse. This design enables end-to-end training without separate target networks or explicit anti-collapse regularization. Roll-JEPA factorizes future latent prediction into successive updates conditioned on short blocks of expert actions. We establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. We evaluate Roll-JEPA on five simulation benchmarks and two real-world tasks. With 20M parameters at inference, Roll-JEPA achieves 96.7\% success across 40 LIBERO tasks after two hours of training on one RTX~5090. It also achieves 64.3\% on DexJoCo and 86.3\%/83.7\% on RoboTwin~2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79\% while improving success by 4.17 percentage points. Using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact representations of the world.
-  Homepage: https://teee000.github.io/Roll-JEPA/{https://teee000.github.io/Roll-JEPA/} \quad Code: https://github.com/teee000/Roll-JEPA/{https://github.com/teee000/Roll-JEPA}
-
-Authors: Fan Yang, Yuting Su, Yuncheng You, Zesen Gan, Fugui Fan, Ningyuan Zhao, Xiaobo Wang, Peiguang Jing
-
-Tasks: Robotics
-
-Code: https://github.com/teee000/Roll-JEPA</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

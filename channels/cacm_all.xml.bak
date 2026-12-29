@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org/</link>
 	<description></description>
-	<lastBuildDate>Tue, 29 Dec 2026 16:43:58 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 29 Dec 2026 18:17:09 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,131 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>A DOCX Export Can Leave Collaboration State Behind</title>
+		<link>https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/</link>
+					<comments>https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/#respond</comments>
+		
+		<dc:creator><![CDATA[Alex Williams]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 18:17:08 +0000</pubDate>
+				<category><![CDATA[Computing Applications]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?p=816502</guid>
+
+					<description><![CDATA[<p>An export-and-reseed migration validates document content part by part while severing live room history and queued offline browser updates.</p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/">A DOCX Export Can Leave Collaboration State Behind</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Open an exported .docx file after upgrading a browser-based collaborative Word server, and the rehearsal looks clean. Every paragraph sits where it belongs. Margin comments, tracked deletions, styles, and embedded images appear in Microsoft Word without a warning banner. Most engineering teams treat that green file check as proof that the upgrade preserved everyone&#8217;s work.</p>
+
+
+
+<p class="wp-block-paragraph">Between October 21 and November 18, 2026, four minor <a href="https://www.docx-editor.dev/releases">DOCX Editor releases</a> (v2.32.0, v2.34.0, v2.38.0, and v2.39.0) shipped, breaking collaboration-format upgrades that forced teams to export saved rooms to .docx and reseed a fresh session on the new build. Ordinary .docx files never needed upgrading at all. Inside those migrated rooms, collaboration undo history started empty, and any edits sitting offline in a participant&#8217;s browser did not transfer.</p>
+
+
+
+<p class="wp-block-paragraph">I have run into similar seams before, both in interfaces that look clean <a href="https://cacm.acm.org/blogcacm/when-software-starts-spending-money-every-api-becomes-a-contract/">until state crosses a boundary</a> and in what a <a href="https://cacm.acm.org/blogcacm/the-real-reason-ai-research-keeps-repeating-itself-institutional-memory-loss/">retained artifact leaves out</a>. A valid .docx export confirms that document content survived an upgrade, not that live collaboration state survived with it.</p>
+
+
+
+<h3 class="wp-block-heading">What Survives in the File and What Never Lived There</h3>
+
+
+
+<p class="wp-block-paragraph">Instead of translating Word files through HTML on a backend server, <a href="https://apryse.com/blog/webviewer/create-edit-word-docx-document-in-web-app">native browser-based DOCX editing</a> works directly in the browser against OOXML, the zipped XML format inside every .docx file. Saved files keep their layout, tracked changes, comments, and embedded media when opened in desktop Word.</p>
+
+
+
+<p class="wp-block-paragraph">Because the saved file is so faithful, teams often assume it holds the entire state of a live editing session. Real-time multi-user editors keep a second layer on top of that file: a shared collaboration room powered by a conflict-free replicated data type (CRDT), a data structure that merges simultaneous edits from multiple browsers without locking the document. In DOCX Editor&#8217;s <a href="https://www.docx-editor.dev/docs/2.x/pro/collaboration-versions">collaboration versions guide</a>, that room layer has its own four-number version string, COLLABORATION_FORMAT_VERSION, separate from the software package version. A value like docx-collaboration:1.5.5.1 defines four contracts: synchronization rules, storage structure, conflict-repair rules, and the document model.</p>
+
+
+
+<p class="wp-block-paragraph">Release v2.32.0 (1.5.2.1) changed how concurrent accept and reject actions cover tracked revisions, and v2.34.0 (1.5.3.1) updated simultaneous paragraph splits and deletions. Weeks later, v2.38.0 (1.5.4.1) and v2.39.0 (1.5.5.1) added concurrent rules for shape fills, outlines, and drawing text wrap. Rewriting a stored version label never converts old room data. Peers must run identical conflict-repair rules before they exchange live updates, so any team that treats the .docx artifact and the collaboration room as one object is set up for an upgrade surprise.</p>
+
+
+
+<h3 class="wp-block-heading">The Offline Replica Coming Home</h3>
+
+
+
+<p class="wp-block-paragraph">On Friday evening, an operations team freezes its collaboration servers, runs DOCX Editor&#8217;s migrateCollaborationRoom helper across saved rooms, and watches the report turn green. The helper reseeds each room from its exported .docx and checks every XML part, media file, and link target against that export. Every room returns ok: true. On Monday morning, a colleague opens her laptop after a flight with three hours of unsent contract edits waiting in her browser.</p>
+
+
+
+<p class="wp-block-paragraph">My first instinct, reading those upgrade rules, is the same one most engineers reach for: why is this a problem at all? Collaborative web editors built on Yjs commonly pair the network connection with y-indexeddb for <a href="https://docs.yjs.dev/getting-started/allowing-offline-editing">browser-side offline persistence</a>. That adapter stores every edit in the browser&#8217;s local IndexedDB database, so unsent changes survive tab reloads until connectivity returns. Better still, Yjs encodes edits as <a href="https://docs.yjs.dev/api/document-updates">binary document updates</a> that are commutative, associative, and idempotent. Those updates can arrive in any order, or even twice, and every browser still converges to the same document. On paper, that returning laptop should simply replay its queued updates into the new room and let the CRDT merge them.</p>
+
+
+
+<p class="wp-block-paragraph">CRDT commutativity holds only inside one compatible room generation with shared conflict rules. Exporting a room to .docx and reseeding it on docx-collaboration:1.5.5.1 does not append to the old history; it opens a fresh causal timeline with an empty undo stack and updated conflict-repair rules. If an older client pushed queued 1.5.4.1 updates into that reseeded room, peers that lack the newer rules could save broken structures such as two conflicting text wraps on a single drawing.</p>
+
+
+
+<p class="wp-block-paragraph">When that laptop reconnects, the server therefore refuses earlier-build tabs with collaboration-format-mismatch, and sends room-generation-changed to any refreshed tab still holding the earlier room. Rejoining loads the server&#8217;s new document and ignores the local backlog. To avoid losing that flight&#8217;s edits, the app must halt sync, leave the local copy open so the user can export a .docx through await editor.save(), and reconcile those changes manually later. Replaying queued updates from an older generation into a reseeded room is explicitly off the table.</p>
+
+
+
+<figure class="wp-block-image"><img fetchpriority="high" decoding="async" width="2000" height="1188" src="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg" alt="Figure, AWms DOCX " class="wp-image-817554" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg 2000w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=300,178 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=768,456 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1024,608 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1536,912 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=1600,950 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.docx-export.jpg?resize=620,368 620w" sizes="(max-width: 2000px) 100vw, 2000px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Figure 1. An export-and-reseed migration validates document content part by part while severing live room history and queued offline browser updates. Diagram of a breaking DOCX collaboration upgrade from format 1.5.4.1 to 1.5.5.1: text, formatting, tracked changes, comments, media, and links cross inside the .docx export, while undo history, the old CRDT causal clock, and offline y-indexeddb browser edits stay behind, requiring export via await editor.save() and manual reconciliation. Credit: Original diagram from DOCX Editor upgrade docs (v2.32.0-v2.39.0) and Yjs references.</em></p>
+
+
+
+<p class="wp-block-paragraph">The maintainer&#8217;s example scripts do save each prior room as &lt;room&gt;.ydoc.previous before writing the upgraded state, which protects you if a batch job stops mid-run. Once a single colleague edits the migrated room, though, rolling back to that backup creates the same split in reverse: edits written on the new generation do not transfer back into the restored room and must be exported first.</p>
+
+
+
+<p class="wp-block-paragraph">Maintainer measurements on a laptop put an on-load room upgrade at 0.5 seconds for a 75 KB document and 7 seconds for a 521-page document. Above the default 64 MiB room-state limit, the server refuses to load the room and waits for a batch job. Because lazy upgrades run directly on the server thread, large rooms can stall live traffic, which is the kind of <a href="https://cacm.acm.org/blogcacm/how-over-engineering-became-the-new-technical-debt-in-distributed-systems/">hidden coordination debt</a> in distributed state that small staging tests rarely expose. Offline-first CRDTs protect teams from flaky Wi-Fi inside one format generation; they do not bridge a format cutover.</p>
+
+
+
+<h3 class="wp-block-heading">Four Conditions Before You Call a Room Migration Done</h3>
+
+
+
+<p class="wp-block-paragraph">If the published release table confirms formatChanged: false between your current and target builds, skip these steps and deploy normally. When COLLABORATION_FORMAT_VERSION changes, the release engineer and application team should require four conditions before opening traffic:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Freeze writers and hash every export.</strong> Most silent loss starts right here. Ask offline users to reconnect or save local copies, then stop every earlier-build room server and worker so no late edit arrives after export. Back up each room (&lt;room&gt;.ydoc.previous), then export it with the earlier build alongside the SHA-256 cryptographic fingerprint of its saved bytes so the migration script can reject any stale export.</li>
+
+
+
+<li><strong>Dry-run the full room inventory with writes off.</strong> Run collaborationMigrationNeed and migrateCollaborationRoom in the target build with writes disabled, and fail the deployment job unless every room returns current or would-migrate. Review any room that flags hiddenAt entries, which are paragraphs the editor saves unchanged but cannot display or edit, before users resume work.</li>
+
+
+
+<li><strong>Gate old peers and rotate browser storage keys.</strong> Deploy server version and generation checks (prepareCollaborationServerDocument and checkCollaborationRoomGeneration) together with a fresh browser persistence key. Returning tabs then stop cleanly instead of attempting cross-generation sync, and prompt users to download local work via await editor.save() before reloading.</li>
+
+
+
+<li><strong>Assign manual DOCX reconciliation before cutover.</strong> Name who reconciles late offline .docx exports against the live migrated room, and ban ad-hoc scripts that replay old Yjs updates into the new generation.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">I ran into this same validation trap recently when writing about passing a narrow check <a href="https://cacm.acm.org/blogcacm/the-security-eval-passed-the-agent-still-got-out/">while the real boundary fails</a>. A pipeline that validates every XML part in an exported .docx but never tests a returning offline tab is auditing only the static file. An exported Word file captures the finished text at one cutoff timestamp, while a collaboration room holds the live history and in-flight edits that produced it. Until a migration rehearsal exercises both sides of that boundary, a clean Word export is still an incomplete sign-off.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Disclosure</strong>: Generative AI tools were used to assist with background research and the initial drafting of this article. The author reviewed and revised the resulting material and takes full responsibility for the final content and conclusions, which reflect the author&#8217;s own assessment.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?w=350" alt="Alex Williams" class="wp-image-769237" srcset="https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2025/06/061325.BLOG_.Alex-Williams-350.jpg?resize=300,300 300w" sizes="(max-width: 350px) 100vw, 350px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em><strong>Alex Williams</strong> is a seasoned full-stack developer and the former owner of Hosting Data U.K. After graduating from the University of London with a Master’s Degree in IT, Alex worked as a developer, leading various projects for clients from all over the world for almost 10 years. He recently switched to being an independent IT consultant and started his technical copywriting career.</em></p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/">A DOCX Export Can Leave Collaboration State Behind</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/blogcacm/a-docx-export-can-leave-collaboration-state-behind/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">816502</post-id>	</item>
+		<item>
 		<title>The Multi-Agent Tax</title>
 		<link>https://cacm.acm.org/blogcacm/the-multi-agent-tax/</link>
 					<comments>https://cacm.acm.org/blogcacm/the-multi-agent-tax/#respond</comments>
@@ -87,7 +212,7 @@
 
 
 
-<figure class="wp-block-image"><img fetchpriority="high" decoding="async" width="1700" height="659" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg" alt="Singh, Figure 1, Multiagent tax" class="wp-image-817498" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=300,116 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=768,298 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1024,397 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1536,595 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1600,620 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=620,240 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+<figure class="wp-block-image"><img decoding="async" width="1700" height="659" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg" alt="Singh, Figure 1, Multiagent tax" class="wp-image-817498" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=300,116 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=768,298 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1024,397 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1536,595 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1600,620 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=620,240 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
 
 
 
@@ -103,7 +228,7 @@
 
 
 
-<figure class="wp-block-image"><img decoding="async" width="1700" height="1020" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg" alt="Singh, Figure 2, Multiagent tax" class="wp-image-817495" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=300,180 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=768,461 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1024,614 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1536,922 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1600,960 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=620,372 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="1700" height="1020" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg" alt="Singh, Figure 2, Multiagent tax" class="wp-image-817495" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=300,180 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=768,461 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1024,614 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1536,922 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1600,960 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=620,372 620w" sizes="auto, (max-width: 1700px) 100vw, 1700px" /></figure>
 
 
 
@@ -139,7 +264,7 @@
 
 
 
-<figure class="wp-block-image"><img decoding="async" width="1700" height="689" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg" alt="Singh, Figure 3, Multiagent tax" class="wp-image-817491" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=300,122 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=768,311 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1024,415 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1536,623 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1600,648 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=620,251 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="1700" height="689" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg" alt="Singh, Figure 3, Multiagent tax" class="wp-image-817491" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=300,122 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=768,311 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1024,415 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1536,623 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1600,648 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=620,251 620w" sizes="auto, (max-width: 1700px) 100vw, 1700px" /></figure>
 
 
 
@@ -1103,98 +1228,5 @@
       <dc:creator><![CDATA[Uri Shalit]]></dc:creator>
       <dc:creator><![CDATA[Rajesh Ranganath]]></dc:creator>
 <post-id xmlns="com-wordpress:feed-additions:1">815551</post-id>	</item>
-		<item>
-		<title>The Centaur Is Not Dying. It Is Stratifying</title>
-		<link>https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/</link>
-					<comments>https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/#respond</comments>
-		
-		<dc:creator><![CDATA[Franny Philos Sophia]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 15:34:06 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Computing Profession]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=815869</guid>
-
-					<description><![CDATA[<p>Each industry for which AI automates labor will face a structural ceiling for a specific, identifiable class of tasks.</p>
-<p>The post <a href="https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/">The Centaur Is Not Dying. It Is Stratifying</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[<article>
-<div class="body" lang="en">
-<section id="sec1" class="sec">
-<p id="p-1">In February 2026, Anthropic CEO Dario Amodei predicted the “centaur phase” in the software industry—the phase in which human-AI collaboration outperforms either alone, named for the mythological hybrid of human and horse—would be “very brief.”<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> Drawing on the chess analogy, he noted that human-AI centaurs dominated chess for approximately 20 years after Deep Blue, until machines surpassed centaurs entirely. The software industry, he warned, would follow the same trajectory but faster. In his broader essay “The Adolescence of Technology,”<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> he extended this reasoning to all industries, predicting AI as a “general labor substitute” capable of disrupting 50% of entry-level white-collar jobs within five years.</p>
-<p id="p-2">This Opinion column draws its empirical evidence from the software industry, where the most extensive data on AI-augmented work exists. But the stakes are far wider. As AI automates cognitive labor across all industries—law, finance, healthcare, consulting—each of those industries will encounter the same structural problems the software industry is hitting first. The software industry is not a special case; it is the canary in the coal mine. The analytical framework proposed here is domain-independent and describes a ceiling that every AI-adopting industry will face.</p>
-<p id="p-3">I argue that Amodei’s prediction is half right. Centaurs will indeed vanish in some domains. But at the frontier of cognitive work, the centaur will remain the strongest configuration. The key question is not whether the centaur dies, but where the boundary lies. I propose a simple operational test: If a task’s completion conditions can be fully specified before the task begins, AI will eventually handle it alone; if they cannot, the centaur persists.</p>
-</section>
-<section id="sec2" class="sec">
-<h2 class="heading">The Unifying Principle: Why Chess Is the Wrong Analogy</h2>
-<p id="p-4">The chess analogy fails not because chess is “simple” but because it is a closed system—one with fixed rules, complete information, and an unambiguous objective. In such systems, capability scaling (more compute, better search, larger models) eventually renders human supervision unnecessary. This is the lesson of AlphaZero.</p>
-<p id="p-5">Software development is an open system. Requirements are incomplete, often contradictory, and emerge through the process of implementation itself. Brooks observed in 1987 that the “essential complexity” of software lies in the specification of what to build, not in the mechanics of building it.<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a> Naur argued that programming is fundamentally “theory building”: the program is an artifact, but the real product is the programmer’s mental model of the problem domain.<a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a> When that mental model is lost—when the people who understood why are gone—the program becomes unmaintainable regardless of how well it was written.</p>
-<p id="p-6">But why should we believe these classical observations apply to software specification specifically, rather than to just any hard problem? The answer lies in the formal characteristics of wicked problems, as defined by Rittel and Webber.<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a> A wicked problem has no definitive formulation: every attempt to describe it changes the understanding of what the problem is. It has no stopping rule: there is no objective test for when the solution is “done.” Every solution attempt counts: you cannot experiment costlessly, because each implementation changes the problem landscape. And there is no exhaustive set of potential solutions to enumerate.</p>
-<p id="p-7">Software specification satisfies all four criteria. Implementing a feature reveals requirements that were invisible beforehand (no definitive formulation). Users discover what they actually need by interacting with what was built (no stopping rule). Deployed code creates dependencies, user expectations, and organizational commitments that cannot be undone (every attempt counts). And the space of possible designs for a non-trivial system is effectively infinite, shaped by business context, team capabilities, and technical constraints that interact in ways no specification can fully anticipate (no enumerable solution set). This is not an analogy; it is a direct application of the wicked-problem framework to software.</p>
-<p id="p-8">The distinction between closed and open systems has deep roots across independent intellectual traditions. Schön’s “reflection-in-action” describes the practitioner’s ability to reframe a problem mid-process. Rasmussen’s skill-rule-knowledge framework distinguishes tasks solvable by learned routines from those requiring novel reasoning about goals. These traditions, developed independently across urban planning, professional practice, cognitive engineering, and software engineering, converge on a single point: there exists a class of tasks whose completion conditions cannot be specified in advance, because the act of working on them changes what “completion” means.</p>
-<p id="p-9">This convergence is the foundation for everything that follows. In closed systems, AI alone will win. In open systems, the centaur persists—not as a transitional convenience, but as a structural necessity.</p>
-</section>
-<section id="sec3" class="sec">
-<h2 class="heading">Empirical Evidence: The Organizational Ceiling</h2>
-<p id="p-10">If coding were the entirety of software development, Amodei would be right. But Bain &amp; Company&#8217;s analysis of idea-to-launch cycles (Technology Report 2025) shows that code generation accounts for approximately 25%–35% of the delivery process. A cross-disciplinary survey I conducted—synthesizing 37 independent empirical studies covering 500,000+ developers from 2023–2026—demonstrates that AI-driven individual coding acceleration systematically fails to translate into organizational throughput gains.<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a></p>
-<p id="p-11">The pattern is consistent across every major independent dataset. Google’s DORA 2024 report found delivery stability declining 7.2% per 25% increase in AI adoption, even as individual productivity rose.<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> The largest study (100,000 engineers, 500 companies) concludes that AI is accelerating coding but organizations are not necessarily delivering more value to customers.<a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a> METR’s randomized trial found experienced developers were 19% slower with AI while believing they were 20% faster—a 39-percentage-point perception gap.<a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a> GitClear’s longitudinal analysis of 211 million lines of code found that refactoring—the practice of improving code structure without changing its function—collapsed from 25% of changed lines in 2021 to less than 10% in 2024, while code duplication grew fourfold.<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a> Faros AI’s telemetry from 10,000 developers across 1,255 teams confirmed that high-AI-adoption teams completed 21% more tasks and merged 98% more pull requests, yet PR review time increased up to 91%, indicating that individual acceleration was being absorbed by downstream bottlenecks.<a class="reference-link xref xref-bibr" href="#B4" data-jats-ref-type="bibr" data-jats-rid="B4"><sup>4</sup></a></p>
-<p id="p-12">This perception gap—between individual speed and organizational throughput—is reinforced by how AI capability is measured. The benchmarks used to evaluate AI coding ability (HumanEval, SWE-bench, MBPP, and their variants) overwhelmingly test what I will call fixed-premise tasks: generating code from specifications, fixing isolated bugs, writing unit tests against defined criteria. These are tasks whose completion conditions are fully specified in advance. They are the software equivalent of chess puzzles. The benchmarks do not and cannot measure what I will call premise-defining tasks—the activities that dominate real development: deciding what to build, negotiating conflicting requirements, maintaining architectural coherence across a system that evolves over years. When AI performance is measured exclusively on fixed-premise tasks, the conclusion that “AI is approaching human-level software engineering” follows naturally—but it describes mastery of 25%–35% of the actual delivery process, mistaken for the whole.</p>
-<p id="p-13">Six distinct mechanisms explain why individual coding speed fails to translate into organizational delivery speed, detailed in Sophia:<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a> code quality degradation, review bottleneck inversion, comprehension debt, specification bottleneck exposure, team cognition disruption, and automation complacency. For the purposes of this Opinion column, I set aside the full empirical apparatus and focus on a question that the survey itself does not answer: Is the current productivity ceiling a limitation of today’s AI coding tools that will be resolved as the tools improve? Or does it reflect something more fundamental about software engineering that AI tools—no matter how advanced—will not easily overcome?</p>
-</section>
-<section id="sec4" class="sec">
-<h2 class="heading">Why the Ceiling Is Structural</h2>
-<p id="p-14">I argue the ceiling is structural for a specific, identifiable class of tasks—and temporary for the rest. The distinction can be stated as a simple operational test: Can the task&#8217;s completion conditions be fully specified before the task begins?</p>
-<p id="p-15">If yes, the task is a fixed-premise task. Given a specification, generate code. Given test criteria, verify correctness. Given a schema, query the database. These tasks have determinate inputs and evaluable outputs. AI will master them through scaling, just as it mastered chess.</p>
-<p id="p-16">If no, the task is a premise-defining task. What should the specification say? Are the test criteria correct? Is this the right schema for the business domain? These tasks require what I call “declared reframing”—the conscious, reversible act of changing the premises of a problem while maintaining awareness that the change occurred.<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> This maps directly onto Rittel and Webber’s defining characteristic of wicked problems: the problem is not understood until after a solution has been formulated.<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a></p>
-<p id="p-17">The operational test—whether completion conditions can be specified in advance—is not the same question at every level of detail. A task that appears fixed-premise at a coarse level (“build this feature”) may contain premise-defining sub-tasks (“What does the user actually need?”), and vice versa. The point is not that tasks fall neatly into two bins, but that any given sub-task, at any given moment, is either operating within fixed premises or operating on the premises themselves. Whether AI alone suffices depends on which mode dominates.</p>
-<p id="p-18">Structured dialogue experiments with state-of-the-art models (GPT-5 Pro, Claude 3.5, Gemini 3 Pro, Grok 3) show that no current model can perform declared reframing.<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> All exhibit one of three failure modes: cooperative surrender (abandoning their position when challenged), avoidance (deflecting the question), or post hoc rationalization (constructing justifications after the fact rather than reasoning through the shift). This is not a matter of insufficient training data or parameter count. The Transformer architecture’s core operation—the attention mechanism—computes statistical blending of token representations. When genuine function composition is required—using the result of one reasoning step as the exclusive input to the next—the architecture cannot execute it internally. Chain-of-Thought prompting exists precisely because the architecture must externalize intermediate steps as surface text; it is a workaround for, not a solution to, this limitation.</p>
-<p id="p-19">The integration of these two frameworks—the organizational survey<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a> and the metacognitive analysis<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a>—yields the central claim of this Opinion column:</p>
-<p id="p-20">Among the six mechanisms that prevent individual coding speed from translating into organizational delivery speed, three involve substantial premise-defining components:</p>
-<ul class="list" data-jats-list-type="bullet">
-<li class="list-item">
-<p id="p-21">Comprehension debt (mechanism 3): understanding why a system was designed as it was requires constructing a mental model of the problem domain—a premise-defining activity, because the “correct” model is not given but must be built, tested against reality, and revised.</p>
-</li>
-<li class="list-item">
-<p id="p-22">Specification bottleneck exposure (mechanism 4): translating business intent into system specifications requires iterative reframing—the language of the business and the language of the system must be brought into alignment through a process that changes both.</p>
-</li>
-<li class="list-item">
-<p id="p-23">Team cognition disruption (mechanism 5): maintaining shared mental models across a team requires continuous negotiation of what the system means, not just what it does.</p>
-</li>
-</ul>
-<p id="p-24">The remaining three mechanisms (code quality degradation, review bottleneck inversion, automation complacency) are predominantly fixed-premise: they involve evaluating outputs against given criteria. These may yield to better tooling and improved AI capability. But the premise-defining mechanisms will not yield to scaling alone, because they require the one operation that current architectures cannot perform: stepping outside the current frame to question whether the frame is correct.</p>
-<p id="p-25">To be precise about what this claim does and does not assert: it does not claim that AI can never perform declared reframing. A fundamentally different architecture—one that replaces statistical blending with genuine compositional operations—might achieve this. But such an architecture does not currently exist and would represent not an incremental advance but an architectural discontinuity. To the best of my knowledge, no major AI laboratory’s published research roadmap proposes the specific architectural change that would be required. Until proponents of the position that scaling alone will suffice specify which architectural change would enable compositional metacognition, the structural ceiling stands as the default hypothesis.</p>
-</section>
-<section id="sec5" class="sec">
-<h2 class="heading">The Stratification Model</h2>
-<p id="p-26">The synthesis yields a three-layer model of centaur stratification:</p>
-<p id="p-27"><b>Layer A: AI alone</b>. Tasks whose completion conditions are fully specifiable in advance. Code generation from precise specifications, unit test generation, boilerplate production, syntax-level refactoring. The centaur dies here. Amodei is correct about this layer.</p>
-<p id="p-28"><b>Layer B: Human-oversight centaur</b>. Tasks that are predominantly fixed-premise but contain premise-defining edge cases. Code review, integration testing, performance optimization with architectural constraints. The specification is mostly clear, but judgment is needed at the boundaries. The centaur persists here but may thin over time as AI tooling improves.</p>
-<p id="p-29"><b>Layer C: Human-led centaur</b>. Tasks dominated by premise-defining activity—where the goals themselves must be discovered, questioned, and revised. System architecture, product specification, domain modeling, organizational coordination. The centaur is the strongest configuration at this layer, and will remain so as long as AI lacks the ability to reframe its own premises.</p>
-<p id="p-30">The boundary between layers is not fixed across domains or time. As AI improves, some tasks will migrate from B to A. But migration from C to B requires an architectural advance, not merely a scaling advance—a point the chess analogy obscures precisely because chess contained no Layer C tasks to begin with.</p>
-<p id="p-31">The critical organizational implication is that AI adoption does not reduce headcount—it redistributes it upward through the layers. Engineers whose work was primarily Layer A become quality specialists (Layer B) or product managers and system architects (Layer C). The total human investment remains roughly constant; the job titles change.</p>
-<p id="p-32">Organizations that fail to understand this will hollow out Layer C, producing a dual trap. At the organizational level, they lose the humans who understood why the system was designed as it was. At the codebase level, AI generating code without architectural oversight produces what practitioners call a “Big Ball of Mud”—a sprawling, structureless mass that any veteran engineer recognizes on sight. Someone eventually proposes refactoring it into proper domain-driven design. The room goes quiet. “Technically possible” is the polite way of saying it will cost more than rewriting from scratch—and the people who understood the original domain logic are gone, because you laid them off when AI made coding look easy. Organizational hollowing and codebase decay reinforce each other, and by the time you notice, both are irreversible on any practical timeline.</p>
-</section>
-<section id="sec6" class="sec">
-<h2 class="heading">Discussion</h2>
-<p id="p-33"><b>Limitations.</b> The stratification model proposed here is theoretical, derived from integrating two bodies of work that have not themselves been jointly validated. The operational test for premise-defining tasks—whether completion conditions can be specified in advance—is clear in paradigmatic cases but admits borderline instances. The classification of three mechanisms as “substantially premise-defining” involves analytical judgment that could be contested; in particular, the same mechanism may have fixed-premise and premise-defining components whose relative weight varies by context. Longitudinal studies tracking role transformation and mechanism behavior in AI-adopting organizations would provide valuable empirical grounding.</p>
-<p id="p-34">The structural claim about current architectures is precisely that—a claim about current architectures. A fundamentally different approach to neural computation that achieves genuine compositional metacognition would alter the analysis. No such approach is currently known or publicly proposed, but its future emergence cannot be ruled out.</p>
-<p id="p-35"><b>Broader implications.</b> If centaur stratification is correct, its consequences extend to every industry that adopts AI for cognitive labor. A law firm that automates contract drafting will discover the specification bottleneck: what the contract should say is a premise-defining question that AI cannot resolve alone. A financial institution that automates risk modeling will face comprehension debt: when no one understands why the model is structured as it is, no one can judge when it fails. A hospital that automates diagnosis will encounter automation complacency in its most dangerous form. In each case, the organization will need the same total investment in human expertise—redirected from execution to specification, verification, and judgment. The software industry is merely experiencing this structural shift first, because it adopted AI coding tools first.</p>
-</section>
-<section id="sec7" class="sec">
-<h2 class="heading">Conclusion</h2>
-<p id="p-36">Amodei’s centaur termination thesis is correct for closed systems and fixed-premise tasks. It is incorrect for open systems and premise-defining tasks. The centaur does not die uniformly—it stratifies. The boundary is operationally identifiable: tasks whose completion conditions can be fully specified in advance will migrate to AI alone; tasks whose completion conditions emerge through the work itself will remain centaur territory.</p>
-<p id="p-37">This is not a temporary condition awaiting sufficient scaling. It is a structural consequence of the gap between what current architectures compute and what metacognition requires—a gap that, to the best of my knowledge, no published research roadmap proposes to close.</p>
-<p id="p-38">The computing community should prepare not for the death of the centaur, but for its metamorphosis.</p>
-</section>
-</div>
-<footer class="back"></footer>
-</article>
-<p>The post <a href="https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/">The Centaur Is Not Dying. It Is Stratifying</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/opinion/the-centaur-is-not-dying-it-is-stratifying/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">815869</post-id>	</item>
 	</channel>
 </rss>
