@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/feed/" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org/</link>
 	<description></description>
-	<lastBuildDate>Mon, 28 Dec 2026 21:53:03 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 29 Dec 2026 16:43:58 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,207 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>The Multi-Agent Tax</title>
+		<link>https://cacm.acm.org/blogcacm/the-multi-agent-tax/</link>
+					<comments>https://cacm.acm.org/blogcacm/the-multi-agent-tax/#respond</comments>
+		
+		<dc:creator><![CDATA[Kameshwar Singh]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 16:42:55 +0000</pubDate>
+				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
+		<category><![CDATA[Computing Profession]]></category>
+		<category><![CDATA[Data and Information]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?p=816604</guid>
+
+					<description><![CDATA[<p>There are four questions any team should ask before adding another agent to a task.</p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/the-multi-agent-tax/">The Multi-Agent Tax</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">My team has run the Agent-to-Agent (A2A) protocol in production for months, connecting agents built on LangGraph, Google ADK, and our own code. In an <a href="https://cacm.acm.org/blogcacm/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents/">earlier <em>BLOG@CACM</em> post</a>, I argued that A2A needs an agent registry, so that agents can find each other by capability. A registry tells you which agent can do a job. It cannot tell you whether the job should be split across several agents in the first place, and that is a question about cost.</p>
+
+
+
+<p class="wp-block-paragraph">There is now enough published evidence to answer the question with numbers. This post is arranged around four questions that I think any team should ask before it adds another agent, and I have answered each from public sources: engineering write-ups by companies that run these systems, and studies that measured them. I call what they keep finding the multi-agent tax. It is the extra tokens, delay, and errors that come from coordinating agents, on top of the work each agent does.</p>
+
+
+
+<h3 class="wp-block-heading">What Happened When Teams Added Agents?</h3>
+
+
+
+<p class="wp-block-paragraph">Start with adoption. Databricks, drawing on more than 20,000 organizations that use its platform, reports that use of multi-agent systems grew 327% in four months of 2026.<sup><a href="#two">2</a></sup> Gartner expects more than 40% of agentic AI projects to be canceled by the end of 2027 and names escalating cost among the reasons.<sup><a href="#six">6</a></sup></p>
+
+
+
+<p class="wp-block-paragraph">The most detailed public account of that cost comes from Anthropic, describing the system behind its Research feature. In its data, an agent uses about four times the tokens of a chat exchange, and a multi-agent system about fifteen times.<sup><a href="#seven">7</a></sup> The payoff was real: a lead agent directing subagents beat a single agent by 90.2% on the company&#8217;s internal research evaluation. So was the price. On a browsing benchmark, token usage by itself explained 80% of the variation in performance, which suggests much of the gain was bought with tokens. The early versions also failed in instructive ways. They spawned fifty subagents for simple queries, searched endlessly for sources that did not exist, and distracted one another with updates.<sup><a href="#seven">7</a></sup></p>
+
+
+
+<p class="wp-block-paragraph">A smaller experiment from LangChain shows both sides of the trade.<sup><a href="#five">5</a></sup> Its engineers took a customer-support benchmark and added unrelated domains, each with its own tools, as distractions to test an agent&#8217;s performance. A single agent got worse quickly once two or more tools were present, and its token use kept climbing, while token use in the multi-agent versions stayed roughly flat. Of the latter, the design that routed every reply through a supervisor used more tokens than the one in which agents handed off to each other directly, because the supervisor had to relay what its sub-agents said.</p>
+
+
+
+<h3 class="wp-block-heading">Where Do Experienced Practitioners Disagree?</h3>
+
+
+
+<p class="wp-block-paragraph">Experienced practitioners disagree on whether to build these systems at all. On June 12, 2025, Walden Yan of Cognition, the company behind the Devin coding agent, published a post titled &#8220;Don&#8217;t Build Multi-Agents.&#8221;<sup><a href="#twelve">12</a></sup> He argued that every action an agent takes carries decisions that other agents cannot see. His example is a Flappy Bird clone divided between two subagents. One builds a background that looks like Super Mario, the other a bird that neither looks nor moves like the one in the game, and the agent that combines their work inherits both misunderstandings. Anthropic&#8217;s account of its multi-agent system appeared the next day.<sup><a href="#seven">7</a></sup></p>
+
+
+
+<p class="wp-block-paragraph">Read side by side, the two posts disagree less than their titles suggest. Anthropic says the approach fits poorly when agents must share context or depend heavily on each other, and that most coding work has fewer parallel parts than research.<sup><a href="#seven">7</a></sup> Cognition&#8217;s follow-up in April 2026 accepts designs in which several agents review, advise, and plan while only one makes changes, and it still calls unstructured swarms of negotiating agents &#8220;mostly a distraction.&#8221;<sup><a href="#thirteen">13</a></sup> Both companies end up drawing the line between gathering and acting. Agents that collect information independently split well. Agents whose outputs must agree with each other, as code must, are far harder to split.</p>
+
+
+
+<h3 class="wp-block-heading">Which Common Assumptions Does the Evidence Not Support?</h3>
+
+
+
+<p class="wp-block-paragraph">I count three. The first is that more agents give better answers. A 2026 preprint compared six multi-agent workflows with a single-agent reference across ten benchmarks, using the same model throughout. Five of the six scored below the single agent overall, by 1.7 to 8.8 percentage points, and one of those used 4.34 times the tokens.<sup><a href="#four">4</a></sup> A study led by Google Research ran 180 configurations and found that the outcome depends on the shape of the task. On a financial analysis task with parallel parts, a central coordinator improved results by about 81%. On sequential planning, every multi-agent design did worse than one agent, by 39% to 70%.<sup><a href="#ten">10</a></sup> Figure 1 sets these results beside Anthropic&#8217;s token figures.</p>
+
+
+
+<figure class="wp-block-image"><img fetchpriority="high" decoding="async" width="1700" height="659" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg" alt="Singh, Figure 1, Multiagent tax" class="wp-image-817498" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=300,116 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=768,298 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1024,397 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1536,595 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=1600,620 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig1_.Multiagent-tax.jpg?resize=620,240 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Figure 1. Two published measurements. Left: tokens used per task relative to a chat exchange.<sup><a href="#seven">7</a></sup> Right: change in task performance when agents are added, relative to one agent;<sup><a href="#ten">10</a></sup> the two-tone bar shows the range of losses. The panels do not share a scale.</em></p>
+
+
+
+<p class="wp-block-paragraph">The second is that errors wash out when several agents work on a problem. In the same Google Research study, agents working independently amplified errors by a factor of 17.2, and a central coordinator contained that to 4.4.<sup><a href="#ten">10</a></sup> A Berkeley group that annotated 1,642 execution traces from seven multi-agent frameworks placed about a third of the failures under misalignment between agents.<sup><a href="#one">1</a></sup></p>
+
+
+
+<p class="wp-block-paragraph">The third is that running agents in parallel makes the whole system fast. Anthropic&#8217;s lead agent waits for each batch of subagents to finish, so a single slow subagent can stall the run.<sup><a href="#seven">7</a></sup> <em>Communications </em>presented the general result in 2013, when Dean and Barroso showed how fanning a request out to many workers lets the slowest few set the response time.<sup><a href="#three">3</a></sup> Figure 2 shows the two shapes involved.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" width="1700" height="1020" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg" alt="Singh, Figure 2, Multiagent tax" class="wp-image-817495" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=300,180 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=768,461 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1024,614 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1536,922 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=1600,960 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig2_.Multiagent-tax.jpg?resize=620,372 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Figure 2. The two coordination shapes behind these results. In a chain (top), a failure at one hop sends work back to earlier hops. In a fan-out (bottom), the coordinator&#8217;s context is copied to each worker, the slowest worker sets the latency, and partial results have to be reconciled.</em></p>
+
+
+
+<h3 class="wp-block-heading">What Provably Keeps the Cost Down?</h3>
+
+
+
+<p class="wp-block-paragraph">The remedies with evidence behind them are ordinary engineering, and anyone who has tuned a distributed system will recognize most of them.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Write the effort rules down</strong>. Anthropic dealt with over-spawning by putting scaling rules in the lead agent&#8217;s prompt: one agent and three to ten tool calls for a simple fact; two to four subagents for a comparison; and more than ten only for complex research.<sup><a href="#seven">7</a></sup></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Pass references instead of copies</strong>. Anthropic&#8217;s subagents save their output to external storage and hand the coordinator a pointer to it.<sup><a href="#seven">7</a></sup> In a separate example, a workflow that moved a meeting transcript from Google Drive into Salesforce dropped from about 150,000 tokens to about 2,000 once tool definitions were loaded on demand and intermediate results stayed out of the model&#8217;s context.<sup><a href="#eight">8</a></sup></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Stop the paraphrasing</strong>. LangChain stripped hand-off messages from what its sub-agents saw and let the supervisor forward a sub-agent&#8217;s reply word for word. With clearer names for the hand-off tools, those changes improved the supervisor design by nearly 50% on its benchmark.<sup><a href="#five">5</a></sup></p>
+
+
+
+<p class="wp-block-paragraph">Two further habits come from teams that ship. In the pattern Cognition now runs, a separate agent reviews code from a clean context while a single agent makes the changes.<sup><a href="#thirteen">13</a></sup> And a study presented at ICML 2026, built on twenty case studies and a survey of 86 practitioners with agents in production, found that 68% of those agents execute at most ten steps before a person steps in.<sup><a href="#eleven">11</a></sup></p>
+
+
+
+<p class="wp-block-paragraph">Finally, count cost per completed task. Kapoor and colleagues showed that agent benchmarks reported without cost end up rewarding needlessly expensive designs, and they argue for optimizing accuracy and cost together.<sup><a href="#nine">9</a></sup> I would hold an architecture review to the same standard. Figure 3 turns these remedies into the questions I would put to a design before it gets another agent.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" width="1700" height="689" src="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg" alt="Singh, Figure 3, Multiagent tax" class="wp-image-817491" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=300,122 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=768,311 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1024,415 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1536,623 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=1600,648 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Singh.Fig3_.Multiagent-tax.jpg?resize=620,251 620w" sizes="(max-width: 1700px) 100vw, 1700px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Figure 3. Questions to ask before adding an agent, and what should come with one when the answer is yes: an effort budget, references in place of copies, hand-offs that are not paraphrased, and a single writing agent on short runs. The loop on the left is the measure that shows whether the split paid for itself.</em></p>
+
+
+
+<h3 class="wp-block-heading">Back to the Registry</h3>
+
+
+
+<p class="wp-block-paragraph">Multi-agent systems earn their cost where the work is broad and separable. The same evidence shows large gains there, and my own platform depends on agents from different frameworks calling each other. Every hop still has a price in tokens, in delay, and in chances to misunderstand, and the shape of the task tells you most of that price in advance.</p>
+
+
+
+<p class="wp-block-paragraph">I ended the post on registry by saying that technology changes and patterns stay. The pattern here is one that engineers learned with chatty services: the calls between components need a budget of their own. A registry helps an agent find the right collaborator. Whether it needed one is a question the published numbers can now help answer.</p>
+
+
+
+<h3 class="wp-block-heading">References</h3>
+
+
+
+<p class="wp-block-paragraph"><a id="one"></a>1. Cemri, M,. Pan, M.Z., Yang, S., Agrawal, L.A. et al. Why Do Multi-Agent LLM Systems Fail? <em>Advances in Neural Information Processing Systems (NeurIPS)</em> (2025). arXiv:2503.13657; <a href="https://arxiv.org/abs/2503.13657">https://arxiv.org/abs/2503.13657</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="two"></a>2.&nbsp;Databricks. <em>2026 State of AI Agents</em> (January 2026); <a href="https://www.databricks.com/resources/ebook/state-of-ai-agents">https://www.databricks.com/resources/ebook/state-of-ai-agents</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="three"></a>3. Dean J., and Barroso, L.A. The Tail at Scale. <em>Communications</em> <em>56</em>, 2 (Feb. 2013), 74–80. DOI: 10.1145/2408776.2408794; <a href="https://doi.org/10.1145/2408776.2408794">https://doi.org/10.1145/2408776.2408794</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="four"></a>4.&nbsp;Fu, Y., Fang, R., Shao, J., Zheng, H. et al. Do More Agents Help? Evaluating Accuracy and Cost in LLM Multi-Agent Workflows (2026). <em>arXiv:2606.05670</em>; <a href="https://arxiv.org/abs/2606.05670">https://arxiv.org/abs/2606.05670</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="five"></a>5. Fu-Hinthorn, W. Benchmarking Multi-Agent Architectures. <em>LangChain blog</em> (June 10, 2025); <a href="https://www.langchain.com/blog/benchmarking-multi-agent-architectures">https://www.langchain.com/blog/benchmarking-multi-agent-architectures</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="six"></a>6.&nbsp;Gartner. Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027 (June 25, 2025); <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="seven"></a>7.&nbsp;Hadfield, J., Zhang, B., Lien, K., Scholz, F. et al. How we built our multi-agent research system. <em>Anthropic Engineering</em> (June 13, 2025); <a href="https://www.anthropic.com/engineering/multi-agent-research-system">https://www.anthropic.com/engineering/multi-agent-research-system</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="eight"></a>8. Jones, A., and Kelly, C. Code execution with MCP. <em>Anthropic Engineering</em> (November 4, 2025); <a href="https://www.anthropic.com/engineering/code-execution-with-mcp">https://www.anthropic.com/engineering/code-execution-with-mcp</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="nine"></a>9. Kapoor, S., Stroebl, B., Siegel, Z.S., Nadgir, N. et al. AI Agents That Matter (2024). <em>arXiv:2407.01502</em>; <a href="https://arxiv.org/abs/2407.01502">https://arxiv.org/abs/2407.01502</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="ten"></a>10. Kim, Y., Gu, K., Park, C., et al. Towards a Science of Scaling Agent Systems (2025). <em>arXiv:2512.08296</em>; <a href="https://arxiv.org/abs/2512.08296">https://arxiv.org/abs/2512.08296</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="eleven"></a>11. Pan, M.Z., Arabzadeh, N., Cogo, R., et al. Measuring Agents in Production. <em>Proceedings of the 43rd International Conference on Machine Learning (ICML)</em>, PMLR 306 (2026); <a href="https://proceedings.mlr.press/v306/pan26a.html">https://proceedings.mlr.press/v306/pan26a.html</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="twelve"></a>12.&nbsp;Yan, W. Don&#8217;t Build Multi-Agents. <em>Cognition blog</em> (June 12, 2025); <a href="https://cognition.com/blog/dont-build-multi-agents">https://cognition.com/blog/dont-build-multi-agents</a></p>
+
+
+
+<p class="wp-block-paragraph"><a id="thirteen"></a>13.&nbsp;Yan, W. Multi-Agents: What&#8217;s Actually Working. <em>Cognition blog</em> (April 22, 2026); <a href="https://cognition.com/blog/multi-agents-working">https://cognition.com/blog/multi-agents-working</a></p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="350" height="350" src="https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg?w=350" alt="Kameshwar Singh" class="wp-image-815771" srcset="https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg?resize=300,300 300w" sizes="auto, (max-width: 350px) 100vw, 350px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em><strong>Kameshwar Singh</strong> is Director of Engineering, Global Enterprise Systems, at Cohesity, with approximately 20 years of experience in enterprise technology. His work focuses on enterprise architecture, AI-driven automation, and the integration and governance of intelligent systems. He is an IEEE Senior Member, an ACM Professional Member, and a member of the Forbes Technology Co</em>.</p>
+<p>The post <a href="https://cacm.acm.org/blogcacm/the-multi-agent-tax/">The Multi-Agent Tax</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/blogcacm/the-multi-agent-tax/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">816604</post-id>	</item>
+		<item>
 		<title>EU Project Aims to One-Up Google on Search</title>
 		<link>https://cacm.acm.org/news/eu-project-aims-to-one-up-google-on-search/</link>
 					<comments>https://cacm.acm.org/news/eu-project-aims-to-one-up-google-on-search/#respond</comments>
@@ -752,7 +953,7 @@
 <p id="p-11">My grandfather may have been right. The problems that interest me have always lived between disciplines. From signal processing to robotics, from grocery stores to self-driving cars, and eventually to building a company, what once felt like a tendency to explore too many things turned into exactly what these systems required.</p>
 </section>
 <section id="sec2" class="sec">
-<figure><img fetchpriority="high" decoding="async" class="graphic" src="https://cacm.acm.org/wp-content/uploads/2026/12/3848642_uf01.jpg" alt="Photo" width="418" height="425" data-filename="https://cacm.acm.org/wp-content/uploads/2026/12/3848642_uf01.jpg" /><figcaption>
+<figure><img loading="lazy" decoding="async" class="graphic" src="https://cacm.acm.org/wp-content/uploads/2026/12/3848642_uf01.jpg" alt="Photo" width="418" height="425" data-filename="https://cacm.acm.org/wp-content/uploads/2026/12/3848642_uf01.jpg" /><figcaption>
 <div class="figcaption-footer"> </div>
 </figcaption></figure>
 </section>
@@ -995,248 +1196,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">815869</post-id>	</item>
-		<item>
-		<title>Addressing the Challenges of Agentic AI Coding</title>
-		<link>https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/</link>
-					<comments>https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/#comments</comments>
-		
-		<dc:creator><![CDATA[Amy Buttell]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 21:59:36 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence and Machine Learning]]></category>
-		<category><![CDATA[Computing Profession]]></category>
-		<category><![CDATA[Software Engineering and Programming Languages]]></category>
-		<guid isPermaLink="false">https://cacm.acm.org/?p=816559</guid>
-
-					<description><![CDATA[<p>Researchers have identified failure modes related to context that can send AI coding agents off task.</p>
-<p>The post <a href="https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/">Addressing the Challenges of Agentic AI Coding</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Agentic AI coding tools carry both promise and risk. While developers report increased productivity when using agentic tools, both the media and industry research report cases of agentic AI models going rogue and ignoring developer instructions.<sup><a href="#twelve">12</a>,<a href="#eleven">11</a>,<a href="#fourteen">14</a></sup></p>
-
-
-
-<p class="wp-block-paragraph">When employing agentic AI coding tools, developers, teams, and organizations can speed up code changes, routine maintenance, and large migrations, but the benefits to overall product development depend on how well review, testing, and verification are managed.<sup><a href="#one">1</a>,<a href="#thirteen">13</a>,<a href="#seven">7</a></sup></p>
-
-
-
-<p class="wp-block-paragraph">Possible downsides, in addition to security risks, are AI agents that exhibit task drift, overreach developer instructions, or fall into repeated failure loops.<sup><a href="#ten">10</a>,<a href="#two">2</a></sup> Research links drift to accumulated session context, and agents’ overall success rates fail as tasks lengthen.<sup><a href="#nine">9</a></sup> AI agents also can slow down development through inconsistent follow-through on instructions, ignoring stated guardrails, guessing instead of confirming next steps, and misreporting their own work.</p>
-
-
-
-<p class="wp-block-paragraph">Context engineering is an emerging solution for the challenges developers encounter in agentic AI coding. “Context engineering is about managing the context that you give your AI agents,” said Margaret Storey, professor of computer science at Canada’s University of Victoria. “It involves thinking about what information do we need to give our agents. It is also called a constitution, rules that govern how the agent behaves.” Context engineering helps developers determine what information to deliver to AI agents to optimize development tasks.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>How Developers Use Agentic AI in Software Development</strong></p>
-
-
-
-<p class="wp-block-paragraph">More than two-thirds of professional developers use AI coding agents daily, while 90% use them at least weekly.<sup><a href="#eight">8</a></sup> AI agents are typically deployed to carry out multi-step tasks themselves, instead of answering or carrying out development tasks one question or task at a time.</p>
-
-
-
-<p class="wp-block-paragraph">Developers use agentic AI for a wide variety of routine tasks, including writing tests, documentation, general refactoring, and simple debugging.<sup><a href="#eight">8</a></sup> Agents write new features, finish assigned tickets, find and fix bugs, and tidy existing code.<sup><a href="#five">5</a>,<a href="#sixteen">16</a></sup> They modernize older systems, run prototypes and experiments, and explain older code.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Context and Context Engineering in Agentic AI Coding</strong></p>
-
-
-
-<p class="wp-block-paragraph">Context is all of the information, prompt, tool definitions, instructions, and project rules loaded by an AI agent in one LLM request-response cycle, or turn.<sup><a href="#fifteen">15</a></sup> Context engineering involves the deliberate curation of what instructions, information, project rules, and more an agent receives and in what order.</p>
-
-
-
-<p class="wp-block-paragraph">Context engineering begins where prompt engineering ends. “What you put inside the prompt are the specification for a task,” said Aris Vasilopoulos, a senior research scientist at a biotechnology company. “The engineering that goes into making a prompt is asking the right questions and sequencing thoughts in the right way so that the session leads to the result you were expecting.”</p>
-
-
-
-<p class="wp-block-paragraph">“The context engineering component is what happens after that prompt is fired off,” Vasilopoulos continued. “You begin assembling the different pieces of data, information, and context to execute on that prompt’s behalf. The prompt asks the question, but the context is how you get the answer. While the wrong prompt won’t get you the right answer, the wrong context will create a situation where you will be doing way more work than you need to get the right answer.”</p>
-
-
-
-<p class="wp-block-paragraph">“It’s all so new it’s hard to call anything engineering at this point,” said Drew Breunig, CEO at CMPND, a company that builds AI apps. “We’re all in science mode. We’re at the beginning of laying the foundation for engineering as we accrue more data and results. There’s no book that someone can study to be perfect at this.”</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Emerging Challenges within Agentic AI Coding</strong></p>
-
-
-
-<p class="wp-block-paragraph">Problems with agentic AI-enabled coding emerge in a variety of ways in the coding process. Some process and communication problems have emerged, in addition to a variety of failure modes related to context.</p>
-
-
-
-<p class="wp-block-paragraph">Daye Nam, assistant professor in the Informatics Department at the University of California at Irvine’s Donal Bren School of Information and Computer Science, said her research reveals that developers can have difficulty stating the rationale, goal, or purpose of their work to agents asked to carry out a project. “Developers and other people are not really good at communicating the purpose of their tasks with AI agents,” she said. “That important information is missing which both humans and large language models need, but often lack.”</p>
-
-
-
-<p class="wp-block-paragraph">Developers on existing projects where sufficient context already exists may not run into context problems with their agents, she added. “But if I’m starting my own project with an AI without much context, like review or code review, then I don’t know when it will get totally out of my control,” she said, “because the AI will tend to reinforce in a direction that may be different from what I had in mind.”</p>
-
-
-
-<p class="wp-block-paragraph">CMPND’s Breunig has identified six specific challenges or failure modes related to agentic AI context that cause agents to go off task in various stages of the software development lifecycle.<sup><a href="#six">6</a></sup> They include:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Context poisoning: Agents hallucinate and/or introduce other errors into a coding task, then reference them repeatedly.</li>
-
-
-
-<li>Context distraction: In long sessions, agents over-focus on the history of the context, neglecting what was learned in training.</li>
-
-
-
-<li>Context confusion: Agents get sidetracked by superfluous information and tools, producing low quality responses.</li>
-
-
-
-<li>Context clash: Contradictory information causes agents to skew their reasoning, negatively affecting performance.</li>
-
-
-
-<li>Fighting the weights: Agents fail to respond to instructions because the model isn’t trained to achieve the desired result.</li>
-
-
-
-<li>Context inertia: Agents relentlessly follow instructions, committing to hypothesis, subtask, or a goal and continue to pursue it even after the evidence demonstrates otherwise.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">One of the most common context mistakes at the organizational level is assuming that context transfers unchanged across teams, according to Emerson Murphy-Hill, a principal research scientist at Microsoft. “We’ve observed that, when trying to showcase the benefits of AI, a specific example that’s compelling to one person in an organization can be completely uninspiring to another,” said Murphy-Hill. While identifying specific context failure modes is important, he said, users may flounder in implementing them without specific relevant use cases.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>How to Improve Agentic AI Coding with Context Engineering</strong></p>
-
-
-
-<p class="wp-block-paragraph">As agentic AI-enabled coding evolves, and organizations, teams, and developers become more accustomed to working with agents, strategies are evolving to improve both the productivity of agent-developer teams and the results that stem from those partnerships. Some of the tactics and strategies that organizations, teams, and developers employ include:</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Sharing effective rules and context:</strong> Writing effective rules and context for agents is a key variable in improving the performance of agents engaged in coding tasks, Nam said. “If you know how to write good rules and context, that means you know what information can be useful for agents in doing a particular coding task well.”</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Treating agents like colleagues:</strong> Vasilopoulos suggested treating AI agents like a colleague to improve results. “If you’re going to ask somebody to do some work on your behalf, you’re going to share all your notes and if you think about what notes a colleague would need to help you, then that’s the exact same context you need to give your agent,” he said.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Arming developers with mental models</strong>: “The thing you have to do is arm developers with the mental model that allows them to be productive when they sit down at the keyboard and start asking questions,” Breunig said. “You end up focusing on the art of the possible, on use case, on rough descriptions of what’s going on behind the scenes, and showing rather than telling.”</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Building effective harnesses</strong>: “Many developers create harnesses to build structures and systems for the agents that instruct the agents what to do specifically,” said Nam. “Developers need to check on their agents and add test cases and verification steps to better control agents and force them not to go too far.”</p>
-
-
-
-<p class="wp-block-paragraph">A strong harness can counter the failure models identified by Breunig. For example, tool selection—giving the agents only the material and tools they need—reduces context confusion and contradiction, as seen in the LangChain demonstration of Breunig’s techniques.<sup><a href="#seventeen">17</a></sup></p>
-
-
-
-<p class="wp-block-paragraph">As agentic AI-enabled coding advances, frontier model coding tools are incorporating harnessing tactics to help developers avoid problems and failure modes. “Claude code, Copilot, and other tools will compact your harness or remove very long tool calls that are no longer relevant,” Breunig said. “They will also use subagents.”</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Split big tasks into smaller, separate focused ones</strong>: The longer a task takes, the more likely it is that context failures will develop. Break tasks into small, isolated jobs that each have their own context, known as context quarantine, Breunig said. Context quarantine helps mitigate context poisoning, distraction, confusion, and clash.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Remove contradictory information</strong>: Agents tend to get confused when confronted with contradictory information. Often, developers try different hypotheses and ideas when working on an involved task. However, agent performance tends to degrade over time as contradictory information accrues. One solution is to use context pruning, which removes extraneous or erroneous information, directions, and context, according to Breunig.<sup><a href="#five">5</a></sup></p>
-
-
-
-<p class="wp-block-paragraph"><strong>Sharing relevant use cases with teams:</strong> At Microsoft, localized learning helps teams improve their ability to use context engineering in agentic AI coding. “Localized learning is where individual teams share use cases that have been impactful for them,” said Murphy-Hill. “The idea here is that someone who works in a context similar to yours is more likely to have a relevant recommendation than someone who does something very different.”</p>
-
-
-
-<p class="wp-block-paragraph"><strong>References</strong></p>
-
-
-
-<hr class="wp-block-separator has-alpha-channel-opacity"/>
-
-
-
-<p class="wp-block-paragraph"><a id="one"></a>1. Anthropic, How AI is Transforming Work at Anthropic (Dec. 2, 2025); <a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic</a> </p>
-
-
-
-<p class="wp-block-paragraph"><a id="two"></a>2. Arike, R., Donoway, E., Bartsch, H, and Hobbhan, M. Evaluating Goal Drift in Language Model Agents.<em> Proceedings of the AAAI/ACM Conference on AI, Ethics and Society</em> (Oct. 15, 2025); <a href="https://ojs.aaai.org/index.php/AIES/article/view/36541">https://ojs.aaai.org/index.php/AIES/article/view/36541</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="three"></a>3. Assigning, tracking, and troubleshooting Copilot Cloud Agents. <em>Microsoft</em> (April 1, 2026); <a href="https://bit.ly/4CUkfpk">https://bit.ly/4CUkfpk</a>   </p>
-
-
-
-<p class="wp-block-paragraph"><a id="four"></a>4. Bogdanov, M. AI Coding Agents: Adoption Trends. <em>JetBrains</em> (Aug. 18, 2026); <a href="https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/">https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="five"></a>5. Breunig, D. How to Fix Your Context. (June 26, 2025); <a href="https://bit.ly/4k6eKf1">https://bit.ly/4k6eKf1</a>  </p>
-
-
-
-<p class="wp-block-paragraph"><a id="six"></a>6. Breunig, D. The State of Context Engineering, Oct. 24, 2026, <a href="https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html">https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="seven"></a>7. DORA. Announcing the 2025 Dora Report: State of AI-Assisted Software Development (Sept. 25, 2025); <a href="https://bit.ly/4yWrKZW">https://bit.ly/4yWrKZW</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="eight"></a>8. Huang, R., Reyna, A., Lerner, S., Xia, H., and Hempel, B. Professional Software Developers Don’t Vibe, They Control: AI Agent Use for Coding in 2025. <em>arXiv</em> (Dec. 16, 2025); <a href="https://arxiv.org/html/2512.14012v1">https://arxiv.org/html/2512.14012v1</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="nine"></a>9. Kwa, T., West, B., Becker, J., Deng A. et al. Measuring AI Ability to Complete Long Software Tasks. <em>METR</em> (July 10, 2026); <a href="https://arxiv.org/abs/2503.14499">https://arxiv.org/abs/2503.14499</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="ten"></a>10. Nanda, R., Maddila, C, Jha, S. et al. Wink: Recovering from Misbehavior in Coding Agents. <em>arXiv </em>(Feb. 20, 2026); <a href="https://arxiv.org/pdf/2602.17037">https://arxiv.org/pdf/2602.17037</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="eleven"></a>11.  Sarig, D. Rogue AI Agents: What They Are, Recent Incidents, and How to Stop Them. <em>Pillar Security</em> (Oct. 14, 2026); <a href="https://www.pillar.security/blog/rogue-ai-agents">https://www.pillar.security/blog/rogue-ai-agents</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="twelve"></a>12. Sonarysource.com. State of Code Developer Survey (Jan. 8, 2026); <a href="https://www.sonarsource.com/state-of-code-developer-survey-report.pdf">https://www.sonarsource.com/state-of-code-developer-survey-report.pdf</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="thirteen"></a>13. Spotify Engineering. Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations (April 22, 2026); <a href="https://bit.ly/4kqbug4">https://bit.ly/4kqbug4</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="fourteen"></a>14. Tang, N., Chen, C., Xu, G. et al. How Coding Agents Fail Their Users: A Large Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions. <em>arXiv</em> (Aug. 31, 2026); <a href="https://arxiv.org/abs/2605.29442">https://arxiv.org/abs/2605.29442</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="fifteen"></a>15. What is Context Engineering? IBM; <a href="https://www.ibm.com/think/topics/context-engineering">https://www.ibm.com/think/topics/context-engineering</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="sixteen"></a>16. 2025 Developer Survey. <em>Stack Overflow</em> (July 31, 2025); <a href="https://survey.stackoverflow.co/2025/">https://survey.stackoverflow.co/2025/</a></p>
-
-
-
-<p class="wp-block-paragraph"><a id="seventeen"></a>17. LangChain-AI, How To Fix your Context: Optimizing LLM Context Windows for Improved Performance (October 2025); <a href="https://www.sourcepulse.org/projects/15112735">https://www.sourcepulse.org/projects/15112735</a></p>
-
-
-
-<p class="wp-block-paragraph"><strong><em>Amy Buttell</em></strong> <em>is a Silver Spring, MD-based technology, legal, and business journalist, content creator, writer, and ghostwriter.</em></p>
-<p>The post <a href="https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/">Addressing the Challenges of Agentic AI Coding</a> appeared first on <a href="https://cacm.acm.org">Communications of the ACM</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://cacm.acm.org/news/addressing-the-challenges-of-agentic-ai-coding/feed/</wfw:commentRss>
-			<slash:comments>1</slash:comments>
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">816559</post-id>	</item>
 	</channel>
 </rss>
