@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Wed, 30 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 02:00:00 GMT</lastBuildDate>
     <item>
       <title>MiniCPM-o 5.5 | Native Full-Duplex Omni-Modal Agent Model · OpenBMB</title>
       <link>https://openbmb.cn/en/model/minicpm-o-5-5</link>
@@ -17,28 +17,17 @@ Code: https://github.com/OpenBMB/MiniCPM-o</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>DM1-Flash: Towards Dexterous Intelligence</title>
-      <link>https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</link>
-      <guid isPermaLink="true">https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</guid>
-      <description>Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision-language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm.
+      <title>LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</title>
+      <link>https://arxiv.org/abs/2612.44721</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44721</guid>
+      <description>We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.
 
-Tasks: Robotics
+Authors: Haoxing Chen, Kun Chen, Xueyi Chen, Zhiyu Cui, Jinjie Gu, Zhangxuan Gu, Yuge Huang, Yilei Jiang, Zhenzhong Lan, Hao Li, Jianguo Li, Yuke Li, Huabin Liu, Haoxuan Liu, Kaiyang Liu, Jian Liu, Lin Liu, Zihang Liu, Yuxuan Lou, Yuxin Ma, Guobin Ma, Xiusong Sun, Renhe Sun, Ye Tao, Qi Wang, Huanyu Wang, Weiqiang Wang, Lingxiao Wei, Jincenzi Wu, Rumeng Wu, Yipeng Xing, Chenyi Yan, Kai Yang, Yingtao Zhang, Zhihui Zhang, Yuan Zhou, Liwang Zhu, Pengcheng Zhu
 
-Code: https://github.com/dexmal/opendm</description>
+Tasks: Audio understanding, Automatic Speech Recognition, Computer Use Agents, Full-Duplex Spoken Dialogue, Speech-to-Speech, Speech Translation, Text-to-speech
+
+Code: https://github.com/inclusionAI/LLaDA3.0-Live</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</title>
-      <link>https://arxiv.org/abs/2612.40502</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.40502</guid>
-      <description>Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.
-
-Authors: Lucian Bicsi
-
-Tasks: Long Context
-
-Code: https://github.com/hashgrid-labs/kvbits</description>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
@@ -54,19 +43,6 @@ Code: https://github.com/H-EmbodVis/Uspace</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose</title>
-      <link>https://arxiv.org/abs/2612.44071</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44071</guid>
-      <description>Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal by predicting pressure from egocentric video. Yet it is unclear whether what they predict is touch at all. Pressure is correlated with hand pose, since a closed hand usually presses, so a model can score well by reading pose alone. Current metrics cannot tell the difference: on EgoTouch, one constant map per hand earns 66% of the best model's overlap score. We present TouchOrPose, a diagnostic benchmark that tests whether predicted touch goes beyond hand pose. It consists of (1) 99,374 pairs of moments in which a hand has nearly the same estimated pose but presses differently, and asks which one presses harder; (2) two references, a pose-only model and each model retrained without images, to measure what the images add; and (3) a motion-capture check that exposes gains that are only pose missed by the video-based estimator. The benchmark revises what two recent models appear to do. HOPE and TouchAnything rank 70% and 75% of pairs correctly, against 55% for pose alone, and both lose accuracy without images. But where motion capture exists, averaging the pressure of the most similar recorded poses, without images, beats HOPE and is on par with TouchAnything. When captured poses match, images still help both models, but only TouchAnything clearly beats this search. We argue that a vision-to-touch model should be credited only for what it predicts better than hand pose alone. We release our toolkit so that this can be checked before predicted touch is used to train robots. Page: https://reaganwu.github.io/TouchOrPose Code: https://github.com/ReaganWu/TouchOrPose Demo: https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo
-
-Authors: Zhuoyu Wu, Wenhui Ou, Yixing Zhang, Dongjun Wu, Xuhong Qiu, Jiachi Zhang, Pei-Sze Tan, Mingze Sun, Yu Sen To, Wenqi Fang, Dong Liu, Chuan Qin, Heshan Li
-
-Tasks: Egocentric Vision, Robotics
-
-Code: https://github.com/ReaganWu/TouchOrPose</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>RSIBench: Can AI Agents Improve Their Own Harnesses?</title>
       <link>https://arxiv.org/abs/2612.41450</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.41450</guid>
@@ -80,16 +56,14 @@ Code: https://github.com/AgentExams/RSIBench</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</title>
-      <link>https://arxiv.org/abs/2612.44721</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44721</guid>
-      <description>We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.
+      <title>DM1-Flash: Towards Dexterous Intelligence</title>
+      <link>https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</link>
+      <guid isPermaLink="true">https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</guid>
+      <description>Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision-language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm.
 
-Authors: Haoxing Chen, Kun Chen, Xueyi Chen, Zhiyu Cui, Jinjie Gu, Zhangxuan Gu, Yuge Huang, Yilei Jiang, Zhenzhong Lan, Hao Li, Jianguo Li, Yuke Li, Huabin Liu, Haoxuan Liu, Kaiyang Liu, Jian Liu, Lin Liu, Zihang Liu, Yuxuan Lou, Yuxin Ma, Guobin Ma, Xiusong Sun, Renhe Sun, Ye Tao, Qi Wang, Huanyu Wang, Weiqiang Wang, Lingxiao Wei, Jincenzi Wu, Rumeng Wu, Yipeng Xing, Chenyi Yan, Kai Yang, Yingtao Zhang, Zhihui Zhang, Yuan Zhou, Liwang Zhu, Pengcheng Zhu
+Tasks: Robotics
 
-Tasks: Audio understanding, Automatic Speech Recognition, Computer Use Agents, Full-Duplex Spoken Dialogue, Speech-to-Speech, Speech Translation, Text-to-speech
-
-Code: https://github.com/inclusionAI/LLaDA3.0-Live</description>
+Code: https://github.com/dexmal/opendm</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -116,6 +90,32 @@ Authors: Maxim Smolyakov, Maxim Metalnikov, Artemiy Tarazanov, Ilya Borovik, Rus
 Tasks: Full-Duplex Spoken Dialogue, Omni models, Reinforcement Learning, Speech-to-Speech, Voice cloning
 
 Code: https://github.com/ai-forever/russian-omni-duplex</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</title>
+      <link>https://arxiv.org/abs/2612.40502</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40502</guid>
+      <description>Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.
+
+Authors: Lucian Bicsi
+
+Tasks: Long Context
+
+Code: https://github.com/hashgrid-labs/kvbits</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose</title>
+      <link>https://arxiv.org/abs/2612.44071</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44071</guid>
+      <description>Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal by predicting pressure from egocentric video. Yet it is unclear whether what they predict is touch at all. Pressure is correlated with hand pose, since a closed hand usually presses, so a model can score well by reading pose alone. Current metrics cannot tell the difference: on EgoTouch, one constant map per hand earns 66% of the best model's overlap score. We present TouchOrPose, a diagnostic benchmark that tests whether predicted touch goes beyond hand pose. It consists of (1) 99,374 pairs of moments in which a hand has nearly the same estimated pose but presses differently, and asks which one presses harder; (2) two references, a pose-only model and each model retrained without images, to measure what the images add; and (3) a motion-capture check that exposes gains that are only pose missed by the video-based estimator. The benchmark revises what two recent models appear to do. HOPE and TouchAnything rank 70% and 75% of pairs correctly, against 55% for pose alone, and both lose accuracy without images. But where motion capture exists, averaging the pressure of the most similar recorded poses, without images, beats HOPE and is on par with TouchAnything. When captured poses match, images still help both models, but only TouchAnything clearly beats this search. We argue that a vision-to-touch model should be credited only for what it predicts better than hand pose alone. We release our toolkit so that this can be checked before predicted touch is used to train robots. Page: https://reaganwu.github.io/TouchOrPose Code: https://github.com/ReaganWu/TouchOrPose Demo: https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo
+
+Authors: Zhuoyu Wu, Wenhui Ou, Yixing Zhang, Dongjun Wu, Xuhong Qiu, Jiachi Zhang, Pei-Sze Tan, Mingze Sun, Yu Sen To, Wenqi Fang, Dong Liu, Chuan Qin, Heshan Li
+
+Tasks: Egocentric Vision, Robotics
+
+Code: https://github.com/ReaganWu/TouchOrPose</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -180,19 +180,6 @@ Tasks: Full-Duplex Spoken Dialogue, Speech-to-Speech
 
 Code: https://github.com/llm-jp/llm-jp-live-v1</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Crumble: Large-Scale Pretraining for Human-Object Interaction Reconstruction</title>
-      <link>https://arxiv.org/abs/2612.44439</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44439</guid>
-      <description>Images of people interacting with objects are abundant, yet their 3D annotations are scarce and mostly limited to lab captures. Existing approaches to 3D human-object interaction reconstruction either train on these constrained datasets and fail to generalize, or rely on foundation models for initialization followed by typically costly per-image optimization. Our key idea is to trade clean labels and test-time optimization for large-scale noisy supervision. We automatically annotate 1.45M diverse in-the-wild interactions with off-the-shelf foundation models that reconstruct humans and objects independently, and align them through monocular depth estimates. Individually, these labels can be noisy; at scale, they enable training our model &quot;Crumble&quot;, which jointly predicts whole-body human and object poses, along with an interaction distance field, from a single image. On the challenging Open3DHOI in-the-wild benchmark, it outperforms all optimization-based and initialization-free learning-based methods without any initialization or test-time optimization. We also show successful transfer results on the standard in-lab BEHAVE benchmark. Beyond reconstruction, probing Crumble's frozen features sets a new state of the art for dense 3D human contact estimation on the DAMON and 3DIR benchmarks, surpassing all specialized methods. Our data, code, and models will be publicly released on the project page: https://crumble.abenetatos.com.
-
-Authors: Alexandros Benetatos, Ilya A. Petrov, Gerard Pons-Moll, Gül Varol
-
-Tasks: 3D Reconstruction, Human Mesh Recovery, Human-Object Interaction Detection
-
-Code: https://github.com/alex-bene/crumble</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</title>
@@ -260,6 +247,19 @@ Tasks: Agents, Code Generation, Instruction Following, Language Modeling, Questi
 
 Code: https://github.com/llm-jp/llm-jp-4-cookbook</description>
       <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma</title>
+      <link>https://arxiv.org/abs/2612.40388</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40388</guid>
+      <description>The Central Dogma of molecular biology -- governing how genetic information flows across DNA, RNA, and protein and how these molecules work together in complexes -- underpins modern biology and medicine, from mRNA therapeutics and genome editors to engineered proteins. Yet it remains unclear whether AI agents can carry out real biomolecular research and design across these modalities, because existing benchmarks focus largely on static questions, general science, single-domain protein tasks, or closed grading rubrics. We introduce DogmaBench, an open-source benchmark of 46 long-horizon tasks built from published wet-lab experiments across DNA, RNA, protein, and cross-modal complexes, evaluated in isolated containers with offline verification. Across 15 frontier agent configurations from eight organizations, the top system (Codex / GPT-6.2 Astra) solves 67.4% of tasks, followed by GPT-6 Astra (63.0%) and GPT-6.1 Terra (56.5%), while several strong coding models solve under 30%. Comparing binary task resolution with Scientific Completion shows that coding skill alone does not guarantee scientific validity: agents routinely build working software pipelines yet miss key biophysical constraints. Controlled context-window experiments on DeepSeek V4.1 Flash and GPT-6.1 Terra, together with molecular case studies, further show how context compaction, agent working styles, and physical blind spots shape current scientific agents.
+
+Authors: Xiangyu Wen, Ruizhe Chen, Hengrui Gu, Haowen Xu, Xuchen Li, Yujing Bian, Kun Li, Xia Hu, Wenlong Zhang, Kaixiong Zhou
+
+Tasks: Biology, Long-Horizon Agents, Scientific Reasoning
+
+Code: https://github.com/seek-bio/dogmabench</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
