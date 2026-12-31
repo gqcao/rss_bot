@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Thu, 31 Dec 2026 03:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 04:00:00 GMT</lastBuildDate>
     <item>
       <title>MiniCPM-o 5.5 | Native Full-Duplex Omni-Modal Agent Model · OpenBMB</title>
       <link>https://openbmb.cn/en/model/minicpm-o-5-5</link>
@@ -26,6 +26,19 @@ Tasks: Robotics
 
 Code: https://github.com/xiaomirobotics/xiaomi-robotics-2</description>
       <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PixelWorld: Physically Consistent Video Generation with Pixel Programming</title>
+      <link>https://arxiv.org/abs/2612.47147</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47147</guid>
+      <description>Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.
+
+Authors: SiYuan Ma, Ruotian Peng, Yuntian Wang, YuAn Wang, Yu Qi, Wenqian Zhang, Feiyang Liu, Cheng Ye, Yixuan Ye, Yatian Pang, Siyuan Wang, Zhen Liu, Yandong Wen, Weiyang Liu
+
+Tasks: Image editing, Text-to-Image Generation, Video Editing, Video generation
+
+Code: https://github.com/Sphere-AI-Lab/PixelWorld</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</title>
@@ -54,69 +67,43 @@ Code: https://github.com/Aixio-AI/DesignX</description>
       <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>YiMu: Direct Your Avatar in Real Time with Versatile Control</title>
-      <link>https://arxiv.org/abs/2612.45409</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45409</guid>
-      <description>Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.
+      <title>PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</title>
+      <link>https://arxiv.org/abs/2612.47191</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47191</guid>
+      <description>Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/
 
-Authors: Yanghao Wang, Hongrui Wang, Dong Liang, Yiling Kuang, Bowen Dong, Rongjin Guo, Leung Ka Chun, Yunqiao Yang, Jiale Yuan, Huankang Guan, Yuyang He, Xinyu Fu, Yang Bo, Tianyu Huang, Kien T. Pham, Chenyang Lei, Suiyun Zhang, Yuhao Liu, Rui Liu, Long Chen
+Authors: Yawen Luo, Nanxuan Zhao, Ziwen Chen, Difan Liu, Haitian Zheng, Krishna Kumar Singh, Yiran Xu, Tianfan Xue
 
-Tasks: Instruction Following, Streaming Video Understanding, Talking Head Generation, Video Editing, Video generation
+Tasks: Image editing, Image generation, Text-to-Image Generation, Visual Grounding
 
-Code: https://github.com/YiMu-VidGen/YiMu</description>
+Code: https://github.com/luo0207/PreciseGen</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>When Agents Can Rewrite Model Weights</title>
+      <link>https://arxiv.org/abs/2612.44245</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44245</guid>
+      <description>Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients. Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns.
+
+Authors: Yutao Sun, Yue Xu, Mingshuai Chen, Tiancheng Zhao
+
+Tasks: Automatic Speech Recognition, Coding Agents, Image Captioning, Mathematics, Reinforcement Learning
+
+Code: https://github.com/Xxxxxsun/weight-space-programming</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>PixelWorld: Physically Consistent Video Generation with Pixel Programming</title>
-      <link>https://arxiv.org/abs/2612.47147</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.47147</guid>
-      <description>Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.
+      <title>LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader</title>
+      <link>https://arxiv.org/abs/2612.45079</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45079</guid>
+      <description>In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this finding, we build LEND (learn near, borrow far), in which draft layers attend to the latest tokens and borrow the far context through frozen copies of these heads, which read the target's KV cache. LEND leaves the training of parallel drafters such as DFlash and DSpark unchanged: trained only with inputs of up to 4K tokens, they handle up to 1M tokens, over 200 times longer, with this one group as their only reader and a KV cache of fixed size. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 tokens accepted per step over 20 long-input sets from 32K to 1M tokens, against 1.87 for DSpark and 3.73 with long-context training; at about 1M, it still gets 3.97-4.31, against 1.18-1.62 for DSpark. In SGLang, it decodes 3.1-3.4x as fast as the target alone from 32K to 1M. Our code is available at https://github.com/TUDa-HWAI/LEND.
 
-Authors: SiYuan Ma, Ruotian Peng, Yuntian Wang, YuAn Wang, Yu Qi, Wenqian Zhang, Feiyang Liu, Cheng Ye, Yixuan Ye, Yatian Pang, Siyuan Wang, Zhen Liu, Yandong Wen, Weiyang Liu
+Authors: Xiaolin Lin, Jingcun Wang, Kai-Chiang Wu, Bing Li, Grace Li Zhang
 
-Tasks: Image editing, Text-to-Image Generation, Video Editing, Video generation
+Tasks: Long Context
 
-Code: https://github.com/Sphere-AI-Lab/PixelWorld</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>FlashLVSM: A Constant-Time View-Synthesis Transformer</title>
-      <link>https://arxiv.org/abs/2612.46632</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.46632</guid>
-      <description>Latent scene representations have emerged as a promising alternative for novel view synthesis, encoding multi-view observations into learned features without relying on predefined geometric primitives or rendering operations. Despite their promise, realizing them with modern neural architectures, such as transformers, often incurs substantial rendering cost. As the number and resolution of source views increase, every target token repeatedly attends to a growing set of source tokens through a deep neural renderer, causing the rendering cost to grow rapidly. We present FlashLVSM, a constant-time view-synthesis transformer co-designed around four complementary principles. A richer, more 3D-expressive latent representation enables us to use a lightweight decoder without sacrificing rendering quality. We independently encode spatially coherent groups of source views and select the most relevant group for each target, improving both encoding efficiency and rendering quality in many-view settings. Target-aware token pruning further reduces the number of source tokens, while mixed-precision inference accelerates the remaining decoder computation. Together, these designs keep the computational cost of the neural renderer independent of the number of source views after group retrieval. FlashLVSM renders 256times256 images at 188 FPS on a single consumer-grade GPU, maintaining its speed from 32 to 256 input views, and is over 100times faster than LagerNVS at 256 views. Despite these computational savings, FlashLVSM consistently outperforms LagerNVS in rendering quality, achieving up to 7.84 dB higher PSNR.
-
-Authors: Younggeun Lee, Byeonghyeon Lee, Seungtae Nam, Seungryong Lee, Jungwoo Kim, Woonho Ko, Solgil Oh, Jiaolong Yang, Eunbyung Park
-
-Tasks: Novel View Synthesis
-
-Code: https://github.com/Younggeun-L/flashlvsm</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>FileMem: Remembering Personal Files at the Right Level of Detail</title>
-      <link>https://arxiv.org/abs/2612.42665</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.42665</guid>
-      <description>Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question. We call this mismatch &quot;the level-of-detail gap&quot; and introduce FileMem, a memory system that stores observations at multiple fidelities. For each required claim, FileMem assesses whether an observation is eligible for the claim type and whether its content supports the claim. When evidence is insufficient, it inspects the relevant source region under a cost budget and retains reusable observations for later questions. On HippoCamp, FileMem outperforms all evaluated research baselines in both file retrieval and answer accuracy on the factual-retention task, achieving 65.6 File F1 and 61.4% accuracy with a Qwen3.8-27B backbone. Compared with the closed-source ChatGPT Desktop (GPT-5.2), it nearly doubles File F1 (65.6 vs. 35.3) with answer accuracy within 1.4 percentage points (61.4% vs. 62.8%). Compared with a memory baseline, full FileMem reduces the unsupported-claim rate from 11.7% to 4.9%, and observation reuse reduces query-time perception wall time by 26.7% on a media-heavy question sequence.
-
-Authors: Hoang-Nhat Nguyen, Nguyen Bao Anh, Chen Change Loy
-
-Tasks: Document Understanding, Question Answering, Retrieval, Video Question Answering
-
-Code: https://github.com/synvo-ai/FileMem</description>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Scaling General Architectures and Optimizers with Automatic Parameterization</title>
-      <link>https://arxiv.org/abs/2612.46437</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.46437</guid>
-      <description>How should the initialization, learning rate, and other hyperparameters of a neural network scale with its width, depth, context length, or batch size? Existing answers have each been derived for a specific architecture, optimizer, and scaling axis, as in $μ$P for width, Depth-$μ$P and CompleteP for depth, and SDE models of stochastic gradient training for batch size. We show that these rules follow from a single principle: as the scaled sizes grow, the training program should approach a limit that is still the same program. Concretely, we require maximal balance, i.e., that no contribution to the input of a nonlinear instruction, whether from the initial weights, their updates, or constants such as Adam's $ε$, becomes negligible in the limit, a single condition that also ensures stability. We develop automatic parameterization (AutoP), a general formulation that turns the principle into inequalities on the exponents of all hyperparameters and solves them. AutoP recovers $μ$P, the depth scalings, and the SDE batch-size rules across architectures and optimizers. It also finds rules that transfer hyperparameters in settings without an accepted scaling rule, such as a learning rate that is linear in the batch size for Lion and decays as the inverse square root of the width for Hyperball. Applied without modification to all 35 Flax model families in the HuggingFace Transformers library, AutoP finds a unique scaling rule for each, under which the optimal learning rate transfers across widths for all twelve families we train. Its rules also transfer the optimal learning rate for seventeen optimizers. Much as automatic differentiation replaced the error-prone derivation of gradients, AutoP replaces the error-prone derivation and implementation of scaling rules, letting practitioners scale up new architectures and optimizers directly from their training code.
-
-Authors: Shikai Qiu, Martin Marek, Zixi Chen, Andres Potapczynski, Andrew Gordon Wilson
-
-Tasks: Image Classification, Language Modeling
-
-Code: https://github.com/shikaiqiu/automatic-parameterization</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/TUDa-HWAI/LEND</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>DM1-Flash: Towards Dexterous Intelligence</title>
@@ -127,32 +114,6 @@ Code: https://github.com/shikaiqiu/automatic-parameterization</description>
 Tasks: Robotics
 
 Code: https://github.com/dexmal/opendm</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis</title>
-      <link>https://arxiv.org/abs/2612.45348</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45348</guid>
-      <description>In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.
-
-Authors: Yunqiao Yang, Yuhao Liu, Jiale Yuan, Rongjin Guo, Dong Liang, Yanghao Wang, Ka Chun Leung, Yiling Kuang, Hongrui Wang, Rui Liu, Hongsheng Li
-
-Tasks: Coding Agents, Video generation
-
-Code: https://github.com/YiMu-VidGen/CodeWorld-Bench</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
-      <link>https://arxiv.org/abs/2612.44265</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44265</guid>
-      <description>Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.
-
-Authors: Jiakun Zheng, Zehao Yu, Feng Jian, Jiyuan Shi, Chenjia Bai, Xuelong Li
-
-Tasks: Continuous Control, Egocentric Vision, Humanoid Robotics, Motion Generation, World Models
-
-Code: https://github.com/Gamma-Robot/Gamma-Zero</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -169,6 +130,84 @@ Code: https://github.com/OpenGWM/GWM-Elysium</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>FlashLVSM: A Constant-Time View-Synthesis Transformer</title>
+      <link>https://arxiv.org/abs/2612.46632</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.46632</guid>
+      <description>Latent scene representations have emerged as a promising alternative for novel view synthesis, encoding multi-view observations into learned features without relying on predefined geometric primitives or rendering operations. Despite their promise, realizing them with modern neural architectures, such as transformers, often incurs substantial rendering cost. As the number and resolution of source views increase, every target token repeatedly attends to a growing set of source tokens through a deep neural renderer, causing the rendering cost to grow rapidly. We present FlashLVSM, a constant-time view-synthesis transformer co-designed around four complementary principles. A richer, more 3D-expressive latent representation enables us to use a lightweight decoder without sacrificing rendering quality. We independently encode spatially coherent groups of source views and select the most relevant group for each target, improving both encoding efficiency and rendering quality in many-view settings. Target-aware token pruning further reduces the number of source tokens, while mixed-precision inference accelerates the remaining decoder computation. Together, these designs keep the computational cost of the neural renderer independent of the number of source views after group retrieval. FlashLVSM renders 256times256 images at 188 FPS on a single consumer-grade GPU, maintaining its speed from 32 to 256 input views, and is over 100times faster than LagerNVS at 256 views. Despite these computational savings, FlashLVSM consistently outperforms LagerNVS in rendering quality, achieving up to 7.84 dB higher PSNR.
+
+Authors: Younggeun Lee, Byeonghyeon Lee, Seungtae Nam, Seungryong Lee, Jungwoo Kim, Woonho Ko, Solgil Oh, Jiaolong Yang, Eunbyung Park
+
+Tasks: Novel View Synthesis
+
+Code: https://github.com/Younggeun-L/flashlvsm</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Scaling General Architectures and Optimizers with Automatic Parameterization</title>
+      <link>https://arxiv.org/abs/2612.46437</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.46437</guid>
+      <description>How should the initialization, learning rate, and other hyperparameters of a neural network scale with its width, depth, context length, or batch size? Existing answers have each been derived for a specific architecture, optimizer, and scaling axis, as in $μ$P for width, Depth-$μ$P and CompleteP for depth, and SDE models of stochastic gradient training for batch size. We show that these rules follow from a single principle: as the scaled sizes grow, the training program should approach a limit that is still the same program. Concretely, we require maximal balance, i.e., that no contribution to the input of a nonlinear instruction, whether from the initial weights, their updates, or constants such as Adam's $ε$, becomes negligible in the limit, a single condition that also ensures stability. We develop automatic parameterization (AutoP), a general formulation that turns the principle into inequalities on the exponents of all hyperparameters and solves them. AutoP recovers $μ$P, the depth scalings, and the SDE batch-size rules across architectures and optimizers. It also finds rules that transfer hyperparameters in settings without an accepted scaling rule, such as a learning rate that is linear in the batch size for Lion and decays as the inverse square root of the width for Hyperball. Applied without modification to all 35 Flax model families in the HuggingFace Transformers library, AutoP finds a unique scaling rule for each, under which the optimal learning rate transfers across widths for all twelve families we train. Its rules also transfer the optimal learning rate for seventeen optimizers. Much as automatic differentiation replaced the error-prone derivation of gradients, AutoP replaces the error-prone derivation and implementation of scaling rules, letting practitioners scale up new architectures and optimizers directly from their training code.
+
+Authors: Shikai Qiu, Martin Marek, Zixi Chen, Andres Potapczynski, Andrew Gordon Wilson
+
+Tasks: Image Classification, Language Modeling
+
+Code: https://github.com/shikaiqiu/automatic-parameterization</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>YiMu: Direct Your Avatar in Real Time with Versatile Control</title>
+      <link>https://arxiv.org/abs/2612.45409</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45409</guid>
+      <description>Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.
+
+Authors: Yanghao Wang, Hongrui Wang, Dong Liang, Yiling Kuang, Bowen Dong, Rongjin Guo, Leung Ka Chun, Yunqiao Yang, Jiale Yuan, Huankang Guan, Yuyang He, Xinyu Fu, Yang Bo, Tianyu Huang, Kien T. Pham, Chenyang Lei, Suiyun Zhang, Yuhao Liu, Rui Liu, Long Chen
+
+Tasks: Instruction Following, Streaming Video Understanding, Talking Head Generation, Video Editing, Video generation
+
+Code: https://github.com/YiMu-VidGen/YiMu</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>FileMem: Remembering Personal Files at the Right Level of Detail</title>
+      <link>https://arxiv.org/abs/2612.42665</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.42665</guid>
+      <description>Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question. We call this mismatch &quot;the level-of-detail gap&quot; and introduce FileMem, a memory system that stores observations at multiple fidelities. For each required claim, FileMem assesses whether an observation is eligible for the claim type and whether its content supports the claim. When evidence is insufficient, it inspects the relevant source region under a cost budget and retains reusable observations for later questions. On HippoCamp, FileMem outperforms all evaluated research baselines in both file retrieval and answer accuracy on the factual-retention task, achieving 65.6 File F1 and 61.4% accuracy with a Qwen3.8-27B backbone. Compared with the closed-source ChatGPT Desktop (GPT-5.2), it nearly doubles File F1 (65.6 vs. 35.3) with answer accuracy within 1.4 percentage points (61.4% vs. 62.8%). Compared with a memory baseline, full FileMem reduces the unsupported-claim rate from 11.7% to 4.9%, and observation reuse reduces query-time perception wall time by 26.7% on a media-heavy question sequence.
+
+Authors: Hoang-Nhat Nguyen, Nguyen Bao Anh, Chen Change Loy
+
+Tasks: Document Understanding, Question Answering, Retrieval, Video Question Answering
+
+Code: https://github.com/synvo-ai/FileMem</description>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
+      <link>https://arxiv.org/abs/2612.44265</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44265</guid>
+      <description>Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.
+
+Authors: Jiakun Zheng, Zehao Yu, Feng Jian, Jiyuan Shi, Chenjia Bai, Xuelong Li
+
+Tasks: Continuous Control, Egocentric Vision, Humanoid Robotics, Motion Generation, World Models
+
+Code: https://github.com/Gamma-Robot/Gamma-Zero</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis</title>
+      <link>https://arxiv.org/abs/2612.45348</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45348</guid>
+      <description>In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.
+
+Authors: Yunqiao Yang, Yuhao Liu, Jiale Yuan, Rongjin Guo, Dong Liang, Yanghao Wang, Ka Chun Leung, Yiling Kuang, Hongrui Wang, Rui Liu, Hongsheng Li
+
+Tasks: Coding Agents, Video generation
+
+Code: https://github.com/YiMu-VidGen/CodeWorld-Bench</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>OMNIVIA Technical Report</title>
       <link>https://arxiv.org/abs/2612.45296</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.45296</guid>
@@ -179,19 +218,6 @@ Authors: Maxim Smolyakov, Maxim Metalnikov, Artemiy Tarazanov, Ilya Borovik, Rus
 Tasks: Full-Duplex Spoken Dialogue, Omni models, Reinforcement Learning, Speech-to-Speech, Voice cloning
 
 Code: https://github.com/ai-forever/russian-omni-duplex</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>When Agents Can Rewrite Model Weights</title>
-      <link>https://arxiv.org/abs/2612.44245</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44245</guid>
-      <description>Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients. Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns.
-
-Authors: Yutao Sun, Yue Xu, Mingshuai Chen, Tiancheng Zhao
-
-Tasks: Automatic Speech Recognition, Coding Agents, Image Captioning, Mathematics, Reinforcement Learning
-
-Code: https://github.com/Xxxxxsun/weight-space-programming</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -221,43 +247,17 @@ Code: https://github.com/Frevor/think-long-read-once</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>MemGist: Towards Autonomous Hybrid Memory for Large Language Models</title>
-      <link>https://arxiv.org/abs/2612.45943</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45943</guid>
-      <description>The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a 3.66times decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.
+      <title>Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models</title>
+      <link>https://arxiv.org/abs/2606.31093</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2606.31093</guid>
+      <description>Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching modules, and codecs. Existing frameworks remain limited by fixed-stage pipelines and engine-private state-compute coupling, struggling with dynamic orchestration (e.g., inter-stage cycles) while coupling model code to orchestration glue, state movement, and deployment topology. We present Omni-Flow, a decoupled multimodal inference framework separating orchestration, state, and computation into three framework-owned planes. Control Flow orchestrates and routes via a statically declared, dynamically driven workflow graph supporting branching and inter-stage cycles; Data Flow extracts KV caches, intermediate tensors, and weights from engine-private GPU memory for unified management across single-GPU sharing and cross-node heterogeneous resharding; and Compute Flow hierarchically reuses mature LLM engines, consolidates shared codec and diffusion runtimes, and isolates model-specific operators. Model authors provide only a declarative workflow graph, per-role compute hooks, and deployment config; Omni-Flow has onboarded 20 public models with zero core model-specific branches. Evaluation shows cross-process decoupling and global KV management retain 97.3%-99.8% of native SGLang throughput, while cross-node heterogeneous resharding achieves 5.0x-11.4x native bandwidth including packing overhead and up to 1.95x faster TTFT. End-to-end on Qwen3-Omni, Omni-Flow improves closed-loop speech throughput by 22.1% over SGLang-Omni (with equivalent streaming operators), raising uncached image+text throughput by 43.6% and cutting TTFA tail latency by 38.2%; on BAGEL, it lifts concurrent understanding throughput by 14.2% over vLLM-Omni, while same-GPU weight sharing frees 25.4 GiB of GPU memory and cuts long-context TTFT tail latency by 30.8%.
 
-Authors: Kaining Liu, Wuqiang Zheng, Xiang Yu, Wenjie Wang, Sunhao Dai, Xinyu Lin, Siqi Wu, Yang Zhang, Fuli Feng, Xiangnan He
+Authors: Bin Xiao, Jingfu Dong, Changran Wang, Yitian Chen, Xiaoyu Zhao, Yuqi Peng, Jianping Lin, Yuchen Xie
 
-Tasks: Long Context, Long-Horizon Agents, Reinforcement Learning
+Tasks: Long Context
 
-Code: https://github.com/KainingLiu/MemGist</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models</title>
-      <link>https://arxiv.org/abs/2612.44397</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44397</guid>
-      <description>Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the model to recurrence. On-policy distillation (OPD) then uses feedback on the model's own responses to help it reason more effectively with the added depth. We apply ReDAPT to six models across the Qwen3, OLMo 3, and Ministral 3 families, ranging from a 1.7B dense model to a 30B mixture-of-experts model. The average gains over the starting models are 13.4 percentage points on competition math and 19.3 points on code generation for all six models, and 17.1 points on multi-turn tool use for the four Qwen3 models. With the same training recipe, the looped models also outperform their non-recurrent counterparts in all three domains. We find that (1) SFT teaches the model to use recurrent depth, (2) recurrence shifts OPD gains toward harder math problems, and (3) the same OPD update improves accuracy more in the later passes than in the first. Together, our experiments establish ReDAPT as an effective route for converting existing reasoning models into stronger looped models.
-
-Authors: Yecheng Wu, Song Han, Han Cai
-
-Tasks: Code Generation, Mathematics, Reasoning
-
-Code: https://github.com/jet-ai-projects/redapt</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search</title>
-      <link>https://arxiv.org/abs/2612.44936</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.44936</guid>
-      <description>Test-time scaling is a promising way to improve LLM-based coding agents. However, giving a coding agent more steps or branches does not always improve its repairs. We present SWE-Xplorer, a tree-search framework that uses additional compute through repeated search iterations. Each iteration explores alternative paths, combines information from paths with the same code state, and selects the most promising paths to continue in the next iteration. Path scores guide exploration within each iteration, and a final tournament selects the best patch found during the search. On SWE-bench Verified (gpt-5-mini), increasing from three to five iterations improves SWE-Xplorer from 54.6% to 61.4%, while the prior tree-search framework SWE-Search improves from 54.2% to 54.8%. SWE-Xplorer achieves this higher accuracy with 64.9% lower reported API cost and 32.2% lower average runtime than SWE-Search. It achieves a higher resolved rate than strong single-trajectory agents-Claude Code and OpenHands-while costing less than either. Relative to its single-trajectory backbone (mini-SWE-agent), SWE-Xplorer improves resolved rate with all three evaluated models on both SWE-bench Verified and SWE-bench Multilingual. These results show that SWE-Xplorer improves repair accuracy as more compute is allocated to additional search iterations. All our resources are open-sourced at https://mahirlabibdihan.github.io/SWE-Xplorer/.
-
-Authors: Mahir Labib Dihan, Mohammed Eunus Ali, Md Rizwan Parvez
-
-Tasks: Coding Agents
-
-Code: https://github.com/kagnlp/SWE-Xplorer</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/meituan-longcat/omni-flow</description>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
