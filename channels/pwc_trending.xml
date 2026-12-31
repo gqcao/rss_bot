@@ -4,7 +4,7 @@
     <title>Papers with Code Trending Papers</title>
     <link>https://paperswithcode.com/</link>
     <description>Trending papers from Papers with Code</description>
-    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:00:00 GMT</lastBuildDate>
     <item>
       <title>MiniCPM-o 5.5 | Native Full-Duplex Omni-Modal Agent Model · OpenBMB</title>
       <link>https://openbmb.cn/en/model/minicpm-o-5-5</link>
@@ -17,56 +17,43 @@ Code: https://github.com/OpenBMB/MiniCPM-o</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>From Weight Sharing to Circuit Reuse: Enabling Silent Serial Computation in Looped Transformers</title>
-      <link>https://arxiv.org/abs/2612.46180</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.46180</guid>
-      <description>Why can language models without chain of thought (CoT) solve difficult arithmetic in isolation yet stall when composing it serially? Prior work attributed this reversal blocking to exact arithmetic circuits concentrating near output layers. Across 37 models and 143 operators, we decompose single-forward-pass serial computation into single execution (solving an operator alone), transfer (passing its result downstream), and re-execution (invoking the same operator repeatedly in one pass without algebraic merging). Single execution scales with size and transfer tracks residual architecture, whereas hard-arithmetic re-execution stagnates across scale and post-training. A few closed frontier models break this plateau with sharp gains in silent re-execution and multi-step depth on hard arithmetic they already master in one step.   Without presuming closed-model internals, this poses a mechanistic question. Looped Transformers apply shared weights across passes, yet nearly all evaluated open-weight looped models lack arithmetic re-execution. We identify three conditions for circuit reuse: repeated access (inside the recurrent core), early activation (firing before the final pass without overwrite), and readable results (states usable by later passes). On full-loop Nanbeige4.2-3B, steering Post awakens early arithmetic yet leaves readout blocked; separately, variable-pass adaptation of Base (Base v2) plus a frozen-backbone shared linear relay (0.0047% extra parameters) lifts four-step arithmetic-lookup accuracy from 10.0% to 80.8% (vs. &lt;= 25.0% for non-looped baselines). Controlled 0.2B pretraining from scratch further shows architectures with nearly identical language-modeling loss diverging sharply in arithmetic re-execution and extrapolation, shifting the structural boundary of CoT monitorability.
+      <title>Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
+      <link>https://arxiv.org/abs/2612.44265</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.44265</guid>
+      <description>Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.
 
-Authors: Boxuan Jiang, Lingyu Li, Yan Teng, Xia Hu
+Authors: Jiakun Zheng, Zehao Yu, Feng Jian, Jiyuan Shi, Chenjia Bai, Xuelong Li
 
-Tasks: Language Modeling, Mathematics, Reasoning
+Tasks: Continuous Control, Egocentric Vision, Humanoid Robotics, Motion Generation, World Models
 
-Code: https://github.com/smart-pigsy/circuit-reuse-looped-lm</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</title>
-      <link>https://arxiv.org/abs/2612.46430</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.46430</guid>
-      <description>Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant's decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.
-
-Authors: Kuang Wang, Yunxin Li, Zhaokai Sun, Zhenyu Liu, Yitian Rong, Longteng Zhao, Taihua Chen, Xuanyu Zhang, Yunrong Ma, Shuhan Zhang, Zhengjun Yue, Baotian Hu, Min Zhang, Haizhou Li
-
-Tasks: Full-Duplex Spoken Dialogue, Streaming Video Understanding
-
-Code: https://github.com/SLAI-AITP-Team/VisualFD-27K</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction</title>
-      <link>https://arxiv.org/abs/2612.45408</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45408</guid>
-      <description>Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis. To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation. At its core, we co-design the Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence, a unified control protocol that connects high-level intentions with fine-grained generation while preserving persistent world state across interactions. To make this capability practical for real-time interaction, we transform a bidirectional base model into a few-step, controllable causal omni-streaming renderer shared across seven tasks. Furthermore, to ensure coherent and responsive interactions, we introduce segment-aligned scoring with pre-switch frame context, reducing the seam break rate from 17.5% to 0.6% across 238 multi-turn sessions, and integrate real-time serving and spatial rendering for geometrically consistent spatial streaming interactions. GWM-Elysium-v1 outperforms its bidirectional base model across all five benchmarks, surpasses specialist editors and renderers, and achieves the top ranking on RefVIE-Bench, WorldDraft, and the generalization split of SolarRenderer-Bench, ahead of leading commercial models. These results demonstrate the potential of agent-driven omni-streaming generation as a unified foundation for interactive world modeling, opening up new possibilities for live creation, conversational avatars, spatial exploration, embodied play, and immersive interactive experiences.
-
-Authors: Dianyi Wang, Leheyi De, Shu Yao, Wenhan Wang, Wenhao Fan, Xiangzhao Hao, Xiaotian Yang, Zhiyue Zhao, Zhongyao Wang, Zongbao Zhang, Bo Peng, Chaofan Ma, Gengxiong Zhuang, Ji Zhao, Junshu Pan, Qian Yu, Xianghao Yu, Xuehai Bai, Yan Hu, Yuanyang Yin, Yuhan Zhang, Ziyang Chu, Zongyang Qiu, Huipeng Deng, Bin Fu, Qiaosheng Zhang, Kaipeng Zhang, Tong Wu, Yu Qiao
-
-Tasks: Video Editing, Video generation, World Models
-
-Code: https://github.com/OpenGWM/GWM-Elysium</description>
+Code: https://github.com/Gamma-Robot/Gamma-Zero</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</title>
-      <link>https://arxiv.org/abs/2612.47164</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.47164</guid>
-      <description>Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0
+      <title>OCR Without Neural Nets</title>
+      <link>https://arxiv.org/abs/2612.47867</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47867</guid>
+      <description>Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing to explore how far we can take a simple visual intuition. The shapes of characters and the spaces between them provide clues to both what we are reading and where one character ends and the next begins. With fonts as its only training data, our reader outperforms Tesseract on 16 of 35 tasks across three public benchmarks, while Tesseract leads overall. The value of an explicit model extends beyond its accuracy. We can trace a transcription back to the image and test competing explanations for an error. We release the full implementation and a browser demo so that anyone can study how the system works and build on it.
 
-Authors: Suhwan Choi, Jaeyoon Jung, Seonghu Jeon, Woojin Cheong, Minseo Kim, Tongmin Kim, Jin Hyeon Kim, Junsu Kim, Kyochul Jang, Junhyeok Choi, Hyunkoo Lee, Seungryong Kim, Youngjae Yu, Sunghwan Hong, Yunsung Lee
+Authors: Xingsong Ye, Yanglin Huang, Pinxuan Chen, Yuanjie Chen, Zhixian Li, Jinzheng Li, Zhiheng Li, Chenyu Mu, Linnan Zhao, Haojie Zhang, Chenmin Yu, Weiyao Zhang, Yunyan Xiao, Conghan Yue, Shijie Li
 
-Tasks: Robotics
+Tasks: OCR, Scene Text Recognition
 
-Code: https://github.com/worv-ai/WoRV-0</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+Code: https://github.com/YesianRohn/ocr-without-neural-nets</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader</title>
+      <link>https://arxiv.org/abs/2612.45079</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45079</guid>
+      <description>In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this finding, we build LEND (learn near, borrow far), in which draft layers attend to the latest tokens and borrow the far context through frozen copies of these heads, which read the target's KV cache. LEND leaves the training of parallel drafters such as DFlash and DSpark unchanged: trained only with inputs of up to 4K tokens, they handle up to 1M tokens, over 200 times longer, with this one group as their only reader and a KV cache of fixed size. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 tokens accepted per step over 20 long-input sets from 32K to 1M tokens, against 1.87 for DSpark and 3.73 with long-context training; at about 1M, it still gets 3.97-4.31, against 1.18-1.62 for DSpark. In SGLang, it decodes 3.1-3.4x as fast as the target alone from 32K to 1M. Our code is available at https://github.com/TUDa-HWAI/LEND.
+
+Authors: Xiaolin Lin, Jingcun Wang, Kai-Chiang Wu, Bing Li, Grace Li Zhang
+
+Tasks: Long Context
+
+Code: https://github.com/TUDa-HWAI/LEND</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</title>
@@ -82,19 +69,6 @@ Code: https://github.com/inclusionAI/LLaDA3.0-Live</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>SkyCUA: Towards Real-Time Computer-Use Agents</title>
-      <link>https://arxiv.org/abs/2612.48821</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.48821</guid>
-      <description>Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.
-
-Authors: Yuhan Guo, Pengfei Wang, Qiankun Shi, Feng Ji, Wang Qi, Yidong He, Sicong Xie, Guannan Zhang, Xin Jin, Wenjun Zeng
-
-Tasks: Computer Use Agents, Reasoning
-
-Code: https://github.com/Accio-org/SkyCUA</description>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Xiaomi-Robotics-2: A Generalist Robot Foundation Model for the Real World</title>
       <link>https://robotics.xiaomi.com/xiaomi-robotics-2.html</link>
       <guid isPermaLink="true">https://robotics.xiaomi.com/xiaomi-robotics-2.html</guid>
@@ -106,16 +80,55 @@ Code: https://github.com/xiaomirobotics/xiaomi-robotics-2</description>
       <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?</title>
-      <link>https://arxiv.org/abs/2612.45939</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45939</guid>
-      <description>Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought (CoT) responses, prior studies do not isolate the effect of parameter reuse, leaving open whether parameter reuse itself yields these gains. Across six open-weight models under an identical long-CoT SFT setup, we test this directly by comparing weight-tied (Shared) pretrained looped models against their untied (Expanded) counterparts, alongside Vanilla, Shared-loop, and untied (Growth) variants on standard backbones. Our analysis observes no accuracy gain or CoT reduction from parameter reuse alone: when per-token computation is strictly matched, untied models outperform Shared in accuracy across all comparison pairs, produce shorter overall responses, and match or exceed its shortening on matched EOS-terminated common-correct traces. Contrary to the common intuition that parameter reuse itself shortens CoT, our results indicate that these accuracy gains and length reductions are driven by the compute scaling that typically accompanies looping. Further analysis of the shortened outputs shows that compute scaling reduces average CoT length primarily as a byproduct of accuracy gains, as long incorrect attempts flip into shorter correct solutions, while also yielding a smaller reduction on matched common-correct traces. Overall, parameter reuse itself yields no observed benefit beyond saving memory; rather, looping serves as a memory-efficient mechanism that delivers higher accuracy and shorter CoT through compute scaling.
+      <title>PixelWorld: Physically Consistent Video Generation with Pixel Programming</title>
+      <link>https://arxiv.org/abs/2612.47147</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47147</guid>
+      <description>Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.
 
-Authors: Xiaoyang Chen, Zefeng He, Xinyu Zhang, Yunkai Chai, Dehong Zheng, Jingyi Yang, Tong Zhu, Yafu Li, Yun Luo, Yu Cheng
+Authors: SiYuan Ma, Ruotian Peng, Yuntian Wang, YuAn Wang, Yu Qi, Wenqian Zhang, Feiyang Liu, Cheng Ye, Yixuan Ye, Yatian Pang, Siyuan Wang, Zhen Liu, Yandong Wen, Weiyang Liu
 
-Tasks: Mathematics, Reasoning
+Tasks: Image editing, Text-to-Image Generation, Video Editing, Video generation
 
-Code: https://github.com/Lankshdj/Loop</description>
+Code: https://github.com/Sphere-AI-Lab/PixelWorld</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Learning Motion Correspondence for Generative Line-Art Inbetweening</title>
+      <link>https://arxiv.org/abs/2612.47616</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47616</guid>
+      <description>Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint correspondence challenging, and even correctly matched endpoints leave the motion trajectories. We present SketchInbetween, a generative line-art inbetweening framework that uses the video synthesis objective to train its sparse point trajectory predictor, helping preserve fine strokes and contour continuity across intermediate frames. An endpoint-constrained trajectory predictor separates point matching from trajectory shape, using aligned shape supervision and a shared latent variable to produce multiple plausible motions. To reduce the cost of dense spatiotemporal attention while retaining interactions between corresponding regions across frames, we introduce motion sparse attention, which uses the same trajectories to prioritize motion-linked block pairs within a fixed attention budget. On our synthetic benchmark, SketchInbetween reduces Chamfer Distance by 61% relative to the next-best method and achieves the highest camera consistency. It also reduces attention calculation by 50% without lowering the quality on the ML240 benchmark.
+
+Authors: Yinhan Zhang, Xuyi Yang, Haoran Mo, Yue Ma, Zeyu Wang, Anyi Rao
+
+Tasks: Video frame interpolation, Video generation
+
+Code: https://github.com/YinHan-Zhang/SketchIn-between</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>BlenderWorks: Can Multimodal Agents Do Real Work in Blender?</title>
+      <link>https://arxiv.org/abs/2612.43824</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.43824</guid>
+      <description>Multimodal coding agents can already generate plausible 3D assets and scenes in Blender, but whether they can handle real production work remains unclear. A working 3D project is far more than a convincing render: favorable camera angles can hide geometric errors, non-rigid motion, or unintended edits to intact components. We introduce BlenderWorks, a benchmark grounded in real engineering practice for end-to-end 3D work in Blender. Comprising 67 tasks curated from measured drawings, technical manuals, and patents, it spans three core workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise). To verify open-ended scenes with exact 3D precision, we propose a two-stage Bind-then-Probe protocol: a Bind stage maps custom-named objects and hierarchies to semantic parts; a Probe stage then runs 505 executable checks on 3D geometry, kinematics, baseline preservation, and orthographic form. Benchmarking 8 frontier models shows that GPT-6.2 Sol leads at 81.4%, followed by GPT-6.1 Sol (79.6%) and Kimi K3.1 Pro (71.5%). However, even the strongest models solve fewer than half of the tasks completely (49.3%), struggling with cross-view 3D coherence, rigid-body motion, and non-destructive editing. By separating plausible visuals from working deliverables, BlenderWorks offers a diagnostic testbed for reliable 3D engineering.
+
+Authors: Tianfei Ren, Minhao Jing, Haodong Li, Yiran Zhu, Zhen Fang, Bo Zhao, Xiuyang Wu, Chenxi Sun, Hai Huang, Yan Feng, Hengyi Wang, Xinge Peng, Yongxuan Lv, Ruibing Wang, Yuzhu Wang, Yao Zhang, Lin Chen, Zehui Chen, Jie Huang, Feng Zhao
+
+Tasks: 3D generation, Coding Agents
+
+Code: https://github.com/nopnor/BlenderWorks</description>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</title>
+      <link>https://arxiv.org/abs/2612.46430</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.46430</guid>
+      <description>Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant's decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.
+
+Authors: Kuang Wang, Yunxin Li, Zhaokai Sun, Zhenyu Liu, Yitian Rong, Longteng Zhao, Taihua Chen, Xuanyu Zhang, Yunrong Ma, Shuhan Zhang, Zhengjun Yue, Baotian Hu, Min Zhang, Haizhou Li
+
+Tasks: Full-Duplex Spoken Dialogue, Streaming Video Understanding
+
+Code: https://github.com/SLAI-AITP-Team/VisualFD-27K</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -132,43 +145,43 @@ Code: https://github.com/luo0207/PreciseGen</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>YiMu: Direct Your Avatar in Real Time with Versatile Control</title>
-      <link>https://arxiv.org/abs/2612.45409</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45409</guid>
-      <description>Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.
+      <title>SkyCUA: Towards Real-Time Computer-Use Agents</title>
+      <link>https://arxiv.org/abs/2612.48821</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.48821</guid>
+      <description>Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.
 
-Authors: Yanghao Wang, Hongrui Wang, Dong Liang, Yiling Kuang, Bowen Dong, Rongjin Guo, Leung Ka Chun, Yunqiao Yang, Jiale Yuan, Huankang Guan, Yuyang He, Xinyu Fu, Yang Bo, Tianyu Huang, Kien T. Pham, Chenyang Lei, Suiyun Zhang, Yuhao Liu, Rui Liu, Long Chen
+Authors: Yuhan Guo, Pengfei Wang, Qiankun Shi, Feng Ji, Wang Qi, Yidong He, Sicong Xie, Guannan Zhang, Xin Jin, Wenjun Zeng
 
-Tasks: Instruction Following, Streaming Video Understanding, Talking Head Generation, Video Editing, Video generation
+Tasks: Computer Use Agents, Reasoning
 
-Code: https://github.com/YiMu-VidGen/YiMu</description>
+Code: https://github.com/Accio-org/SkyCUA</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>From Weight Sharing to Circuit Reuse: Enabling Silent Serial Computation in Looped Transformers</title>
+      <link>https://arxiv.org/abs/2612.46180</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.46180</guid>
+      <description>Why can language models without chain of thought (CoT) solve difficult arithmetic in isolation yet stall when composing it serially? Prior work attributed this reversal blocking to exact arithmetic circuits concentrating near output layers. Across 37 models and 143 operators, we decompose single-forward-pass serial computation into single execution (solving an operator alone), transfer (passing its result downstream), and re-execution (invoking the same operator repeatedly in one pass without algebraic merging). Single execution scales with size and transfer tracks residual architecture, whereas hard-arithmetic re-execution stagnates across scale and post-training. A few closed frontier models break this plateau with sharp gains in silent re-execution and multi-step depth on hard arithmetic they already master in one step.   Without presuming closed-model internals, this poses a mechanistic question. Looped Transformers apply shared weights across passes, yet nearly all evaluated open-weight looped models lack arithmetic re-execution. We identify three conditions for circuit reuse: repeated access (inside the recurrent core), early activation (firing before the final pass without overwrite), and readable results (states usable by later passes). On full-loop Nanbeige4.2-3B, steering Post awakens early arithmetic yet leaves readout blocked; separately, variable-pass adaptation of Base (Base v2) plus a frozen-backbone shared linear relay (0.0047% extra parameters) lifts four-step arithmetic-lookup accuracy from 10.0% to 80.8% (vs. &lt;= 25.0% for non-looped baselines). Controlled 0.2B pretraining from scratch further shows architectures with nearly identical language-modeling loss diverging sharply in arithmetic re-execution and extrapolation, shifting the structural boundary of CoT monitorability.
+
+Authors: Boxuan Jiang, Lingyu Li, Yan Teng, Xia Hu
+
+Tasks: Language Modeling, Mathematics, Reasoning
+
+Code: https://github.com/smart-pigsy/circuit-reuse-looped-lm</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction</title>
+      <link>https://arxiv.org/abs/2612.45408</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45408</guid>
+      <description>Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis. To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation. At its core, we co-design the Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence, a unified control protocol that connects high-level intentions with fine-grained generation while preserving persistent world state across interactions. To make this capability practical for real-time interaction, we transform a bidirectional base model into a few-step, controllable causal omni-streaming renderer shared across seven tasks. Furthermore, to ensure coherent and responsive interactions, we introduce segment-aligned scoring with pre-switch frame context, reducing the seam break rate from 17.5% to 0.6% across 238 multi-turn sessions, and integrate real-time serving and spatial rendering for geometrically consistent spatial streaming interactions. GWM-Elysium-v1 outperforms its bidirectional base model across all five benchmarks, surpasses specialist editors and renderers, and achieves the top ranking on RefVIE-Bench, WorldDraft, and the generalization split of SolarRenderer-Bench, ahead of leading commercial models. These results demonstrate the potential of agent-driven omni-streaming generation as a unified foundation for interactive world modeling, opening up new possibilities for live creation, conversational avatars, spatial exploration, embodied play, and immersive interactive experiences.
+
+Authors: Dianyi Wang, Leheyi De, Shu Yao, Wenhan Wang, Wenhao Fan, Xiangzhao Hao, Xiaotian Yang, Zhiyue Zhao, Zhongyao Wang, Zongbao Zhang, Bo Peng, Chaofan Ma, Gengxiong Zhuang, Ji Zhao, Junshu Pan, Qian Yu, Xianghao Yu, Xuehai Bai, Yan Hu, Yuanyang Yin, Yuhan Zhang, Ziyang Chu, Zongyang Qiu, Huipeng Deng, Bin Fu, Qiaosheng Zhang, Kaipeng Zhang, Tong Wu, Yu Qiao
+
+Tasks: Video Editing, Video generation, World Models
+
+Code: https://github.com/OpenGWM/GWM-Elysium</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Omni Agents' Last Exam</title>
-      <link>https://arxiv.org/abs/2612.48994</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.48994</guid>
-      <description>While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.
-
-Authors: Jiahao Wang, Yize Zhang, Yukai Huang, Tong Wu, Qize Yang, Jiafu Tang, Zhongmou Ji, JiaMing Wang, An Ping, Junxian Zhang, Yinlong Zhou, Siyi Xie, Bofan Hua, Yiyan Ji, Jiangtao Wu, Yuxuan Wang, Jin Xu, Dayiheng Liu, Jiaheng Liu
-
-Tasks: Agents, Audio and Speech Editing, Computer Use Agents, Image Understanding, Long-Horizon Agents, Question Answering, Video Editing
-
-Code: https://github.com/NJU-LINK/OmniALE</description>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Learning Motion Correspondence for Generative Line-Art Inbetweening</title>
-      <link>https://arxiv.org/abs/2612.47616</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.47616</guid>
-      <description>Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint correspondence challenging, and even correctly matched endpoints leave the motion trajectories. We present SketchInbetween, a generative line-art inbetweening framework that uses the video synthesis objective to train its sparse point trajectory predictor, helping preserve fine strokes and contour continuity across intermediate frames. An endpoint-constrained trajectory predictor separates point matching from trajectory shape, using aligned shape supervision and a shared latent variable to produce multiple plausible motions. To reduce the cost of dense spatiotemporal attention while retaining interactions between corresponding regions across frames, we introduce motion sparse attention, which uses the same trajectories to prioritize motion-linked block pairs within a fixed attention budget. On our synthetic benchmark, SketchInbetween reduces Chamfer Distance by 61% relative to the next-best method and achieves the highest camera consistency. It also reduces attention calculation by 50% without lowering the quality on the ML240 benchmark.
-
-Authors: Yinhan Zhang, Xuyi Yang, Haoran Mo, Yue Ma, Zeyu Wang, Anyi Rao
-
-Tasks: Video frame interpolation, Video generation
-
-Code: https://github.com/YinHan-Zhang/SketchIn-between</description>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>DesignX: Coding and Generation for Recommendation-Based Visual Design</title>
@@ -184,30 +197,6 @@ Code: https://github.com/Aixio-AI/DesignX</description>
       <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State</title>
-      <link>https://arxiv.org/abs/2612.47118</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.47118</guid>
-      <description>Multi-agent world models aim to generate consistent observations of a shared, evolving environment from different viewpoints. However, the limited coverage of individual perspective views makes it difficult to maintain global consistency across agents even when individual predictions are plausible. Our key insight is to reformulate multi-agent generation as joint prediction of an explicit shared scene state and the agents' observations. We use panoramic video since it provides context in all viewing directions while retaining the 2D frame structure used by pretrained video generators. Based on this insight, we present PanoExchange, a two-stage framework for joint panoramic and perspective video generation. We first use depth-guided scene alignment to project the initial observations into a sparse panorama and complete it to initialize the shared panoramic state. During joint generation, we propose PanoExchange Attention for bidirectional feature exchange based on geometry-guided token correspondences, allowing the perspective streams to contribute local evidence and retrieve evolving panoramic context. We further construct the PanoXAgent dataset through an agentic pipeline, pairing synchronized perspective and panoramic videos with camera poses, actions, and text annotations across three levels of camera motion. Quantitative and qualitative results demonstrate the effectiveness of PanoExchange in generating high-quality multi-agent videos with improved consistency in jointly visible regions.
-
-Authors: Haowen Sun, Yiwei Zhang, Ruian Zeng, Yanran Zhang, Wenzhao Zheng, Jie Zhou, Yap-Peng Tan, Jiwen Lu
-
-Tasks: Video generation, World Models
-
-Code: https://github.com/sunboy0617/PanoExchange</description>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>DM1-Flash: Towards Dexterous Intelligence</title>
-      <link>https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</link>
-      <guid isPermaLink="true">https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf</guid>
-      <description>Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision-language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm.
-
-Tasks: Robotics
-
-Code: https://github.com/dexmal/opendm</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Reelvolve: Recursively Self-Evolving Code-Video Agents</title>
       <link>https://arxiv.org/abs/2612.45391</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.45391</guid>
@@ -221,42 +210,55 @@ Code: https://github.com/merrick-lei/reelvolve</description>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis</title>
-      <link>https://arxiv.org/abs/2612.45348</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.45348</guid>
-      <description>In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.
+      <title>Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?</title>
+      <link>https://arxiv.org/abs/2612.45939</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.45939</guid>
+      <description>Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought (CoT) responses, prior studies do not isolate the effect of parameter reuse, leaving open whether parameter reuse itself yields these gains. Across six open-weight models under an identical long-CoT SFT setup, we test this directly by comparing weight-tied (Shared) pretrained looped models against their untied (Expanded) counterparts, alongside Vanilla, Shared-loop, and untied (Growth) variants on standard backbones. Our analysis observes no accuracy gain or CoT reduction from parameter reuse alone: when per-token computation is strictly matched, untied models outperform Shared in accuracy across all comparison pairs, produce shorter overall responses, and match or exceed its shortening on matched EOS-terminated common-correct traces. Contrary to the common intuition that parameter reuse itself shortens CoT, our results indicate that these accuracy gains and length reductions are driven by the compute scaling that typically accompanies looping. Further analysis of the shortened outputs shows that compute scaling reduces average CoT length primarily as a byproduct of accuracy gains, as long incorrect attempts flip into shorter correct solutions, while also yielding a smaller reduction on matched common-correct traces. Overall, parameter reuse itself yields no observed benefit beyond saving memory; rather, looping serves as a memory-efficient mechanism that delivers higher accuracy and shorter CoT through compute scaling.
 
-Authors: Yunqiao Yang, Yuhao Liu, Jiale Yuan, Rongjin Guo, Dong Liang, Yanghao Wang, Ka Chun Leung, Yiling Kuang, Hongrui Wang, Rui Liu, Hongsheng Li
+Authors: Xiaoyang Chen, Zefeng He, Xinyu Zhang, Yunkai Chai, Dehong Zheng, Jingyi Yang, Tong Zhu, Yafu Li, Yun Luo, Yu Cheng
 
-Tasks: Coding Agents, Video generation
+Tasks: Mathematics, Reasoning
 
-Code: https://github.com/YiMu-VidGen/CodeWorld-Bench</description>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>WorldBind: Surfel-Anchored Memory for Persistent World Generation</title>
-      <link>https://arxiv.org/abs/2612.47186</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.47186</guid>
-      <description>Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and in-place overwriting, whereas retrieval-based memories lack consistent 3D surface alignment across novel views and accumulate drifted revisit observations that contaminate future rollouts. We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on metric 3D alignment, our approach tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes, which are backward-warped through surfel depth to synthesize geometrically aligned conditioning views. Across controlled memory corruptions, multi-cycle revisits, and long-horizon roaming benchmarks, WorldBind suppresses closed-loop drift, maintains a compact memory footprint, and outperforms existing explicit 3D and retrieval-based systems.
-
-Authors: Zijie Wu, WENBO HU, Wangbo Yu, Kunhao Liu, Menghan Xia, Ying Shan, Xiang Bai
-
-Tasks: Video generation, World Models
-
-Code: https://github.com/TencentARC/WorldBind</description>
+Code: https://github.com/Lankshdj/Loop</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>PixelWorld: Physically Consistent Video Generation with Pixel Programming</title>
-      <link>https://arxiv.org/abs/2612.47147</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.47147</guid>
-      <description>Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.
+      <title>Omni Agents' Last Exam</title>
+      <link>https://arxiv.org/abs/2612.48994</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.48994</guid>
+      <description>While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.
 
-Authors: SiYuan Ma, Ruotian Peng, Yuntian Wang, YuAn Wang, Yu Qi, Wenqian Zhang, Feiyang Liu, Cheng Ye, Yixuan Ye, Yatian Pang, Siyuan Wang, Zhen Liu, Yandong Wen, Weiyang Liu
+Authors: Jiahao Wang, Yize Zhang, Yukai Huang, Tong Wu, Qize Yang, Jiafu Tang, Zhongmou Ji, JiaMing Wang, An Ping, Junxian Zhang, Yinlong Zhou, Siyi Xie, Bofan Hua, Yiyan Ji, Jiangtao Wu, Yuxuan Wang, Jin Xu, Dayiheng Liu, Jiaheng Liu
 
-Tasks: Image editing, Text-to-Image Generation, Video Editing, Video generation
+Tasks: Agents, Audio and Speech Editing, Computer Use Agents, Image Understanding, Long-Horizon Agents, Question Answering, Video Editing
 
-Code: https://github.com/Sphere-AI-Lab/PixelWorld</description>
+Code: https://github.com/NJU-LINK/OmniALE</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State</title>
+      <link>https://arxiv.org/abs/2612.47118</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47118</guid>
+      <description>Multi-agent world models aim to generate consistent observations of a shared, evolving environment from different viewpoints. However, the limited coverage of individual perspective views makes it difficult to maintain global consistency across agents even when individual predictions are plausible. Our key insight is to reformulate multi-agent generation as joint prediction of an explicit shared scene state and the agents' observations. We use panoramic video since it provides context in all viewing directions while retaining the 2D frame structure used by pretrained video generators. Based on this insight, we present PanoExchange, a two-stage framework for joint panoramic and perspective video generation. We first use depth-guided scene alignment to project the initial observations into a sparse panorama and complete it to initialize the shared panoramic state. During joint generation, we propose PanoExchange Attention for bidirectional feature exchange based on geometry-guided token correspondences, allowing the perspective streams to contribute local evidence and retrieve evolving panoramic context. We further construct the PanoXAgent dataset through an agentic pipeline, pairing synchronized perspective and panoramic videos with camera poses, actions, and text annotations across three levels of camera motion. Quantitative and qualitative results demonstrate the effectiveness of PanoExchange in generating high-quality multi-agent videos with improved consistency in jointly visible regions.
+
+Authors: Haowen Sun, Yiwei Zhang, Ruian Zeng, Yanran Zhang, Wenzhao Zheng, Jie Zhou, Yap-Peng Tan, Jiwen Lu
+
+Tasks: Video generation, World Models
+
+Code: https://github.com/sunboy0617/PanoExchange</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</title>
+      <link>https://arxiv.org/abs/2612.47164</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47164</guid>
+      <description>Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0
+
+Authors: Suhwan Choi, Jaeyoon Jung, Seonghu Jeon, Woojin Cheong, Minseo Kim, Tongmin Kim, Jin Hyeon Kim, Junsu Kim, Kyochul Jang, Junhyeok Choi, Hyunkoo Lee, Seungryong Kim, Youngjae Yu, Sunghwan Hong, Yunsung Lee
+
+Tasks: Robotics
+
+Code: https://github.com/worv-ai/WoRV-0</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
